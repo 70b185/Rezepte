@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rezeptkiste</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday, warm und ruhig, wie die Straßenbahngalerie: wenig Schrift, große Knöpfe
+   IDEA eine Küchen-Rezeptkiste mit Karteikarten, auf denen steht, für wen das Essen passt
+   PICTURE die Rezeptkarten selbst, mit IDDSI-Farbpunkten und "passt für"-Zeile
+   COLOUR weiß, Rote-Bete-Band oben, Karotte als Akzent, Spinatgrün für "passt"
+   TYPE Barlow Condensed + Barlow (wie das Straßenbahnprojekt)
+   LAYOUT oben "Heute koche ich für", darunter Filter links und Karten rechts; Telefon: alles untereinander */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110f);--ink:light-dark(#1f1a17,#f3ece6);--mut:light-dark(#6c625b,#b4a89f);--line:light-dark(#e7ddd5,#3a302b);--card:light-dark(#fbf7f3,#221a17);--beet:#6e1b3a;--beet2:light-dark(#f6e8ee,#3a1424);--car:#e8590c;--car2:light-dark(#fff0e6,#3a2112);--ok:light-dark(#2b7a3b,#6cc47d);--ok2:light-dark(#e8f5ea,#17301c);--no:light-dark(#a51d2d,#ff8a8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+a{color:inherit}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:9px 12px;min-height:44px;width:100%}
+textarea{min-height:120px;resize:vertical}
+:focus-visible{outline:3px solid var(--car);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--car);border-color:var(--car);color:#fff}
+.btn.small{min-height:36px;padding:0 12px;font-size:15px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+/* Kopf */
+.head{background:var(--beet);color:#fff;padding:22px 0 0}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 24px;justify-content:space-between}
+.top h1{font-size:clamp(34px,5vw,48px)}
+.top p{margin:4px 0 0;opacity:.85}
+.fbar{display:grid;gap:10px;margin:18px 0 0;padding-bottom:16px}
+.frow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.frow>span{font-weight:600;min-width:7.5em}
+.pick{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer;font-weight:600}
+.pick:has(.dot){padding-left:8px}
+.pick[aria-pressed=true]{background:#fff;color:var(--beet);border-color:#fff}
+.pick.reset{border-style:dashed}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tab{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:48px;padding:0 16px;border:0;border-radius:12px 12px 0 0;background:transparent;color:#fff;cursor:pointer;font:700 19px/1 "Barlow Condensed",sans-serif;text-decoration:none}
+.tab[aria-current=true]{background:var(--bg);color:var(--ink)}
+.tab .n{background:var(--car);color:#fff;border-radius:999px;font:600 13px/1 Barlow;padding:3px 7px}
+/* IDDSI-Punkte, Farben nach IDDSI-Rahmenwerk */
+.dot{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:700 13px/1 Barlow;flex:none;border:1.5px solid rgba(0,0,0,.15)}
+.l3{background:#f5d10a;color:#1f1a17}.l4{background:#3a9b3a;color:#fff}.l5{background:#f08a1c;color:#1f1a17}.l6{background:#1f6fc4;color:#fff}.l7{background:#1f1a17;color:#fff;border-color:#888}
+.l0{background:#fff;color:#1f1a17}.l1{background:#9a9a9a;color:#fff}.l2{background:#e86ea0;color:#fff}
+/* Rezepte */
+.view{padding:24px 0 48px}
+.rgrid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:start}
+.side{display:grid;gap:16px;position:sticky;top:12px}
+.side label{display:grid;gap:6px;font-weight:600}
+.side label.ck{display:flex}
+.side small{color:var(--mut);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.rc{display:grid;gap:8px;align-content:start;text-align:left;padding:16px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer}
+.rc:hover{border-color:var(--ink)}
+.rc h3{font-size:24px}
+.rc .meta{color:var(--mut);font-size:14px}
+.rc .lv{display:flex;gap:4px;align-items:center}
+.fit{font-size:14px;font-weight:600;color:var(--ok);background:var(--ok2);border-radius:8px;padding:5px 9px}
+.fit.no{color:var(--no);background:transparent;border:1.5px dashed var(--line);font-weight:500}
+.rc.off{opacity:.72}
+.have{font-size:14px;color:var(--mut)}
+.have b{color:var(--ink)}
+.sect{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 12px}
+.sect h2{font-size:28px}
+.sect span{color:var(--mut)}
+.sub{margin:28px 0 12px;font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.empty{padding:28px;border:1.5px dashed var(--line);border-radius:16px;color:var(--mut)}
+/* Rezeptkarte groß */
+.det{border:1.5px solid var(--line);border-radius:18px;background:var(--card);padding:clamp(18px,3vw,32px);margin-bottom:24px}
+.det h2{font-size:clamp(32px,4vw,44px)}
+.dhead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start}
+.dcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px;margin-top:18px}
+.det ul,.det ol{margin:0;padding-left:1.2em}
+.det li{margin:4px 0}
+.zt{list-style:none;padding:0!important}
+.zt li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;border-bottom:1px solid var(--line);padding:5px 0;margin:0}
+.zt .q{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.stepper{display:inline-flex;align-items:center;gap:6px}
+.stepper b{min-width:5.5em;text-align:center}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:14px;border-radius:999px;padding:3px 10px;background:var(--beet2)}
+.tag.a{background:var(--car2)}
+.adapt{display:grid;gap:10px;margin-top:22px}
+.ad{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-radius:12px;background:var(--bg);border:1.5px solid var(--line)}
+.ad .dot{width:32px;height:32px;font-size:15px}
+.ad p{margin:2px 0 0}
+.src{margin-top:18px;font-size:14px;color:var(--mut)}
+.warn{font-size:14px;color:var(--mut);border-left:4px solid var(--car);padding:4px 0 4px 12px;margin-top:14px}
+.ck{display:flex;align-items:center;gap:8px;min-height:32px}
+.ck input{width:20px;height:20px;min-height:0;accent-color:var(--car)}
+.nut{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.nut div{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px}
+.nut b{display:block;font:700 24px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.nut span{font-size:14px;color:var(--mut)}
+.rc .nm{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+@media(max-width:600px){.nut{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+/* Einkauf */
+.shop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start}
+.li{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.dept{margin:18px 0 4px;font:700 20px/1.1 "Barlow Condensed",sans-serif;color:var(--beet)}
+:root[data-theme=dark] .dept{color:#e99ab5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dept{color:#e99ab5}}
+.it{display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer}
+.it input{width:22px;height:22px;min-height:0;accent-color:var(--ok)}
+.it .q{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.it.done span{text-decoration:line-through;color:var(--mut)}
+/* Formular */
+.form{display:grid;gap:16px;max-width:820px}
+.form label{display:grid;gap:6px;font-weight:600}
+.form small{font-weight:400;color:var(--mut)}
+.foot{border-top:1.5px solid var(--line);padding:22px 0 40px;color:var(--mut);font-size:14px}
+.foot p{margin:4px 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600}
+@media(max-width:860px){.rgrid,.shop,.dcols{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:600px){.frow>span{flex-basis:100%}.pick{min-height:40px;padding:0 11px;font-size:15px}.two{grid-template-columns:1fr}.tab{padding:0 12px;font-size:17px}}
+@media(prefers-reduced-motion:no-preference){.det{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Rezeptkiste</h1>
+        <p>Gut verdaulich kochen, passend für jede Person.</p>
+      </div>
+    </div>
+    <div class="fbar" id="fbar"></div>
+    <nav class="tabs" id="tabs" aria-label="Bereiche">
+      <a class="tab" href="#rezepte" data-v="rezepte">Rezepte</a>
+      <a class="tab" href="#einkauf" data-v="einkauf">Einkaufsliste <span class="n" id="shopn" hidden></span></a>
+      <a class="tab" href="#neues-rezept" data-v="neues-rezept">Neues Rezept</a>
+      <a class="tab" href="#quellen" data-v="quellen">Quellen</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-rezepte">
+    <div id="detail"></div>
+    <div class="rgrid">
+      <aside class="side">
+        <label for="q">Suchen<input id="q" type="search" placeholder="z. B. Suppe, Möhren" autocomplete="off"></label>
+        <label for="have">Was ist da? <small>Zutaten mit Komma trennen</small><input id="have" placeholder="Kartoffeln, Möhren, Eier" autocomplete="off"></label>
+        <div><div style="font-weight:600;margin-bottom:6px">Mahlzeit</div><div class="chips" id="cats"></div></div>
+        <label class="ck" style="font-weight:500"><input type="checkbox" id="showall"> Auch Rezepte zeigen, die nicht für alle passen</label>
+      </aside>
+      <div>
+        <div class="sect"><h2 id="rtitle">Passt für alle</h2><span id="rcount"></span></div>
+        <div class="cards" id="cards"></div>
+        <div id="others"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-einkauf" hidden>
+    <div class="shop">
+      <div>
+        <div class="sect"><h2>Gekocht wird</h2></div>
+        <div id="shoprec"></div>
+      </div>
+      <div>
+        <div class="sect"><h2>Einkaufsliste</h2><span style="display:flex;gap:8px"><button class="btn small" id="scopy">Kopieren</button><button class="btn small" id="sclear">Leeren</button></span></div>
+        <div id="shoplist"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-neues-rezept" hidden>
+    <div class="sect"><h2>Eigenes Rezept nach Schema</h2></div>
+    <form class="form" id="nf">
+      <label>Name des Gerichts<input id="f-t" required></label>
+      <div class="two" style="gap:16px">
+        <label>Mahlzeit<select id="f-k"></select></label>
+        <label>Zeit in Minuten<input id="f-min" type="number" min="5" step="5" value="30"></label>
+      </div>
+      <label>Zutaten für 3 Portionen <small>Eine pro Zeile: Menge, Einheit, Zutat, nach | die Abteilung. Beispiel: 500 g Möhren | Gemüse &amp; Obst</small><textarea id="f-z" required></textarea></label>
+      <label>Zubereitung <small>Ein Schritt pro Zeile</small><textarea id="f-s" required></textarea></label>
+      <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;margin-bottom:6px">Möglich als IDDSI-Stufe <small style="font-weight:400;color:var(--mut)">mit kurzer Anleitung, wie man dahin kommt</small></legend><div id="f-l" style="display:grid;gap:8px"></div></fieldset>
+      <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;margin-bottom:6px">Geeignet für</legend><div class="two" id="f-d"></div></fieldset>
+      <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;margin-bottom:6px">Enthält (Allergene und mehr)</legend><div class="two" id="f-a"></div></fieldset>
+      <label>Quelle <small>Pflichtfeld. Eigenes Rezept: wer hat es erfunden. Fremdes Rezept: Link und freie Lizenz, z. B. CC BY-SA</small><input id="f-q" required placeholder="Eigenrezept, Küche Haus Sonnenhof, 2026"></label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn main" type="submit">Rezept speichern</button><button class="btn" type="button" id="f-copy">Als Text kopieren</button></div>
+      <p class="warn">Eigene Rezepte bleiben in diesem Browser. Mit „Als Text kopieren“ lassen sie sich weitergeben und fest in die Rezeptkiste aufnehmen.</p>
+    </form>
+    <h3 class="sub">Eigene Rezepte</h3><div id="ownlist"></div>
+  </section>
+
+  <section class="view" id="v-quellen" hidden>
+    <div class="sect"><h2>Quellen und Regeln</h2></div>
+    <div style="max-width:760px">
+      <p>In der Rezeptkiste stehen nur Rezepte, die frei genutzt werden dürfen: eigene Rezepte nach dem Schema unten, oder Rezepte mit freier Lizenz, zum Beispiel aus dem Wikibooks-Kochbuch (CC BY-SA). Bei jedem Rezept steht die Quelle. Es werden keine Bilder gespeichert.</p>
+      <h3 class="sub">Schema für jedes Rezept</h3>
+      <ul>
+        <li>Name, Mahlzeit, Zeit, Mengen für 3 Portionen</li>
+        <li>Zutaten mit Menge, Einheit und Abteilung im Laden (für die Einkaufsliste)</li>
+        <li>Zubereitung in kurzen Schritten</li>
+        <li>IDDSI-Stufen, in denen es sich zubereiten lässt, jeweils mit Anleitung</li>
+        <li>Geeignet für: vegetarisch, vegan, laktosefrei, glutenfrei, Diabetes, Schonkost</li>
+        <li>Enthält: Ei, Milch, Gluten, Fisch, Nüsse, Sellerie, Soja, Senf, Schwein</li>
+        <li>Quelle: Urheber und Lizenz oder „Eigenrezept“</li>
+      </ul>
+      <h3 class="sub">IDDSI-Stufen für Speisen</h3>
+      <div id="iddsi" style="display:grid;gap:8px"></div>
+      <h3 class="sub">Nährwerte</h3>
+      <p>Nährwerte sind ca.-Werte pro Standardportion (ein Drittel des Rezepts), berechnet aus gerundeten Richtwerten nach USDA FoodData Central (gemeinfrei). Filtergrenzen pro Portion: eiweißreich ab 20 g, fettarm bis 10 g, zuckerarm bis 10 g (natürlicher Zucker mitgezählt), energiearm bis 400 kcal, energiereich ab 500 kcal. Beim Energiebedarf wird angenommen: Hauptgericht 35 %, Frühstück und Abendessen je 25 %, Suppe 15 %, Nachtisch 10 % des Tagesbedarfs.</p>
+      <h3 class="sub">Weiterführend</h3>
+      <ul>
+        <li><a href="https://iddsi.org/framework" target="_blank" rel="noopener">IDDSI-Rahmenwerk</a> mit Testmethoden (Gabeldrucktest, Löffelkipptest), auch auf Deutsch</li>
+        <li><a href="https://de.wikibooks.org/wiki/Kochbuch" target="_blank" rel="noopener">Wikibooks-Kochbuch</a>, freie Rezepte unter CC BY-SA</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>Die Startrezepte sind Eigenrezepte dieser Rezeptkiste (frei nutzbar, CC0). Mengen sind für 3 Portionen und lassen sich anpassen.</p>
+  <p>Keine medizinische Beratung. Konsistenz vor dem Servieren prüfen. IDDSI-Farben und Namen nach iddsi.org (CC BY-SA 4.0).</p>
+</div></footer>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const IDD={7:['Normal','Feste Kost wie gewohnt.'],6:['Weich & mundgerecht','Weich, saftig, Stücke höchstens 1,5 cm, mit der Gabel zerdrückbar.'],5:['Zerkleinert & feucht','Fein zerkleinert (Stücke höchstens 4 mm), feucht und gebunden, kaum kauen.'],4:['Püriert','Glatt, ohne Klümpchen, hält auf dem Löffel die Form, fällt beim Kippen ab.'],3:['Flüssig-püriert','Glatt, fließt langsam vom Löffel, kann aus dem Becher getrunken werden.']};
+const DRINK={0:'Dünnflüssig',1:'Sehr leicht angedickt',2:'Leicht angedickt',3:'Mäßig angedickt',4:'Stark angedickt'};
+const DIETS={vegetarisch:'Vegetarisch',vegan:'Vegan',laktosefrei:'Laktosefrei',glutenfrei:'Glutenfrei',diabetes:'Diabetes',schonkost:'Schonkost, leicht verdaulich'};
+const ALL={ei:'Ei',milch:'Milch',gluten:'Gluten',fisch:'Fisch',nuss:'Nüsse',sellerie:'Sellerie',soja:'Soja',senf:'Senf',schwein:'Schwein'};
+const CATS=['Frühstück','Suppe','Hauptgericht','Abendessen','Nachtisch'];
+const G='Gemüse & Obst',F='Fleisch & Fisch',K='Kühlregal',V='Vorrat',T='Tiefkühl',B='Brot';
+const SRC='Eigenrezept der Rezeptkiste, Schema v1 (CC0)';
+const R=[
+{id:'moehrensuppe',t:'Möhren-Kartoffel-Suppe mit Ingwer',k:'Suppe',min:35,z:[[500,'g','Möhren',G],[250,'g','Kartoffeln, mehligkochend',G],[1,'Stk','Zwiebel',G],[10,'g','Ingwer, frisch',G],[800,'ml','Gemüsebrühe, glutenfrei',V],[100,'ml','Kokosmilch',V],[1,'EL','Rapsöl',V],[1,'Prise','Salz, Muskat',V]],
+s:['Möhren, Kartoffeln und Zwiebel schälen und klein würfeln, Ingwer reiben.','Zwiebel im Öl glasig dünsten, Möhren, Kartoffeln und Ingwer kurz mitdünsten.','Brühe angießen und 20 Minuten weich kochen.','Kokosmilch dazugeben, sehr fein pürieren, mit Salz und Muskat abschmecken.'],
+d:['vegan','vegetarisch','laktosefrei','glutenfrei','diabetes','schonkost'],a:['sellerie'],
+l:{7:'Wie beschrieben.',4:'Etwas weniger Brühe nehmen, sehr fein pürieren und durch ein Sieb streichen. Wenn nötig mit Kartoffelflocken andicken, bis sie auf dem Löffel die Form hält.',3:'Fein pürieren, durch ein Sieb streichen und so viel Brühe zugeben, dass sie langsam vom Löffel fließt.'}},
+{id:'frikassee',t:'Hühnerfrikassee mit Reis',k:'Hauptgericht',min:45,z:[[400,'g','Hähnchenbrustfilet',F],[200,'g','Möhren',G],[150,'g','Erbsen',T],[600,'ml','Hühnerbrühe',V],[30,'g','Butter',K],[30,'g','Weizenmehl',V],[100,'ml','Sahne',K],[1,'TL','Zitronensaft',V],[200,'g','Reis',V]],
+s:['Reis nach Packung garen.','Hähnchen in der heißen Brühe 15 Minuten leise ziehen lassen, herausnehmen und klein schneiden.','Möhren in Scheiben 8 Minuten in der Brühe garen, Erbsen 3 Minuten mitgaren. Abgießen, Brühe auffangen.','Butter schmelzen, Mehl darin anschwitzen, 500 ml Brühe nach und nach einrühren, 5 Minuten köcheln.','Sahne und Zitronensaft einrühren, Fleisch und Gemüse zurück in die Soße geben.'],
+d:['diabetes','schonkost'],a:['milch','gluten','sellerie'],
+l:{7:'Wie beschrieben.',6:'Fleisch und Möhren in Stücke von höchstens 1,5 cm schneiden, Möhren gabelweich garen. Reis durch Kartoffelpüree ersetzen.',5:'Fleisch und Möhren sehr fein hacken (höchstens 4 mm) und gut mit Soße binden, Erbsen zerdrücken. Kartoffelpüree statt Reis.',4:'Eine Portion mit reichlich Soße fein pürieren, Erbsen durch ein Sieb streichen (Schalen). Kartoffelpüree statt Reis, Bestandteile getrennt anrichten.'}},
+{id:'lachs',t:'Lachs mit Kartoffelpüree und Spinat',k:'Hauptgericht',min:35,z:[[360,'g','Lachsfilet ohne Haut',F],[700,'g','Kartoffeln, mehligkochend',G],[300,'g','Blattspinat',T],[150,'ml','Milch',K],[20,'g','Butter',K],[0.5,'Stk','Zitrone',G],[1,'EL','Rapsöl',V],[1,'Prise','Salz, Muskat',V]],
+s:['Kartoffeln schälen und in Salzwasser 20 Minuten weich kochen.','Spinat in einem Topf bei mittlerer Hitze auftauen und garen, mit Salz und Muskat würzen.','Lachs in 3 Stücke teilen, auf Gräten prüfen, in wenig Öl bei mittlerer Hitze 4 Minuten je Seite braten.','Milch und Butter erwärmen, Kartoffeln abgießen und damit zu Püree stampfen. Mit Zitrone servieren.'],
+d:['glutenfrei','diabetes','schonkost'],a:['fisch','milch'],
+l:{7:'Wie beschrieben.',6:'Lachs ist gabelweich; Gräten sicher entfernen, in Stücke von höchstens 1,5 cm teilen. Spinat fein hacken.',5:'Lachs mit der Gabel fein zerdrücken und mit etwas Püree oder heller Soße binden. Spinat sehr fein hacken und gut abtropfen lassen.',4:'Lachs mit etwas warmer Milch glatt pürieren, Spinat pürieren und wenn nötig andicken. Püree ohne Klümpchen. Getrennt anrichten.'}},
+{id:'griessbrei',t:'Grießbrei mit Apfelmus',k:'Frühstück',min:15,z:[[750,'ml','Milch',K],[75,'g','Weichweizengrieß',V],[1,'EL','Zucker',V],[1,'Prise','Salz',V],[300,'g','Apfelmus ohne Zucker',V],[1,'Prise','Zimt',V]],
+s:['Milch mit Salz und Zucker aufkochen.','Grieß unter Rühren einrieseln lassen und bei kleiner Hitze 5 Minuten quellen lassen, dabei rühren.','Mit Apfelmus und Zimt servieren.'],
+d:['vegetarisch','schonkost'],a:['milch','gluten'],
+l:{7:'Wie beschrieben.',6:'Wie beschrieben.',5:'Wie beschrieben, Brei weich halten.',4:'Mit dem Schneebesen glatt rühren, keine Klümpchen. Dickt beim Abkühlen nach: vor dem Servieren mit dem Löffelkipptest prüfen, wenn nötig etwas warme Milch einrühren.'},
+note:'Bei Diabetes: Zucker weglassen, Apfelmus ohne Zucker nehmen und die Kohlenhydrate einplanen.'},
+{id:'haferbrei',t:'Haferbrei mit Banane',k:'Frühstück',min:10,z:[[120,'g','Haferflocken, zart',V],[600,'ml','Milch',K],[1,'Stk','Banane, reif',G],[1,'Prise','Zimt, Salz',V]],
+s:['Haferflocken mit Milch und Salz aufkochen und 5 Minuten bei kleiner Hitze quellen lassen.','Banane zerdrücken und unterrühren, mit Zimt bestreuen.'],
+d:['vegetarisch','diabetes','schonkost'],a:['gluten','milch'],
+l:{7:'Wie beschrieben.',5:'Haferflocken weich kochen, Banane fein zerdrücken, Brei feucht halten.',4:'Fertigen Brei fein pürieren und wenn nötig mit warmer Milch glatt rühren.'},
+note:'Laktosefrei mit laktosefreier Milch, glutenfrei nur mit glutenfreien Haferflocken.'},
+{id:'dal',t:'Rote-Linsen-Dal mit Reis',k:'Hauptgericht',min:35,z:[[200,'g','Rote Linsen',V],[200,'g','Möhren',G],[1,'Stk','Zwiebel',G],[400,'g','Tomaten, stückig (Dose)',V],[200,'ml','Kokosmilch',V],[500,'ml','Gemüsebrühe, glutenfrei',V],[1,'TL','Kurkuma',V],[1,'TL','Kreuzkümmel, gemahlen',V],[1,'EL','Rapsöl',V],[150,'g','Reis',V]],
+s:['Reis nach Packung garen.','Zwiebel und Möhren fein würfeln und im Öl andünsten, Gewürze kurz mitrösten.','Linsen abspülen und mit Tomaten und Brühe dazugeben, 15 Minuten köcheln, bis die Linsen zerfallen.','Kokosmilch einrühren und mild abschmecken.'],
+d:['vegan','vegetarisch','laktosefrei','glutenfrei','diabetes'],a:['sellerie'],
+l:{7:'Wie beschrieben.',6:'Dal sämig kochen, Reis durch Kartoffelpüree ersetzen.',5:'Dal sehr sämig kochen und grob pürieren, ohne Reis.',4:'Dal fein pürieren und durch ein Sieb streichen, ohne Reis.'},
+note:'Linsen können anfangs blähen. Bei empfindlichem Bauch kleinere Portion.'},
+{id:'ruehrei',t:'Weiches Rührei mit Tomate',k:'Abendessen',min:15,z:[[6,'Stk','Eier',K],[90,'ml','Milch',K],[2,'Stk','Tomaten',G],[10,'g','Butter',K],[1,'Bund','Schnittlauch',G],[3,'Scheiben','Vollkornbrot',B]],
+s:['Eier mit Milch und einer Prise Salz verquirlen.','Butter bei kleiner Hitze schmelzen, Eier hineingeben und langsam stocken lassen, dabei vom Rand zur Mitte schieben. Noch feucht vom Herd nehmen.','Tomaten in Spalten schneiden, Schnittlauch fein schneiden und darüberstreuen. Mit Brot servieren.'],
+d:['vegetarisch','diabetes'],a:['ei','milch','gluten'],
+l:{7:'Wie beschrieben.',6:'Rührei weich und feucht lassen. Tomaten häuten, Kerne entfernen, klein schneiden. Brot weglassen.',5:'Rührei fein zerkleinern und mit etwas Milch feucht halten, ohne Brot und Tomate.',4:'Rührei mit warmer Milch glatt pürieren, ohne Brot, Tomate und Schnittlauch.'},
+note:'Ohne Brot glutenfrei.'},
+{id:'pute',t:'Putengeschnetzeltes mit Zucchini und Nudeln',k:'Hauptgericht',min:30,z:[[400,'g','Putenbrust',F],[300,'g','Zucchini',G],[200,'ml','Kochsahne',K],[200,'ml','Gemüsebrühe',V],[1,'TL','Paprikapulver, edelsüß',V],[1,'TL','Speisestärke',V],[1,'EL','Rapsöl',V],[250,'g','Nudeln ohne Ei',V]],
+s:['Nudeln nach Packung weich kochen.','Pute in schmale Streifen schneiden und im Öl rundum anbraten, herausnehmen.','Zucchini schälen, würfeln und 3 Minuten dünsten. Brühe und Sahne angießen, Paprika einrühren.','Stärke mit wenig Wasser anrühren und die Soße damit binden. Fleisch zurückgeben und 3 Minuten ziehen lassen.'],
+d:['diabetes','schonkost'],a:['gluten','milch','sellerie'],
+l:{7:'Wie beschrieben.',6:'Fleisch in Stücke von höchstens 1,5 cm schneiden und zart garen. Nudeln sehr weich kochen und klein schneiden.',5:'Fleisch fein hacken (höchstens 4 mm) und mit Soße binden. Nudeln sehr weich kochen und fein hacken.',4:'Fleisch mit Soße glatt pürieren. Nudeln mit Soße getrennt pürieren oder Kartoffelpüree nehmen.'}},
+{id:'hackbaellchen',t:'Hackbällchen in Tomatensoße mit Püree',k:'Hauptgericht',min:45,z:[[400,'g','Rinderhackfleisch',F],[1,'Stk','Ei',K],[30,'g','Paniermehl',V],[1,'Stk','Zwiebel, klein',G],[500,'g','Passierte Tomaten',V],[1,'TL','Oregano',V],[700,'g','Kartoffeln, mehligkochend',G],[150,'ml','Milch',K],[20,'g','Butter',K]],
+s:['Kartoffeln schälen und 20 Minuten weich kochen.','Zwiebel sehr fein reiben. Hack mit Ei, Paniermehl, Zwiebel und Salz verkneten, walnussgroße Bällchen formen.','Passierte Tomaten mit Oregano aufkochen, Bällchen hineinlegen und zugedeckt 15 Minuten leise garen.','Kartoffeln mit warmer Milch und Butter zu Püree stampfen.'],
+d:['diabetes'],a:['ei','gluten','milch'],
+l:{7:'Wie beschrieben.',6:'Bällchen in der Soße weich garen und in Stücke von höchstens 1,5 cm teilen.',5:'Bällchen mit der Gabel fein zerdrücken und mit reichlich Soße binden.',4:'Bällchen mit Soße glatt pürieren. Püree ohne Klümpchen.'}},
+{id:'quarkcreme',t:'Quarkcreme mit Beeren',k:'Nachtisch',min:10,z:[[500,'g','Magerquark',K],[150,'g','Naturjoghurt',K],[250,'g','Himbeeren',T],[2,'EL','Milch',K]],
+s:['Beeren auftauen lassen.','Quark, Joghurt und Milch glatt rühren.','Beeren darübergeben. Wer mag, süßt mit etwas Honig (nicht bei Diabetes).'],
+d:['vegetarisch','glutenfrei','diabetes'],a:['milch'],
+l:{7:'Wie beschrieben.',6:'Wie beschrieben.',5:'Beeren fein zerdrücken und unterrühren.',4:'Beeren pürieren und durch ein feines Sieb streichen (Kerne), mit dem glatten Quark verrühren.'}},
+{id:'gratin',t:'Kartoffel-Blumenkohl-Gratin',k:'Hauptgericht',min:55,z:[[700,'g','Kartoffeln, festkochend',G],[500,'g','Blumenkohl',G],[200,'ml','Milch',K],[100,'ml','Sahne',K],[1,'Stk','Ei',K],[80,'g','Käse, gerieben',K],[1,'Prise','Salz, Muskat',V]],
+s:['Ofen auf 180 °C Umluft vorheizen.','Kartoffeln schälen und in dünne Scheiben schneiden, Blumenkohl in kleine Röschen teilen und 5 Minuten vorgaren.','Alles in eine Form schichten. Milch, Sahne, Ei, Salz und Muskat verquirlen und darübergießen.','Mit Käse bestreuen und 35 Minuten backen, bis die Kartoffeln weich sind.'],
+d:['vegetarisch','glutenfrei','diabetes'],a:['milch','ei'],
+l:{7:'Wie beschrieben.',6:'Kruste weglassen, Gemüse in Stücke von höchstens 1,5 cm schneiden.',5:'Ohne Kruste mit der Gabel fein zerdrücken und mit etwas Milch feucht halten.',4:'Ohne Kruste mit warmer Milch glatt pürieren.'}},
+{id:'huehnersuppe',t:'Hühnersuppe mit Gemüse',k:'Suppe',min:70,z:[[500,'g','Hähnchenkeulen',F],[1,'Bund','Suppengrün',G],[1200,'ml','Wasser',V],[80,'g','Suppennudeln',V],[1,'Bund','Petersilie',G],[1,'Prise','Salz',V]],
+s:['Hähnchenkeulen mit Wasser und Salz aufkochen, Schaum abschöpfen, 40 Minuten leise köcheln.','Suppengrün putzen, klein würfeln und 15 Minuten mitkochen.','Fleisch herausnehmen, von Haut und Knochen lösen, klein schneiden und zurückgeben.','Nudeln in der Suppe weich kochen, mit Petersilie bestreuen.'],
+d:['laktosefrei','diabetes','schonkost'],a:['sellerie','gluten','ei'],
+l:{7:'Wie beschrieben. Achtung: Suppe mit Einlage ist eine gemischte Konsistenz (dünn und fest) und bei Schluckstörungen ungeeignet.',4:'Fleisch und Gemüse ohne Nudeln mit wenig Brühe glatt pürieren, durch ein Sieb streichen, wenn nötig mit Kartoffelflocken andicken.',3:'Fleisch und Gemüse ohne Nudeln mit Brühe sehr fein pürieren und durch ein Sieb streichen, bis sie langsam vom Löffel fließt.'}}
+];
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+/* Nährwerte je 100 g: kcal, Eiweiß, Fett, Zucker; Gramm je Stück/Bund/Scheibe. Gerundete Richtwerte nach USDA FoodData Central (gemeinfrei). */
+const NUT=[['möhren',36,.8,.2,4.7],['kartoffeln',77,2,.1,.8],['zwiebel, klein',40,1.1,.1,4.2,50],['zwiebel',40,1.1,.1,4.2,80],['ingwer',80,1.8,.8,1.7],['gemüsebrühe',3,.1,.1,.3],['hühnerbrühe',4,.5,.2,.2],['kokosmilch',190,2,19,2],['rapsöl',900,0,100,0],['hähnchenbrust',110,23,1.5,0],['hähnchenkeulen',130,14,8,0],['erbsen',80,5.4,.4,5.7],['butter',740,.7,82,.6],['weizenmehl',340,10,1,.5],['kochsahne',160,3,15,3.5],['sahne',290,2.4,30,3],['zitronensaft',25,.4,.2,2.5],['zitrone',30,.7,.3,2.5,100],['reis',350,7,.6,.1],['lachs',200,20,13,0],['blattspinat',23,2.9,.4,.4],['milch',64,3.3,3.5,4.8],['weichweizengrieß',330,10,1,.5],['zucker',400,0,0,100],['apfelmus',50,.2,.1,11],['haferflocken',370,13,7,1],['banane',90,1.1,.3,12,120],['rote linsen',340,25,1.5,2],['tomaten, stückig',21,1.1,.2,3.5],['passierte tomaten',30,1.4,.2,4.5],['tomaten',18,.9,.2,2.6,100],['eier',143,12.5,10,.4,60],['ei',143,12.5,10,.4,60],['schnittlauch',30,3,.7,1.8,30],['vollkornbrot',220,7,1.5,3,50],['putenbrust',105,24,1,0],['zucchini',17,1.2,.3,2.5],['speisestärke',350,.3,.1,0],['nudeln',350,12,1.5,3],['suppennudeln',350,12,1.5,3],['rinderhackfleisch',220,20,15,0],['paniermehl',360,12,2,5],['magerquark',67,12,.3,4],['naturjoghurt',62,3.5,3.5,4.5],['himbeeren',43,1.2,.3,4.5],['blumenkohl',25,2,.3,2.4],['käse',380,27,29,.1],['suppengrün',30,1,.2,4,400],['petersilie',36,3,.8,.9,30],['wasser',0,0,0,0],['salz',0,0,0,0],['zimt',0,0,0,0],['kurkuma',0,0,0,0],['kreuzkümmel',0,0,0,0],['paprikapulver',0,0,0,0],['oregano',0,0,0,0]];
+const UNIT={g:1,ml:1,kg:1000,l:1000,EL:10,TL:4,Prise:0,Dose:400,Pck:10};
+const NF={eiweiss:['Eiweißreich','mindestens 20 g Eiweiß',n=>n.p>=20],fettarm:['Fettarm','höchstens 10 g Fett',n=>n.f<=10],zuckerarm:['Zuckerarm','höchstens 10 g Zucker',n=>n.z<=10],leicht:['Energiearm','höchstens 400 kcal',n=>n.k<=400],kraeftig:['Energiereich','mindestens 500 kcal',n=>n.k>=500]};
+const NEED={0:'kein Wert',1600:'1.600 kcal (wenig Bewegung)',2000:'2.000 kcal (mittel)',2500:'2.500 kcal (viel Bewegung)'};
+const SHARE={'Frühstück':.25,'Abendessen':.25,'Hauptgericht':.35,'Suppe':.15,'Nachtisch':.1};
+const S={f:load('rk-filter',{lv:[],d:[],a:[],n:[],need:0}),own:load('rk-eigene',[]),shop:load('rk-einkauf',[{id:'moehrensuppe',p:3},{id:'lachs',p:3}]),got:load('rk-hab',[]),cat:'',sel:null,showall:false,adj:load('rk-anpass',{}),edit:false};
+const eff=r=>{const a=S.adj[r.id];if(!a)return{...r,_b:r.z.length};const z=r.z.map((x,i)=>a.q&&a.q[i]!=null?[a.q[i],...x.slice(1)]:x).concat(a.add||[]);return{...r,z,_b:r.z.length,adj:true}};
+const recipes=()=>[...R,...S.own].map(eff);
+const byId=id=>recipes().find(r=>r.id===id);
+const levels=r=>Object.keys(r.l).map(Number).sort((a,b)=>b-a);
+const lvFor=(r,st)=>levels(r).find(l=>l<=st);
+const nut=r=>{const t={k:0,p:0,f:0,z:0,miss:[]};for(const[q,u,name]of r.z){const n=name.toLowerCase(),e=NUT.find(x=>n.startsWith(x[0]));if(!e){t.miss.push(name);continue}const g=q*(UNIT[u]??e[5]??0);t.k+=g*e[1]/100;t.p+=g*e[2]/100;t.f+=g*e[3]/100;t.z+=g*e[4]/100}for(const k of'kpfz')t[k]/=3;return t};
+const why=r=>{const w=[],f=S.f;for(const l of f.lv)if(lvFor(r,l)==null)w.push('nicht als IDDSI '+l);for(const d of f.d)if(!r.d.includes(d))w.push('nicht '+DIETS[d].split(',')[0].toLowerCase());for(const a of f.a)if(r.a.includes(a))w.push('enthält '+ALL[a]);const n=nut(r);for(const k of f.n)if(!NF[k][2](n))w.push('nicht '+NF[k][0].toLowerCase());return w};
+const kc=v=>Math.round(v/10)*10,gr=v=>Math.round(v);
+const anyF=()=>S.f.lv.length+S.f.d.length+S.f.a.length+S.f.n.length;
+const dots=r=>levels(r).map(l=>`<span class="dot l${l}" title="IDDSI ${l}: ${IDD[l][0]}">${l}</span>`).join('');
+const fmt=(q,u)=>{if(!q)return '';let v=q;if(/^(g|ml)$/.test(u))v=v>=100?Math.round(v/10)*10:Math.round(v/5)*5||v;else v=Math.round(v*2)/2;return String(v).replace('.',',')+' '+u};
+const norm=s=>s.toLowerCase().replace(/[^a-zäöüß ]/g,' ');
+const matches=(r,have)=>{const need=r.z.filter(z=>z[3]!==V);const got=need.filter(z=>have.some(h=>norm(z[2]).includes(h)));return{got,miss:need.filter(z=>!got.includes(z))}};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,1800)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Kopiert')}catch{toast('Kopieren ging nicht, bitte Text markieren')}};
+
+function fbar(){
+  const f=S.f,ch=(g,k,label,extra='')=>`<button class="pick" data-g="${g}" data-v="${k}" aria-pressed="${f[g].includes(g==='lv'?+k:k)}"${extra}>${label}</button>`;
+  $('#fbar').innerHTML=`<div class="frow"><span>Konsistenz</span>${[7,6,5,4,3].map(l=>ch('lv',l,`<span class="dot l${l}">${l}</span>${l==4?'Püriert, Breikost':IDD[l][0]}`)).join('')}</div>
+  <div class="frow"><span>Kostform</span>${Object.entries(DIETS).map(([k,v])=>ch('d',k,v.split(',')[0])).join('')}</div>
+  <div class="frow"><span>Ohne</span>${Object.entries(ALL).map(([k,v])=>ch('a',k,v)).join('')}</div>
+  <div class="frow"><span>Nährwerte</span>${Object.entries(NF).map(([k,v])=>ch('n',k,v[0],` title="pro Portion ${v[1]}"`)).join('')}</div>
+  <div class="frow"><span>Energiebedarf</span>${Object.entries(NEED).map(([k,v])=>`<button class="pick" data-need="${k}" aria-pressed="${S.f.need==k}">${k==0?'Standardportion':v.split(' (')[0]+' am Tag'}</button>`).join('')}${anyF()?'<button class="pick reset" data-reset>Alle Filter aus</button>':''}</div>`;
+}
+function cards(){
+  $('#cats').innerHTML=['',...CATS].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${S.cat===c}">${c||'Alle'}</button>`).join('');
+  const q=norm($('#q').value).trim(),have=$('#have').value.split(',').map(norm).map(s=>s.trim()).filter(Boolean)
+  let list=recipes().filter(r=>(!S.cat||r.k===S.cat)&&(!q||norm(r.t+' '+r.z.map(z=>z[2]).join(' ')).includes(q)));
+  const info=list.map(r=>({r,bad:why(r),m:have.length?matches(r,have):null}));
+  const sorter=(a,b)=>have.length?(b.m.got.length-a.m.got.length)||(a.m.miss.length-b.m.miss.length):0;
+  const ok=info.filter(x=>!x.bad.length).sort(sorter),no=info.filter(x=>x.bad.length).sort(sorter);
+  const card=x=>{const r=x.r;return `<button class="rc${x.bad.length?' off':''}" data-r="${esc(r.id)}"><div class="lv">${dots(r)}</div><h3>${esc(r.t)}</h3><div class="meta">${esc(r.k)} · ${r.min} Min.${r.adj?' · <b style="color:var(--car)">angepasst</b>':''}</div>${x.m?`<div class="have"><b>${x.m.got.length} von ${x.m.got.length+x.m.miss.length}</b> da${x.m.miss.length?', fehlt: '+esc(x.m.miss.slice(0,3).map(z=>z[2].split(',')[0]).join(', '))+(x.m.miss.length>3?' …':''):''}</div>`:''}<div class="nm">ca. <span style="white-space:nowrap">${kc(nut(x.r).k)} kcal</span> · <span style="white-space:nowrap">${gr(nut(x.r).p)} g Eiweiß</span> · <span style="white-space:nowrap">${gr(nut(x.r).f)} g Fett</span> · <span style="white-space:nowrap">${gr(nut(x.r).z)} g Zucker</span></div>${anyF()?(x.bad.length?`<div class="fit no">${esc(x.bad.join(', '))}</div>`:`<div class="fit">Passt zu allen Filtern</div>`):''}</button>`};
+  $('#rtitle').textContent=anyF()?'Passt zu den Filtern':'Alle Rezepte';
+  $('#rcount').textContent=ok.length+' Rezepte';
+  $('#cards').innerHTML=ok.map(card).join('')||'<div class="empty">Kein Rezept passt zu allen gewählten Filtern. Einen Filter abwählen oder links den Haken setzen, dann stehen unten die Rezepte mit Grund.</div>';
+  $('#others').innerHTML=no.length?(S.showall?`<h3 class="sub">Passt nicht zu allen Filtern (${no.length})</h3><div class="cards">${no.map(card).join('')}</div>`:`<p class="have" style="margin-top:16px">${no.length} weitere Rezepte passen nicht zu allen Filtern. Haken links setzen, um sie mit Grund zu sehen.</p>`):'';
+}
+function detail(go){
+  const r=S.sel&&byId(S.sel);if(!r){$('#detail').innerHTML='';return}
+  const p=S.portions||3,f=p/3,n=nut(r),lvs=S.f.lv.length?[...S.f.lv].sort((a,b)=>b-a):levels(r),need=+S.f.need,share=SHARE[r.k]||.25,target=need*share,fac=need?Math.round(target/n.k*10)/10:0;
+  $('#detail').innerHTML=`<article class="det"><div class="dhead"><div><div class="lv" style="display:flex;gap:4px;margin-bottom:8px">${dots(r)}</div><h2>${esc(r.t)}</h2><div class="meta" style="color:var(--mut);margin-top:6px">${esc(r.k)} · ${r.min} Minuten</div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="stepper"><button class="btn small" data-pp="-1" aria-label="Weniger Portionen">−</button><b>${p} Portionen</b><button class="btn small" data-pp="1" aria-label="Mehr Portionen">+</button></span><button class="btn small main" data-add="${esc(r.id)}">Auf die Einkaufsliste</button><button class="btn small" data-close>Schließen</button></div></div>
+  <div class="tags">${r.d.map(d=>`<span class="tag">${esc(DIETS[d]||d)}</span>`).join('')}${r.a.map(a=>`<span class="tag a">enthält ${esc(ALL[a]||a)}</span>`).join('')}</div>
+  <div class="dcols"><div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 class="sub" style="margin:0">Zutaten</h3><span style="display:flex;gap:6px">${r.adj?'<button class="btn small" data-adjreset>Original</button>':''}<button class="btn small" data-edit aria-pressed="${S.edit}">${S.edit?'Fertig':'Anpassen'}</button></span></div>
+  ${S.edit?`<p class="have">Mengen für 3 Standardportionen ändern, 0 nimmt eine Zutat heraus. Nährwerte und Filter rechnen sofort mit. Gespeichert wird in diesem Browser.</p><ul class="zt">${r.z.map((z,i)=>`<li style="grid-template-columns:6.5em minmax(0,1fr) auto;align-items:center"><span class="q"><input type="number" min="0" step="any" value="${z[0]}" data-qi="${i}" aria-label="Menge ${esc(z[2])}" style="min-height:38px;padding:4px 8px;text-align:right"></span><span${z[0]?'':' style="text-decoration:line-through;color:var(--mut)"'}>${esc(z[1])} ${esc(z[2])}</span><button class="btn small" data-zero="${i}" aria-label="${esc(z[2])} herausnehmen">✕</button></li>`).join('')}</ul>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 6em auto;gap:6px;margin-top:10px"><select id="addz" aria-label="Zutat hinzufügen">${NUT.filter(x=>x[1]>0&&!x[5]).map(x=>`<option>${esc(x[0][0].toUpperCase()+x[0].slice(1))}</option>`).join('')}</select><input id="addq" type="number" min="1" value="50" aria-label="Gramm"><button class="btn small" data-addz>+ g</button></div>`
+  :`<ul class="zt">${r.z.filter(z=>z[0]||z[1]==='Prise').map(z=>`<li><span class="q">${esc(fmt(z[0]*f,z[1]))}</span><span>${esc(z[2])}</span></li>`).join('')}</ul>`}</div>
+  <div><h3 class="sub" style="margin-top:0">Zubereitung</h3><ol>${r.s.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${r.note?`<p class="warn">${esc(r.note)}</p>`:''}</div></div>
+  <div class="nut"><div><b>${kc(n.k)} kcal</b><span>Energie</span></div><div><b>${gr(n.p)} g</b><span>Eiweiß</span></div><div><b>${gr(n.f)} g</b><span>Fett</span></div><div><b>${gr(n.z)} g</b><span>Zucker</span></div></div>
+  <p class="have" style="margin:8px 0 0">Pro Standardportion (ein Drittel des Rezepts), ca.-Werte.${n.miss.length?' Ohne: '+esc(n.miss.join(', '))+'.':''}${need?` Bei ${esc(NEED[need].split(' (')[0])} am Tag sind für ${esc(r.k)} etwa ${Math.round(target/10)*10} kcal sinnvoll, also <b>etwa ${String(fac).replace('.',',')} Standardportionen</b> pro Person.`:''}</p>
+  <h3 class="sub">${S.f.lv.length?'So geht es in den gewählten Konsistenzen':'Konsistenzstufen'}</h3><div class="adapt">${lvs.map(st=>{const lv=lvFor(r,st);return `<div class="ad"><span class="dot l${st}">${st}</span><div><b>${esc(IDD[st][0])}</b>${lv!=null&&lv!==st?` · zubereitet als ${lv} ${esc(IDD[lv][0])}`:''}<p>${lv==null?'<span style="color:var(--no)">In dieser Konsistenz nicht möglich.</span>':esc(r.l[lv])}</p></div></div>`}).join('')}</div>
+  <p class="warn">Konsistenz vor dem Servieren mit Gabeldruck- und Löffelkipptest prüfen.</p>
+  <p class="src">Quelle: ${esc(r.q||SRC)}</p></article>`;
+  if(go)$('#detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+}
+function shop(){
+  S.shop=S.shop.filter(x=>byId(x.id));
+  $('#shopn').hidden=!S.shop.length;$('#shopn').textContent=S.shop.length;
+  $('#shoprec').innerHTML=S.shop.map((x,i)=>`<div class="li"><span><b>${esc(byId(x.id).t)}</b></span><span class="stepper"><button class="btn small" data-sp="${i}" data-d="-1" aria-label="Weniger">−</button><span style="white-space:nowrap">${x.p} Port.</span><button class="btn small" data-sp="${i}" data-d="1" aria-label="Mehr">+</button><button class="btn small" data-rm="${i}" aria-label="Entfernen">✕</button></span></div>`).join('')||'<div class="empty">Noch nichts geplant. Bei einem Rezept „Auf die Einkaufsliste“ drücken.</div>';
+  const m=new Map();for(const x of S.shop){const r=byId(x.id);for(const z of r.z){if(!z[0]&&z[1]!=='Prise')continue;const k=z[2]+'|'+z[1];const e=m.get(k)||{n:z[2],u:z[1],q:0,dp:z[3]};e.q+=z[0]*x.p/3;m.set(k,e)}}
+  const dp=[G,F,K,T,B,V],groups=[...new Set([...dp,...[...m.values()].map(e=>e.dp)])];
+  $('#shoplist').innerHTML=groups.map(g=>{const it=[...m.values()].filter(e=>e.dp===g).sort((a,b)=>a.n.localeCompare(b.n,'de'));return it.length?`<div class="dept">${esc(g===V?'Vorrat (prüfen)':g)}</div>`+it.map(e=>{const k=e.n+'|'+e.u,d=S.got.includes(k);return `<label class="it${d?' done':''}"><input type="checkbox" data-k="${esc(k)}"${d?' checked':''}><span>${esc(e.n)}</span><span class="q">${esc(fmt(e.q,e.u))}</span></label>`}).join(''):''}).join('');
+  S.text=groups.map(g=>{const it=[...m.values()].filter(e=>e.dp===g&&!S.got.includes(e.n+'|'+e.u));return it.length?g+'\n'+it.map(e=>'- '+fmt(e.q,e.u)+' '+e.n).join('\n'):''}).filter(Boolean).join('\n\n');
+  save('rk-einkauf',S.shop);save('rk-hab',S.got);
+}
+function form(){
+  $('#f-k').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+  $('#f-l').innerHTML=[7,6,5,4,3].map(l=>`<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center"><label class="ck"><input type="checkbox" data-fl="${l}"${l==7?' checked':''}><span class="dot l${l}">${l}</span></label><input data-flt="${l}" placeholder="${l==7?'Wie beschrieben.':'So geht es als '+IDD[l][0]}" aria-label="Anleitung für Stufe ${l}"></div>`).join('');
+  $('#f-d').innerHTML=Object.entries(DIETS).map(([k,v])=>`<label class="ck"><input type="checkbox" data-fd="${k}">${v.split(',')[0]}</label>`).join('');
+  $('#f-a').innerHTML=Object.entries(ALL).map(([k,v])=>`<label class="ck"><input type="checkbox" data-fa="${k}">${v}</label>`).join('');
+  $('#iddsi').innerHTML=[7,6,5,4,3].map(l=>`<div class="ad"><span class="dot l${l}">${l}</span><div><b>${IDD[l][0]}</b><p>${IDD[l][1]}</p></div></div>`).join('');
+}
+function own(){$('#ownlist').innerHTML=S.own.map(r=>`<div class="li"><span><b>${esc(r.t)}</b> <span class="have">${esc(r.q)}</span></span><span style="display:flex;gap:6px"><button class="btn small" data-ocp="${esc(r.id)}">Kopieren</button><button class="btn small" data-odel="${esc(r.id)}">Löschen</button></span></div>`).join('')||'<p class="have">Noch keine eigenen Rezepte.</p>'}
+function readForm(){
+  const z=$('#f-z').value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const[a,dp]=s.split('|').map(x=>x.trim());const m=a.match(/^([\d.,\/]+)?\s*(g|kg|ml|l|Stk|EL|TL|Prise|Bund|Dose|Pck|Scheiben)?\.?\s+(.+)$/i)||[];let q=m[1]?Number(m[1].replace(',','.')):0;if(m[1]&&m[1].includes('/')){const[x,y]=m[1].split('/');q=x/y}return[q||0,m[2]||'',m[3]||a,dp||V]});
+  const l={};document.querySelectorAll('[data-fl]').forEach(c=>{if(c.checked)l[c.dataset.fl]=$(`[data-flt="${c.dataset.fl}"]`).value.trim()||'Wie beschrieben.'});
+  return{id:'eigen-'+Date.now(),t:$('#f-t').value.trim(),k:$('#f-k').value,min:Number($('#f-min').value)||30,z,s:$('#f-s').value.split('\n').map(s=>s.trim()).filter(Boolean),d:[...document.querySelectorAll('[data-fd]:checked')].map(c=>c.dataset.fd),a:[...document.querySelectorAll('[data-fa]:checked')].map(c=>c.dataset.fa),l,q:$('#f-q').value.trim()};
+}
+function route(){
+  const v=(location.hash||'#rezepte').slice(1),ok=['rezepte','klienten','einkauf','neues-rezept','quellen'].includes(v)?v:'rezepte';
+  document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+ok);
+  $('#fbar').hidden=ok!=='rezepte';
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',t.dataset.v===ok));
+}
+function keep(){const y=scrollY;detail();scrollTo(0,y)}
+function saveAdj(){save('rk-anpass',S.adj);keep();cards();shop()}
+function setQ(i,v){const r=byId(S.sel),a=S.adj[S.sel]||(S.adj[S.sel]={q:{},add:[]});a.q=a.q||{};if(i<r._b)a.q[i]=v;else{a.add[i-r._b][0]=v;if(!v)a.add.splice(i-r._b,1)}saveAdj()}
+function all(){fbar();cards();shop();save('rk-filter',S.f)}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-k]');if(!t)return;
+  if(t.dataset.g){const g=t.dataset.g,v=g==='lv'?+t.dataset.v:t.dataset.v;S.f[g]=S.f[g].includes(v)?S.f[g].filter(x=>x!==v):[...S.f[g],v];all();if(S.sel)detail();return}
+  if(t.dataset.need!==undefined){S.f.need=+t.dataset.need;all();if(S.sel)detail();return}
+  if(t.hasAttribute('data-reset')){S.f={lv:[],d:[],a:[],n:[],need:S.f.need};all();if(S.sel)detail();return}
+  if(t.dataset.c!==undefined){S.cat=t.dataset.c;cards();return}
+  if(t.dataset.r){S.sel=t.dataset.r;S.edit=false;S.portions=3;detail(true);return}
+  if(t.dataset.pp){S.portions=Math.min(12,Math.max(1,(S.portions||3)+Number(t.dataset.pp)));keep();return}
+  if(t.hasAttribute('data-edit')){S.edit=!S.edit;keep();return}
+  if(t.hasAttribute('data-adjreset')){delete S.adj[S.sel];saveAdj();return}
+  if(t.dataset.zero){setQ(+t.dataset.zero,0);return}
+  if(t.hasAttribute('data-addz')){const q=+$('#addq').value;if(q>0){const a=S.adj[S.sel]||(S.adj[S.sel]={q:{},add:[]});a.add=a.add||[];a.add.push([q,'g',$('#addz').value,V]);saveAdj()}return}
+  if(t.hasAttribute('data-close')){S.sel=null;detail();return}
+  if(t.dataset.add){const x=S.shop.find(s=>s.id===t.dataset.add);if(x)x.p=S.portions||3;else S.shop.push({id:t.dataset.add,p:S.portions||3});shop();toast('Auf der Einkaufsliste');return}
+  if(t.dataset.sp){const x=S.shop[t.dataset.sp];x.p=Math.max(1,Math.min(12,x.p+Number(t.dataset.d)));shop();return}
+  if(t.dataset.rm){S.shop.splice(Number(t.dataset.rm),1);shop();return}
+  if(t.id==='scopy'){copy(S.text||'');return}
+  if(t.id==='sclear'){S.shop=[];S.got=[];shop();return}
+  if(t.id==='f-copy'){copy(JSON.stringify(readForm(),null,1));return}
+  if(t.dataset.ocp){copy(JSON.stringify(S.own.find(r=>r.id===t.dataset.ocp),null,1));return}
+  if(t.dataset.odel){S.own=S.own.filter(r=>r.id!==t.dataset.odel);save('rk-eigene',S.own);own();cards();return}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.qi){setQ(+t.dataset.qi,Math.max(0,Number(t.value)||0));return}
+  if(t.dataset.k){S.got=t.checked?[...S.got,t.dataset.k]:S.got.filter(k=>k!==t.dataset.k);shop();return}
+  if(t.id==='showall'){S.showall=t.checked;cards();return}
+});
+$('#q').addEventListener('input',cards);$('#have').addEventListener('input',cards);
+$('#nf').addEventListener('submit',e=>{e.preventDefault();const r=readForm();if(!Object.keys(r.l).length){toast('Mindestens eine IDDSI-Stufe wählen');return}S.own.push(r);save('rk-eigene',S.own);own();cards();e.target.reset();form();toast('Rezept gespeichert')});
+addEventListener('hashchange',route);
+form();own();all();route();
+}
+</script>
+</body>
+</html>
