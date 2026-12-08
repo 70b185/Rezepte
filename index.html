@@ -125,6 +125,7 @@ textarea{min-height:120px;resize:vertical}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600}
 @media(max-width:860px){.rgrid,.shop,.dcols{grid-template-columns:minmax(0,1fr)}.side{position:static}}
 @media(max-width:600px){.frow>span{flex-basis:100%}.pick{min-height:40px;padding:0 11px;font-size:15px}.two{grid-template-columns:1fr}.tab{padding:0 12px;font-size:17px}}
+@media print{.head,.side,.rgrid,.foot,.btn,.toast,.shop>div:first-child,.stepper button{display:none!important}body{background:#fff;color:#000;font-size:12pt}.det{background:#fff;opacity:1}.det,.det p,.det li,.det h2,.det h3,.det .meta,.src,.have,.warn,.nut span,.it{color:#000!important}.det{border:0;padding:0;animation:none}.shop{display:block}.dcols{grid-template-columns:2fr 3fr}.ad,.nut div{break-inside:avoid}.it.done{display:none}}
 @media(prefers-reduced-motion:no-preference){.det{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 </style>
 </head>
@@ -152,8 +153,8 @@ textarea{min-height:120px;resize:vertical}
     <div id="detail"></div>
     <div class="rgrid">
       <aside class="side">
-        <label for="q">Suchen<input id="q" type="search" placeholder="z. B. Suppe, Möhren" autocomplete="off"></label>
-        <label for="have">Was ist da? <small>Zutaten mit Komma trennen</small><input id="have" placeholder="Kartoffeln, Möhren, Eier" autocomplete="off"></label>
+        <label for="q">Suchen<input id="q" type="search" placeholder="z. B. Suppe, Karotten" autocomplete="off"></label>
+        <label for="have">Was ist da? <small>Zutaten mit Komma trennen</small><input id="have" placeholder="Erdäpfel, Karotten, Eier" autocomplete="off"></label>
         <div><div style="font-weight:600;margin-bottom:6px">Mahlzeit</div><div class="chips" id="cats"></div></div>
         <label class="ck" style="font-weight:500"><input type="checkbox" id="showall"> Auch Rezepte zeigen, die nicht für alle passen</label>
       </aside>
@@ -172,7 +173,7 @@ textarea{min-height:120px;resize:vertical}
         <div id="shoprec"></div>
       </div>
       <div>
-        <div class="sect"><h2>Einkaufsliste</h2><span style="display:flex;gap:8px"><button class="btn small" id="scopy">Kopieren</button><button class="btn small" id="sclear">Leeren</button></span></div>
+        <div class="sect"><h2>Einkaufsliste</h2><span style="display:flex;gap:8px"><button class="btn small" data-print>Drucken</button><button class="btn small" id="scopy">Kopieren</button><button class="btn small" id="sclear">Leeren</button></span></div>
         <div id="shoplist"></div>
       </div>
     </div>
@@ -186,7 +187,7 @@ textarea{min-height:120px;resize:vertical}
         <label>Mahlzeit<select id="f-k"></select></label>
         <label>Zeit in Minuten<input id="f-min" type="number" min="5" step="5" value="30"></label>
       </div>
-      <label>Zutaten für 3 Portionen <small>Eine pro Zeile: Menge, Einheit, Zutat, nach | die Abteilung. Beispiel: 500 g Möhren | Gemüse &amp; Obst</small><textarea id="f-z" required></textarea></label>
+      <label>Zutaten für 3 Portionen <small>Eine pro Zeile: Menge, Einheit, Zutat, nach | die Abteilung. Beispiel: 500 g Karotten | Gemüse &amp; Obst</small><textarea id="f-z" required></textarea></label>
       <label>Zubereitung <small>Ein Schritt pro Zeile</small><textarea id="f-s" required></textarea></label>
       <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;margin-bottom:6px">Möglich als IDDSI-Stufe <small style="font-weight:400;color:var(--mut)">mit kurzer Anleitung, wie man dahin kommt</small></legend><div id="f-l" style="display:grid;gap:8px"></div></fieldset>
       <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;margin-bottom:6px">Geeignet für</legend><div class="two" id="f-d"></div></fieldset>
@@ -215,7 +216,7 @@ textarea{min-height:120px;resize:vertical}
       <h3 class="sub">IDDSI-Stufen für Speisen</h3>
       <div id="iddsi" style="display:grid;gap:8px"></div>
       <h3 class="sub">Nährwerte</h3>
-      <p>Nährwerte sind ca.-Werte pro Standardportion (ein Drittel des Rezepts), berechnet aus gerundeten Richtwerten nach USDA FoodData Central (gemeinfrei). Filtergrenzen pro Portion: eiweißreich ab 20 g, fettarm bis 10 g, zuckerarm bis 10 g (natürlicher Zucker mitgezählt), energiearm bis 400 kcal, energiereich ab 500 kcal. Beim Energiebedarf wird angenommen: Hauptgericht 35 %, Frühstück und Abendessen je 25 %, Suppe 15 %, Nachtisch 10 % des Tagesbedarfs.</p>
+      <p>Nährwerte sind ca.-Werte pro Standardportion (ein Drittel des Rezepts), berechnet aus gerundeten Richtwerten nach USDA FoodData Central (gemeinfrei). Filtergrenzen pro Portion: eiweißreich ab 20 g, fettarm bis 10 g, zuckerarm bis 10 g (natürlicher Zucker mitgezählt), energiearm bis 400 kcal, energiereich ab 500 kcal. Beim Energiebedarf wird angenommen: Hauptgericht 35 %, Frühstück und Abendessen je 25 %, Suppe 15 %, Nachspeise 10 % des Tagesbedarfs.</p>
       <h3 class="sub">Weiterführend</h3>
       <ul>
         <li><a href="https://iddsi.org/framework" target="_blank" rel="noopener">IDDSI-Rahmenwerk</a> mit Testmethoden (Gabeldrucktest, Löffelkipptest), auch auf Deutsch</li>
@@ -233,75 +234,75 @@ textarea{min-height:120px;resize:vertical}
 
 <script>
 {
-const IDD={7:['Normal','Feste Kost wie gewohnt.'],6:['Weich & mundgerecht','Weich, saftig, Stücke höchstens 1,5 cm, mit der Gabel zerdrückbar.'],5:['Zerkleinert & feucht','Fein zerkleinert (Stücke höchstens 4 mm), feucht und gebunden, kaum kauen.'],4:['Püriert','Glatt, ohne Klümpchen, hält auf dem Löffel die Form, fällt beim Kippen ab.'],3:['Flüssig-püriert','Glatt, fließt langsam vom Löffel, kann aus dem Becher getrunken werden.']};
+const IDD={7:['Normal','Feste Kost wie gewohnt.'],6:['Weich & mundgerecht','Weich, saftig, Stücke höchstens 1,5 cm, mit der Gabel zerdrückbar.'],5:['Zerkleinert & feucht','Fein zerkleinert (Stücke höchstens 4 mm), feucht und gebunden, kaum kauen.'],4:['Püriert','Glatt, ohne Bröckerl, hält auf dem Löffel die Form, fällt beim Kippen ab.'],3:['Flüssig-püriert','Glatt, fließt langsam vom Löffel, kann aus dem Becher getrunken werden.']};
 const DRINK={0:'Dünnflüssig',1:'Sehr leicht angedickt',2:'Leicht angedickt',3:'Mäßig angedickt',4:'Stark angedickt'};
 const DIETS={vegetarisch:'Vegetarisch',vegan:'Vegan',laktosefrei:'Laktosefrei',glutenfrei:'Glutenfrei',diabetes:'Diabetes',schonkost:'Schonkost, leicht verdaulich'};
 const ALL={ei:'Ei',milch:'Milch',gluten:'Gluten',fisch:'Fisch',nuss:'Nüsse',sellerie:'Sellerie',soja:'Soja',senf:'Senf',schwein:'Schwein'};
-const CATS=['Frühstück','Suppe','Hauptgericht','Abendessen','Nachtisch'];
+const CATS=['Frühstück','Suppe','Hauptgericht','Abendessen','Nachspeise'];
 const G='Gemüse & Obst',F='Fleisch & Fisch',K='Kühlregal',V='Vorrat',T='Tiefkühl',B='Brot';
 const SRC='Eigenrezept der Rezeptkiste, Schema v1 (CC0)';
 const R=[
-{id:'moehrensuppe',t:'Möhren-Kartoffel-Suppe mit Ingwer',k:'Suppe',min:35,z:[[500,'g','Möhren',G],[250,'g','Kartoffeln, mehligkochend',G],[1,'Stk','Zwiebel',G],[10,'g','Ingwer, frisch',G],[800,'ml','Gemüsebrühe, glutenfrei',V],[100,'ml','Kokosmilch',V],[1,'EL','Rapsöl',V],[1,'Prise','Salz, Muskat',V]],
-s:['Möhren, Kartoffeln und Zwiebel schälen und klein würfeln, Ingwer reiben.','Zwiebel im Öl glasig dünsten, Möhren, Kartoffeln und Ingwer kurz mitdünsten.','Brühe angießen und 20 Minuten weich kochen.','Kokosmilch dazugeben, sehr fein pürieren, mit Salz und Muskat abschmecken.'],
+{id:'moehrensuppe',t:'Karotten-Erdäpfel-Suppe mit Ingwer',k:'Suppe',min:35,z:[[500,'g','Karotten',G],[250,'g','Erdäpfel, mehlig',G],[1,'Stk','Zwiebel',G],[10,'g','Ingwer, frisch',G],[800,'ml','Gemüsebrühe, glutenfrei',V],[100,'ml','Kokosmilch',V],[1,'EL','Rapsöl',V],[1,'Prise','Salz, Muskat',V]],
+s:['Karotten, Erdäpfel und Zwiebel schälen und klein würfeln, Ingwer reiben.','Zwiebel im Öl glasig dünsten, Karotten, Erdäpfel und Ingwer kurz mitdünsten.','Brühe angießen und 20 Minuten weich kochen.','Kokosmilch dazugeben, sehr fein pürieren, mit Salz und Muskat abschmecken.'],
 d:['vegan','vegetarisch','laktosefrei','glutenfrei','diabetes','schonkost'],a:['sellerie'],
-l:{7:'Wie beschrieben.',4:'Etwas weniger Brühe nehmen, sehr fein pürieren und durch ein Sieb streichen. Wenn nötig mit Kartoffelflocken andicken, bis sie auf dem Löffel die Form hält.',3:'Fein pürieren, durch ein Sieb streichen und so viel Brühe zugeben, dass sie langsam vom Löffel fließt.'}},
-{id:'frikassee',t:'Hühnerfrikassee mit Reis',k:'Hauptgericht',min:45,z:[[400,'g','Hähnchenbrustfilet',F],[200,'g','Möhren',G],[150,'g','Erbsen',T],[600,'ml','Hühnerbrühe',V],[30,'g','Butter',K],[30,'g','Weizenmehl',V],[100,'ml','Sahne',K],[1,'TL','Zitronensaft',V],[200,'g','Reis',V]],
-s:['Reis nach Packung garen.','Hähnchen in der heißen Brühe 15 Minuten leise ziehen lassen, herausnehmen und klein schneiden.','Möhren in Scheiben 8 Minuten in der Brühe garen, Erbsen 3 Minuten mitgaren. Abgießen, Brühe auffangen.','Butter schmelzen, Mehl darin anschwitzen, 500 ml Brühe nach und nach einrühren, 5 Minuten köcheln.','Sahne und Zitronensaft einrühren, Fleisch und Gemüse zurück in die Soße geben.'],
+l:{7:'Wie beschrieben.',4:'Etwas weniger Brühe nehmen, sehr fein pürieren und durch ein Sieb streichen. Wenn nötig mit Püreeflocken andicken, bis sie auf dem Löffel die Form hält.',3:'Fein pürieren, durch ein Sieb streichen und so viel Brühe zugeben, dass sie langsam vom Löffel fließt.'}},
+{id:'frikassee',t:'Hühnerfrikassee mit Reis',k:'Hauptgericht',min:45,z:[[400,'g','Hühnerbrustfilet',F],[200,'g','Karotten',G],[150,'g','Erbsen',T],[600,'ml','Hühnerbrühe',V],[30,'g','Butter',K],[30,'g','Weizenmehl',V],[100,'ml','Schlagobers',K],[1,'TL','Zitronensaft',V],[200,'g','Reis',V]],
+s:['Reis nach Packung garen.','Hühnerbrust in der heißen Brühe 15 Minuten leise ziehen lassen, herausnehmen und klein schneiden.','Karotten in Scheiben 8 Minuten in der Brühe garen, Erbsen 3 Minuten mitgaren. Abgießen, Brühe auffangen.','Butter schmelzen, Mehl darin anschwitzen, 500 ml Brühe nach und nach einrühren, 5 Minuten köcheln.','Schlagobers und Zitronensaft einrühren, Fleisch und Gemüse zurück in die Sauce geben.'],
 d:['diabetes','schonkost'],a:['milch','gluten','sellerie'],
-l:{7:'Wie beschrieben.',6:'Fleisch und Möhren in Stücke von höchstens 1,5 cm schneiden, Möhren gabelweich garen. Reis durch Kartoffelpüree ersetzen.',5:'Fleisch und Möhren sehr fein hacken (höchstens 4 mm) und gut mit Soße binden, Erbsen zerdrücken. Kartoffelpüree statt Reis.',4:'Eine Portion mit reichlich Soße fein pürieren, Erbsen durch ein Sieb streichen (Schalen). Kartoffelpüree statt Reis, Bestandteile getrennt anrichten.'}},
-{id:'lachs',t:'Lachs mit Kartoffelpüree und Spinat',k:'Hauptgericht',min:35,z:[[360,'g','Lachsfilet ohne Haut',F],[700,'g','Kartoffeln, mehligkochend',G],[300,'g','Blattspinat',T],[150,'ml','Milch',K],[20,'g','Butter',K],[0.5,'Stk','Zitrone',G],[1,'EL','Rapsöl',V],[1,'Prise','Salz, Muskat',V]],
-s:['Kartoffeln schälen und in Salzwasser 20 Minuten weich kochen.','Spinat in einem Topf bei mittlerer Hitze auftauen und garen, mit Salz und Muskat würzen.','Lachs in 3 Stücke teilen, auf Gräten prüfen, in wenig Öl bei mittlerer Hitze 4 Minuten je Seite braten.','Milch und Butter erwärmen, Kartoffeln abgießen und damit zu Püree stampfen. Mit Zitrone servieren.'],
+l:{7:'Wie beschrieben.',6:'Fleisch und Karotten in Stücke von höchstens 1,5 cm schneiden, Karotten gabelweich garen. Reis durch Erdäpfelpüree ersetzen.',5:'Fleisch und Karotten sehr fein hacken (höchstens 4 mm) und gut mit Sauce binden, Erbsen zerdrücken. Erdäpfelpüree statt Reis.',4:'Eine Portion mit reichlich Sauce fein pürieren, Erbsen durch ein Sieb streichen (Schalen). Erdäpfelpüree statt Reis, Bestandteile getrennt anrichten.'}},
+{id:'lachs',t:'Lachs mit Erdäpfelpüree und Spinat',k:'Hauptgericht',min:35,z:[[360,'g','Lachsfilet ohne Haut',F],[700,'g','Erdäpfel, mehlig',G],[300,'g','Blattspinat',T],[150,'ml','Milch',K],[20,'g','Butter',K],[0.5,'Stk','Zitrone',G],[1,'EL','Rapsöl',V],[1,'Prise','Salz, Muskat',V]],
+s:['Erdäpfel schälen und in Salzwasser 20 Minuten weich kochen.','Spinat in einem Topf bei mittlerer Hitze auftauen und garen, mit Salz und Muskat würzen.','Lachs in 3 Stücke teilen, auf Gräten prüfen, in wenig Öl bei mittlerer Hitze 4 Minuten je Seite braten.','Milch und Butter erwärmen, Erdäpfel abgießen und damit zu Püree stampfen. Mit Zitrone servieren.'],
 d:['glutenfrei','diabetes','schonkost'],a:['fisch','milch'],
-l:{7:'Wie beschrieben.',6:'Lachs ist gabelweich; Gräten sicher entfernen, in Stücke von höchstens 1,5 cm teilen. Spinat fein hacken.',5:'Lachs mit der Gabel fein zerdrücken und mit etwas Püree oder heller Soße binden. Spinat sehr fein hacken und gut abtropfen lassen.',4:'Lachs mit etwas warmer Milch glatt pürieren, Spinat pürieren und wenn nötig andicken. Püree ohne Klümpchen. Getrennt anrichten.'}},
-{id:'griessbrei',t:'Grießbrei mit Apfelmus',k:'Frühstück',min:15,z:[[750,'ml','Milch',K],[75,'g','Weichweizengrieß',V],[1,'EL','Zucker',V],[1,'Prise','Salz',V],[300,'g','Apfelmus ohne Zucker',V],[1,'Prise','Zimt',V]],
+l:{7:'Wie beschrieben.',6:'Lachs ist gabelweich; Gräten sicher entfernen, in Stücke von höchstens 1,5 cm teilen. Spinat fein hacken.',5:'Lachs mit der Gabel fein zerdrücken und mit etwas Püree oder heller Sauce binden. Spinat sehr fein hacken und gut abtropfen lassen.',4:'Lachs mit etwas warmer Milch glatt pürieren, Spinat pürieren und wenn nötig andicken. Püree ohne Bröckerl. Getrennt anrichten.'}},
+{id:'griessbrei',t:'Grießkoch mit Apfelmus',k:'Frühstück',min:15,z:[[750,'ml','Milch',K],[75,'g','Weichweizengrieß',V],[1,'EL','Zucker',V],[1,'Prise','Salz',V],[300,'g','Apfelmus ohne Zucker',V],[1,'Prise','Zimt',V]],
 s:['Milch mit Salz und Zucker aufkochen.','Grieß unter Rühren einrieseln lassen und bei kleiner Hitze 5 Minuten quellen lassen, dabei rühren.','Mit Apfelmus und Zimt servieren.'],
 d:['vegetarisch','schonkost'],a:['milch','gluten'],
-l:{7:'Wie beschrieben.',6:'Wie beschrieben.',5:'Wie beschrieben, Brei weich halten.',4:'Mit dem Schneebesen glatt rühren, keine Klümpchen. Dickt beim Abkühlen nach: vor dem Servieren mit dem Löffelkipptest prüfen, wenn nötig etwas warme Milch einrühren.'},
+l:{7:'Wie beschrieben.',6:'Wie beschrieben.',5:'Wie beschrieben, Brei weich halten.',4:'Mit dem Schneerute glatt rühren, keine Bröckerl. Dickt beim Abkühlen nach: vor dem Servieren mit dem Löffelkipptest prüfen, wenn nötig etwas warme Milch einrühren.'},
 note:'Bei Diabetes: Zucker weglassen, Apfelmus ohne Zucker nehmen und die Kohlenhydrate einplanen.'},
 {id:'haferbrei',t:'Haferbrei mit Banane',k:'Frühstück',min:10,z:[[120,'g','Haferflocken, zart',V],[600,'ml','Milch',K],[1,'Stk','Banane, reif',G],[1,'Prise','Zimt, Salz',V]],
 s:['Haferflocken mit Milch und Salz aufkochen und 5 Minuten bei kleiner Hitze quellen lassen.','Banane zerdrücken und unterrühren, mit Zimt bestreuen.'],
 d:['vegetarisch','diabetes','schonkost'],a:['gluten','milch'],
 l:{7:'Wie beschrieben.',5:'Haferflocken weich kochen, Banane fein zerdrücken, Brei feucht halten.',4:'Fertigen Brei fein pürieren und wenn nötig mit warmer Milch glatt rühren.'},
 note:'Laktosefrei mit laktosefreier Milch, glutenfrei nur mit glutenfreien Haferflocken.'},
-{id:'dal',t:'Rote-Linsen-Dal mit Reis',k:'Hauptgericht',min:35,z:[[200,'g','Rote Linsen',V],[200,'g','Möhren',G],[1,'Stk','Zwiebel',G],[400,'g','Tomaten, stückig (Dose)',V],[200,'ml','Kokosmilch',V],[500,'ml','Gemüsebrühe, glutenfrei',V],[1,'TL','Kurkuma',V],[1,'TL','Kreuzkümmel, gemahlen',V],[1,'EL','Rapsöl',V],[150,'g','Reis',V]],
-s:['Reis nach Packung garen.','Zwiebel und Möhren fein würfeln und im Öl andünsten, Gewürze kurz mitrösten.','Linsen abspülen und mit Tomaten und Brühe dazugeben, 15 Minuten köcheln, bis die Linsen zerfallen.','Kokosmilch einrühren und mild abschmecken.'],
+{id:'dal',t:'Rote-Linsen-Dal mit Reis',k:'Hauptgericht',min:35,z:[[200,'g','Rote Linsen',V],[200,'g','Karotten',G],[1,'Stk','Zwiebel',G],[400,'g','Paradeiser, stückig (Dose)',V],[200,'ml','Kokosmilch',V],[500,'ml','Gemüsebrühe, glutenfrei',V],[1,'TL','Kurkuma',V],[1,'TL','Kreuzkümmel, gemahlen',V],[1,'EL','Rapsöl',V],[150,'g','Reis',V]],
+s:['Reis nach Packung garen.','Zwiebel und Karotten fein würfeln und im Öl andünsten, Gewürze kurz mitrösten.','Linsen abspülen und mit Paradeiser und Brühe dazugeben, 15 Minuten köcheln, bis die Linsen zerfallen.','Kokosmilch einrühren und mild abschmecken.'],
 d:['vegan','vegetarisch','laktosefrei','glutenfrei','diabetes'],a:['sellerie'],
-l:{7:'Wie beschrieben.',6:'Dal sämig kochen, Reis durch Kartoffelpüree ersetzen.',5:'Dal sehr sämig kochen und grob pürieren, ohne Reis.',4:'Dal fein pürieren und durch ein Sieb streichen, ohne Reis.'},
+l:{7:'Wie beschrieben.',6:'Dal sämig kochen, Reis durch Erdäpfelpüree ersetzen.',5:'Dal sehr sämig kochen und grob pürieren, ohne Reis.',4:'Dal fein pürieren und durch ein Sieb streichen, ohne Reis.'},
 note:'Linsen können anfangs blähen. Bei empfindlichem Bauch kleinere Portion.'},
-{id:'ruehrei',t:'Weiches Rührei mit Tomate',k:'Abendessen',min:15,z:[[6,'Stk','Eier',K],[90,'ml','Milch',K],[2,'Stk','Tomaten',G],[10,'g','Butter',K],[1,'Bund','Schnittlauch',G],[3,'Scheiben','Vollkornbrot',B]],
-s:['Eier mit Milch und einer Prise Salz verquirlen.','Butter bei kleiner Hitze schmelzen, Eier hineingeben und langsam stocken lassen, dabei vom Rand zur Mitte schieben. Noch feucht vom Herd nehmen.','Tomaten in Spalten schneiden, Schnittlauch fein schneiden und darüberstreuen. Mit Brot servieren.'],
+{id:'ruehrei',t:'Weiche Eierspeis mit Paradeiser',k:'Abendessen',min:15,z:[[6,'Stk','Eier',K],[90,'ml','Milch',K],[2,'Stk','Paradeiser',G],[10,'g','Butter',K],[1,'Bund','Schnittlauch',G],[3,'Scheiben','Vollkornbrot',B]],
+s:['Eier mit Milch und einer Prise Salz verquirlen.','Butter bei kleiner Hitze schmelzen, Eier hineingeben und langsam stocken lassen, dabei vom Rand zur Mitte schieben. Noch feucht vom Herd nehmen.','Paradeiser in Spalten schneiden, Schnittlauch fein schneiden und darüberstreuen. Mit Brot servieren.'],
 d:['vegetarisch','diabetes'],a:['ei','milch','gluten'],
-l:{7:'Wie beschrieben.',6:'Rührei weich und feucht lassen. Tomaten häuten, Kerne entfernen, klein schneiden. Brot weglassen.',5:'Rührei fein zerkleinern und mit etwas Milch feucht halten, ohne Brot und Tomate.',4:'Rührei mit warmer Milch glatt pürieren, ohne Brot, Tomate und Schnittlauch.'},
+l:{7:'Wie beschrieben.',6:'Eierspeis weich und feucht lassen. Paradeiser häuten, Kerne entfernen, klein schneiden. Brot weglassen.',5:'Eierspeis fein zerkleinern und mit etwas Milch feucht halten, ohne Brot und Paradeiser.',4:'Eierspeis mit warmer Milch glatt pürieren, ohne Brot, Paradeiser und Schnittlauch.'},
 note:'Ohne Brot glutenfrei.'},
-{id:'pute',t:'Putengeschnetzeltes mit Zucchini und Nudeln',k:'Hauptgericht',min:30,z:[[400,'g','Putenbrust',F],[300,'g','Zucchini',G],[200,'ml','Kochsahne',K],[200,'ml','Gemüsebrühe',V],[1,'TL','Paprikapulver, edelsüß',V],[1,'TL','Speisestärke',V],[1,'EL','Rapsöl',V],[250,'g','Nudeln ohne Ei',V]],
-s:['Nudeln nach Packung weich kochen.','Pute in schmale Streifen schneiden und im Öl rundum anbraten, herausnehmen.','Zucchini schälen, würfeln und 3 Minuten dünsten. Brühe und Sahne angießen, Paprika einrühren.','Stärke mit wenig Wasser anrühren und die Soße damit binden. Fleisch zurückgeben und 3 Minuten ziehen lassen.'],
+{id:'pute',t:'Truthahngeschnetzeltes mit Zucchini und Nudeln',k:'Hauptgericht',min:30,z:[[400,'g','Truthahnbrust',F],[300,'g','Zucchini',G],[200,'ml','Kochobers',K],[200,'ml','Gemüsebrühe',V],[1,'TL','Paprikapulver, edelsüß',V],[1,'TL','Speisestärke',V],[1,'EL','Rapsöl',V],[250,'g','Nudeln ohne Ei',V]],
+s:['Nudeln nach Packung weich kochen.','Truthahn in schmale Streifen schneiden und im Öl rundum anbraten, herausnehmen.','Zucchini schälen, würfeln und 3 Minuten dünsten. Brühe und Schlagobers angießen, Paprika einrühren.','Stärke mit wenig Wasser anrühren und die Sauce damit binden. Fleisch zurückgeben und 3 Minuten ziehen lassen.'],
 d:['diabetes','schonkost'],a:['gluten','milch','sellerie'],
-l:{7:'Wie beschrieben.',6:'Fleisch in Stücke von höchstens 1,5 cm schneiden und zart garen. Nudeln sehr weich kochen und klein schneiden.',5:'Fleisch fein hacken (höchstens 4 mm) und mit Soße binden. Nudeln sehr weich kochen und fein hacken.',4:'Fleisch mit Soße glatt pürieren. Nudeln mit Soße getrennt pürieren oder Kartoffelpüree nehmen.'}},
-{id:'hackbaellchen',t:'Hackbällchen in Tomatensoße mit Püree',k:'Hauptgericht',min:45,z:[[400,'g','Rinderhackfleisch',F],[1,'Stk','Ei',K],[30,'g','Paniermehl',V],[1,'Stk','Zwiebel, klein',G],[500,'g','Passierte Tomaten',V],[1,'TL','Oregano',V],[700,'g','Kartoffeln, mehligkochend',G],[150,'ml','Milch',K],[20,'g','Butter',K]],
-s:['Kartoffeln schälen und 20 Minuten weich kochen.','Zwiebel sehr fein reiben. Hack mit Ei, Paniermehl, Zwiebel und Salz verkneten, walnussgroße Bällchen formen.','Passierte Tomaten mit Oregano aufkochen, Bällchen hineinlegen und zugedeckt 15 Minuten leise garen.','Kartoffeln mit warmer Milch und Butter zu Püree stampfen.'],
+l:{7:'Wie beschrieben.',6:'Fleisch in Stücke von höchstens 1,5 cm schneiden und zart garen. Nudeln sehr weich kochen und klein schneiden.',5:'Fleisch fein hacken (höchstens 4 mm) und mit Sauce binden. Nudeln sehr weich kochen und fein hacken.',4:'Fleisch mit Sauce glatt pürieren. Nudeln mit Sauce getrennt pürieren oder Erdäpfelpüree nehmen.'}},
+{id:'hackbaellchen',t:'Faschierte Bällchen in Paradeissauce mit Püree',k:'Hauptgericht',min:45,z:[[400,'g','Rindsfaschiertes',F],[1,'Stk','Ei',K],[30,'g','Semmelbrösel',V],[1,'Stk','Zwiebel, klein',G],[500,'g','Passierte Paradeiser',V],[1,'TL','Oregano',V],[700,'g','Erdäpfel, mehlig',G],[150,'ml','Milch',K],[20,'g','Butter',K]],
+s:['Erdäpfel schälen und 20 Minuten weich kochen.','Zwiebel sehr fein reiben. Faschiertes mit Ei, Semmelbrösel, Zwiebel und Salz verkneten, walnussgroße Bällchen formen.','Passierte Paradeiser mit Oregano aufkochen, Bällchen hineinlegen und zugedeckt 15 Minuten leise garen.','Erdäpfel mit warmer Milch und Butter zu Püree stampfen.'],
 d:['diabetes'],a:['ei','gluten','milch'],
-l:{7:'Wie beschrieben.',6:'Bällchen in der Soße weich garen und in Stücke von höchstens 1,5 cm teilen.',5:'Bällchen mit der Gabel fein zerdrücken und mit reichlich Soße binden.',4:'Bällchen mit Soße glatt pürieren. Püree ohne Klümpchen.'}},
-{id:'quarkcreme',t:'Quarkcreme mit Beeren',k:'Nachtisch',min:10,z:[[500,'g','Magerquark',K],[150,'g','Naturjoghurt',K],[250,'g','Himbeeren',T],[2,'EL','Milch',K]],
-s:['Beeren auftauen lassen.','Quark, Joghurt und Milch glatt rühren.','Beeren darübergeben. Wer mag, süßt mit etwas Honig (nicht bei Diabetes).'],
+l:{7:'Wie beschrieben.',6:'Bällchen in der Sauce weich garen und in Stücke von höchstens 1,5 cm teilen.',5:'Bällchen mit der Gabel fein zerdrücken und mit reichlich Sauce binden.',4:'Bällchen mit Sauce glatt pürieren. Püree ohne Bröckerl.'}},
+{id:'quarkcreme',t:'Topfencreme mit Beeren',k:'Nachspeise',min:10,z:[[500,'g','Magertopfen',K],[150,'g','Naturjoghurt',K],[250,'g','Himbeeren',T],[2,'EL','Milch',K]],
+s:['Beeren auftauen lassen.','Topfen, Joghurt und Milch glatt rühren.','Beeren darübergeben. Wer mag, süßt mit etwas Honig (nicht bei Diabetes).'],
 d:['vegetarisch','glutenfrei','diabetes'],a:['milch'],
-l:{7:'Wie beschrieben.',6:'Wie beschrieben.',5:'Beeren fein zerdrücken und unterrühren.',4:'Beeren pürieren und durch ein feines Sieb streichen (Kerne), mit dem glatten Quark verrühren.'}},
-{id:'gratin',t:'Kartoffel-Blumenkohl-Gratin',k:'Hauptgericht',min:55,z:[[700,'g','Kartoffeln, festkochend',G],[500,'g','Blumenkohl',G],[200,'ml','Milch',K],[100,'ml','Sahne',K],[1,'Stk','Ei',K],[80,'g','Käse, gerieben',K],[1,'Prise','Salz, Muskat',V]],
-s:['Ofen auf 180 °C Umluft vorheizen.','Kartoffeln schälen und in dünne Scheiben schneiden, Blumenkohl in kleine Röschen teilen und 5 Minuten vorgaren.','Alles in eine Form schichten. Milch, Sahne, Ei, Salz und Muskat verquirlen und darübergießen.','Mit Käse bestreuen und 35 Minuten backen, bis die Kartoffeln weich sind.'],
+l:{7:'Wie beschrieben.',6:'Wie beschrieben.',5:'Beeren fein zerdrücken und unterrühren.',4:'Beeren pürieren und durch ein feines Sieb streichen (Kerne), mit dem glatten Topfen verrühren.'}},
+{id:'gratin',t:'Erdäpfel-Karfiol-Gratin',k:'Hauptgericht',min:55,z:[[700,'g','Erdäpfel, speckig',G],[500,'g','Karfiol',G],[200,'ml','Milch',K],[100,'ml','Schlagobers',K],[1,'Stk','Ei',K],[80,'g','Käse, gerieben',K],[1,'Prise','Salz, Muskat',V]],
+s:['Ofen auf 180 °C Umluft vorheizen.','Erdäpfel schälen und in dünne Scheiben schneiden, Karfiol in kleine Röschen teilen und 5 Minuten vorgaren.','Alles in eine Form schichten. Milch, Schlagobers, Ei, Salz und Muskat verquirlen und darübergießen.','Mit Käse bestreuen und 35 Minuten backen, bis die Erdäpfel weich sind.'],
 d:['vegetarisch','glutenfrei','diabetes'],a:['milch','ei'],
 l:{7:'Wie beschrieben.',6:'Kruste weglassen, Gemüse in Stücke von höchstens 1,5 cm schneiden.',5:'Ohne Kruste mit der Gabel fein zerdrücken und mit etwas Milch feucht halten.',4:'Ohne Kruste mit warmer Milch glatt pürieren.'}},
-{id:'huehnersuppe',t:'Hühnersuppe mit Gemüse',k:'Suppe',min:70,z:[[500,'g','Hähnchenkeulen',F],[1,'Bund','Suppengrün',G],[1200,'ml','Wasser',V],[80,'g','Suppennudeln',V],[1,'Bund','Petersilie',G],[1,'Prise','Salz',V]],
-s:['Hähnchenkeulen mit Wasser und Salz aufkochen, Schaum abschöpfen, 40 Minuten leise köcheln.','Suppengrün putzen, klein würfeln und 15 Minuten mitkochen.','Fleisch herausnehmen, von Haut und Knochen lösen, klein schneiden und zurückgeben.','Nudeln in der Suppe weich kochen, mit Petersilie bestreuen.'],
+{id:'huehnersuppe',t:'Hühnersuppe mit Gemüse',k:'Suppe',min:70,z:[[500,'g','Hühnerkeulen',F],[1,'Bund','Wurzelwerk',G],[1200,'ml','Wasser',V],[80,'g','Suppennudeln',V],[1,'Bund','Petersilie',G],[1,'Prise','Salz',V]],
+s:['Hühnerkeulen mit Wasser und Salz aufkochen, Schaum abschöpfen, 40 Minuten leise köcheln.','Wurzelwerk putzen, klein würfeln und 15 Minuten mitkochen.','Fleisch herausnehmen, von Haut und Knochen lösen, klein schneiden und zurückgeben.','Nudeln in der Suppe weich kochen, mit Petersilie bestreuen.'],
 d:['laktosefrei','diabetes','schonkost'],a:['sellerie','gluten','ei'],
-l:{7:'Wie beschrieben. Achtung: Suppe mit Einlage ist eine gemischte Konsistenz (dünn und fest) und bei Schluckstörungen ungeeignet.',4:'Fleisch und Gemüse ohne Nudeln mit wenig Brühe glatt pürieren, durch ein Sieb streichen, wenn nötig mit Kartoffelflocken andicken.',3:'Fleisch und Gemüse ohne Nudeln mit Brühe sehr fein pürieren und durch ein Sieb streichen, bis sie langsam vom Löffel fließt.'}}
+l:{7:'Wie beschrieben. Achtung: Suppe mit Einlage ist eine gemischte Konsistenz (dünn und fest) und bei Schluckstörungen ungeeignet.',4:'Fleisch und Gemüse ohne Nudeln mit wenig Brühe glatt pürieren, durch ein Sieb streichen, wenn nötig mit Püreeflocken andicken.',3:'Fleisch und Gemüse ohne Nudeln mit Brühe sehr fein pürieren und durch ein Sieb streichen, bis sie langsam vom Löffel fließt.'}}
 ];
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 /* Nährwerte je 100 g: kcal, Eiweiß, Fett, Zucker; Gramm je Stück/Bund/Scheibe. Gerundete Richtwerte nach USDA FoodData Central (gemeinfrei). */
-const NUT=[['möhren',36,.8,.2,4.7],['kartoffeln',77,2,.1,.8],['zwiebel, klein',40,1.1,.1,4.2,50],['zwiebel',40,1.1,.1,4.2,80],['ingwer',80,1.8,.8,1.7],['gemüsebrühe',3,.1,.1,.3],['hühnerbrühe',4,.5,.2,.2],['kokosmilch',190,2,19,2],['rapsöl',900,0,100,0],['hähnchenbrust',110,23,1.5,0],['hähnchenkeulen',130,14,8,0],['erbsen',80,5.4,.4,5.7],['butter',740,.7,82,.6],['weizenmehl',340,10,1,.5],['kochsahne',160,3,15,3.5],['sahne',290,2.4,30,3],['zitronensaft',25,.4,.2,2.5],['zitrone',30,.7,.3,2.5,100],['reis',350,7,.6,.1],['lachs',200,20,13,0],['blattspinat',23,2.9,.4,.4],['milch',64,3.3,3.5,4.8],['weichweizengrieß',330,10,1,.5],['zucker',400,0,0,100],['apfelmus',50,.2,.1,11],['haferflocken',370,13,7,1],['banane',90,1.1,.3,12,120],['rote linsen',340,25,1.5,2],['tomaten, stückig',21,1.1,.2,3.5],['passierte tomaten',30,1.4,.2,4.5],['tomaten',18,.9,.2,2.6,100],['eier',143,12.5,10,.4,60],['ei',143,12.5,10,.4,60],['schnittlauch',30,3,.7,1.8,30],['vollkornbrot',220,7,1.5,3,50],['putenbrust',105,24,1,0],['zucchini',17,1.2,.3,2.5],['speisestärke',350,.3,.1,0],['nudeln',350,12,1.5,3],['suppennudeln',350,12,1.5,3],['rinderhackfleisch',220,20,15,0],['paniermehl',360,12,2,5],['magerquark',67,12,.3,4],['naturjoghurt',62,3.5,3.5,4.5],['himbeeren',43,1.2,.3,4.5],['blumenkohl',25,2,.3,2.4],['käse',380,27,29,.1],['suppengrün',30,1,.2,4,400],['petersilie',36,3,.8,.9,30],['wasser',0,0,0,0],['salz',0,0,0,0],['zimt',0,0,0,0],['kurkuma',0,0,0,0],['kreuzkümmel',0,0,0,0],['paprikapulver',0,0,0,0],['oregano',0,0,0,0]];
-const UNIT={g:1,ml:1,kg:1000,l:1000,EL:10,TL:4,Prise:0,Dose:400,Pck:10};
+const NUT=[['karotten',36,.8,.2,4.7],['erdäpfel',77,2,.1,.8],['zwiebel, klein',40,1.1,.1,4.2,50],['zwiebel',40,1.1,.1,4.2,80],['ingwer',80,1.8,.8,1.7],['gemüsebrühe',3,.1,.1,.3],['hühnerbrühe',4,.5,.2,.2],['kokosmilch',190,2,19,2],['rapsöl',900,0,100,0],['hühnerbrust',110,23,1.5,0],['hühnerkeulen',130,14,8,0],['erbsen',80,5.4,.4,5.7],['butter',740,.7,82,.6],['weizenmehl',340,10,1,.5],['kochobers',160,3,15,3.5],['schlagobers',290,2.4,30,3],['zitronensaft',25,.4,.2,2.5],['zitrone',30,.7,.3,2.5,100],['reis',350,7,.6,.1],['lachs',200,20,13,0],['blattspinat',23,2.9,.4,.4],['milch',64,3.3,3.5,4.8],['weichweizengrieß',330,10,1,.5],['zucker',400,0,0,100],['apfelmus',50,.2,.1,11],['haferflocken',370,13,7,1],['banane',90,1.1,.3,12,120],['rote linsen',340,25,1.5,2],['paradeiser, stückig',21,1.1,.2,3.5],['passierte paradeiser',30,1.4,.2,4.5],['paradeiser',18,.9,.2,2.6,100],['eier',143,12.5,10,.4,60],['ei',143,12.5,10,.4,60],['schnittlauch',30,3,.7,1.8,30],['vollkornbrot',220,7,1.5,3,50],['truthahnbrust',105,24,1,0],['zucchini',17,1.2,.3,2.5],['speisestärke',350,.3,.1,0],['nudeln',350,12,1.5,3],['suppennudeln',350,12,1.5,3],['rindsfaschiertes',220,20,15,0],['semmelbrösel',360,12,2,5],['magertopfen',67,12,.3,4],['naturjoghurt',62,3.5,3.5,4.5],['himbeeren',43,1.2,.3,4.5],['karfiol',25,2,.3,2.4],['käse',380,27,29,.1],['wurzelwerk',30,1,.2,4,400],['petersilie',36,3,.8,.9,30],['wasser',0,0,0,0],['salz',0,0,0,0],['zimt',0,0,0,0],['kurkuma',0,0,0,0],['kreuzkümmel',0,0,0,0],['paprikapulver',0,0,0,0],['oregano',0,0,0,0]];
+const UNIT={g:1,ml:1,kg:1000,l:1000,EL:10,TL:4,Prise:0,Dose:400,Pkg:10};
 const NF={eiweiss:['Eiweißreich','mindestens 20 g Eiweiß',n=>n.p>=20],fettarm:['Fettarm','höchstens 10 g Fett',n=>n.f<=10],zuckerarm:['Zuckerarm','höchstens 10 g Zucker',n=>n.z<=10],leicht:['Energiearm','höchstens 400 kcal',n=>n.k<=400],kraeftig:['Energiereich','mindestens 500 kcal',n=>n.k>=500]};
 const NEED={0:'kein Wert',1600:'1.600 kcal (wenig Bewegung)',2000:'2.000 kcal (mittel)',2500:'2.500 kcal (viel Bewegung)'};
-const SHARE={'Frühstück':.25,'Abendessen':.25,'Hauptgericht':.35,'Suppe':.15,'Nachtisch':.1};
+const SHARE={'Frühstück':.25,'Abendessen':.25,'Hauptgericht':.35,'Suppe':.15,'Nachspeise':.1,'Nachtisch':.1};
 const S={f:load('rk-filter',{lv:[],d:[],a:[],n:[],need:0}),own:load('rk-eigene',[]),shop:load('rk-einkauf',[{id:'moehrensuppe',p:3},{id:'lachs',p:3}]),got:load('rk-hab',[]),cat:'',sel:null,showall:false,adj:load('rk-anpass',{}),edit:false};
 const eff=r=>{const a=S.adj[r.id];if(!a)return{...r,_b:r.z.length};const z=r.z.map((x,i)=>a.q&&a.q[i]!=null?[a.q[i],...x.slice(1)]:x).concat(a.add||[]);return{...r,z,_b:r.z.length,adj:true}};
 const recipes=()=>[...R,...S.own].map(eff);
@@ -315,7 +316,10 @@ const anyF=()=>S.f.lv.length+S.f.d.length+S.f.a.length+S.f.n.length;
 const dots=r=>levels(r).map(l=>`<span class="dot l${l}" title="IDDSI ${l}: ${IDD[l][0]}">${l}</span>`).join('');
 const fmt=(q,u)=>{if(!q)return '';let v=q;if(/^(g|ml)$/.test(u))v=v>=100?Math.round(v/10)*10:Math.round(v/5)*5||v;else v=Math.round(v*2)/2;return String(v).replace('.',',')+' '+u};
 const norm=s=>s.toLowerCase().replace(/[^a-zäöüß ]/g,' ');
-const matches=(r,have)=>{const need=r.z.filter(z=>z[3]!==V);const got=need.filter(z=>have.some(h=>norm(z[2]).includes(h)));return{got,miss:need.filter(z=>!got.includes(z))}};
+/* Österreichisch -> bundesdeutsch, damit die Suche beide Begriffe findet */
+const SYN=[['erdäpfel','kartoffeln kartoffel'],['erdapfel','kartoffel'],['karotte','möhren möhre'],['paradeis','tomaten tomate'],['schlagobers','sahne'],['kochobers','kochsahne sahne'],['obers','sahne'],['topfen','quark'],['faschiert','hackfleisch hack'],['karfiol','blumenkohl'],['semmelbrösel','paniermehl'],['wurzelwerk','suppengrün'],['truthahn','pute puten'],['hühner','hähnchen hühnchen'],['huhn','hähnchen'],['eierspeis','rührei'],['grießkoch','grießbrei'],['nachspeise','nachtisch dessert'],['püreeflocken','kartoffelflocken'],['marille','aprikose'],['ribisel','johannisbeere'],['fisolen','grüne bohnen'],['kren','meerrettich'],['semmel','brötchen'],['palatschinke','pfannkuchen'],['schwammerl','pilze'],['kohlsprossen','rosenkohl'],['sauce','soße']];
+const syn=s=>{const n=norm(s);let x=n;for(const[a,b]of SYN)if(n.includes(a))x+=' '+b;return x};
+const matches=(r,have)=>{const need=r.z.filter(z=>z[3]!==V);const got=need.filter(z=>have.some(h=>syn(z[2]).includes(h)));return{got,miss:need.filter(z=>!got.includes(z))}};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,1800)};
 const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Kopiert')}catch{toast('Kopieren ging nicht, bitte Text markieren')}};
 
@@ -330,7 +334,7 @@ function fbar(){
 function cards(){
   $('#cats').innerHTML=['',...CATS].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${S.cat===c}">${c||'Alle'}</button>`).join('');
   const q=norm($('#q').value).trim(),have=$('#have').value.split(',').map(norm).map(s=>s.trim()).filter(Boolean)
-  let list=recipes().filter(r=>(!S.cat||r.k===S.cat)&&(!q||norm(r.t+' '+r.z.map(z=>z[2]).join(' ')).includes(q)));
+  let list=recipes().filter(r=>(!S.cat||r.k===S.cat)&&(!q||syn(r.t+' '+r.k+' '+r.z.map(z=>z[2]).join(' ')).includes(q)));
   const info=list.map(r=>({r,bad:why(r),m:have.length?matches(r,have):null}));
   const sorter=(a,b)=>have.length?(b.m.got.length-a.m.got.length)||(a.m.miss.length-b.m.miss.length):0;
   const ok=info.filter(x=>!x.bad.length).sort(sorter),no=info.filter(x=>x.bad.length).sort(sorter);
@@ -344,7 +348,7 @@ function detail(go){
   const r=S.sel&&byId(S.sel);if(!r){$('#detail').innerHTML='';return}
   const p=S.portions||3,f=p/3,n=nut(r),lvs=S.f.lv.length?[...S.f.lv].sort((a,b)=>b-a):levels(r),need=+S.f.need,share=SHARE[r.k]||.25,target=need*share,fac=need?Math.round(target/n.k*10)/10:0;
   $('#detail').innerHTML=`<article class="det"><div class="dhead"><div><div class="lv" style="display:flex;gap:4px;margin-bottom:8px">${dots(r)}</div><h2>${esc(r.t)}</h2><div class="meta" style="color:var(--mut);margin-top:6px">${esc(r.k)} · ${r.min} Minuten</div></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="stepper"><button class="btn small" data-pp="-1" aria-label="Weniger Portionen">−</button><b>${p} Portionen</b><button class="btn small" data-pp="1" aria-label="Mehr Portionen">+</button></span><button class="btn small main" data-add="${esc(r.id)}">Auf die Einkaufsliste</button><button class="btn small" data-close>Schließen</button></div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="stepper"><button class="btn small" data-pp="-1" aria-label="Weniger Portionen">−</button><b>${p} Portionen</b><button class="btn small" data-pp="1" aria-label="Mehr Portionen">+</button></span><button class="btn small main" data-add="${esc(r.id)}">Auf die Einkaufsliste</button><button class="btn small" data-print>Drucken</button><button class="btn small" data-close>Schließen</button></div></div>
   <div class="tags">${r.d.map(d=>`<span class="tag">${esc(DIETS[d]||d)}</span>`).join('')}${r.a.map(a=>`<span class="tag a">enthält ${esc(ALL[a]||a)}</span>`).join('')}</div>
   <div class="dcols"><div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 class="sub" style="margin:0">Zutaten</h3><span style="display:flex;gap:6px">${r.adj?'<button class="btn small" data-adjreset>Original</button>':''}<button class="btn small" data-edit aria-pressed="${S.edit}">${S.edit?'Fertig':'Anpassen'}</button></span></div>
   ${S.edit?`<p class="have">Mengen für 3 Standardportionen ändern, 0 nimmt eine Zutat heraus. Nährwerte und Filter rechnen sofort mit. Gespeichert wird in diesem Browser.</p><ul class="zt">${r.z.map((z,i)=>`<li style="grid-template-columns:6.5em minmax(0,1fr) auto;align-items:center"><span class="q"><input type="number" min="0" step="any" value="${z[0]}" data-qi="${i}" aria-label="Menge ${esc(z[2])}" style="min-height:38px;padding:4px 8px;text-align:right"></span><span${z[0]?'':' style="text-decoration:line-through;color:var(--mut)"'}>${esc(z[1])} ${esc(z[2])}</span><button class="btn small" data-zero="${i}" aria-label="${esc(z[2])} herausnehmen">✕</button></li>`).join('')}</ul>
@@ -377,7 +381,7 @@ function form(){
 }
 function own(){$('#ownlist').innerHTML=S.own.map(r=>`<div class="li"><span><b>${esc(r.t)}</b> <span class="have">${esc(r.q)}</span></span><span style="display:flex;gap:6px"><button class="btn small" data-ocp="${esc(r.id)}">Kopieren</button><button class="btn small" data-odel="${esc(r.id)}">Löschen</button></span></div>`).join('')||'<p class="have">Noch keine eigenen Rezepte.</p>'}
 function readForm(){
-  const z=$('#f-z').value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const[a,dp]=s.split('|').map(x=>x.trim());const m=a.match(/^([\d.,\/]+)?\s*(g|kg|ml|l|Stk|EL|TL|Prise|Bund|Dose|Pck|Scheiben)?\.?\s+(.+)$/i)||[];let q=m[1]?Number(m[1].replace(',','.')):0;if(m[1]&&m[1].includes('/')){const[x,y]=m[1].split('/');q=x/y}return[q||0,m[2]||'',m[3]||a,dp||V]});
+  const z=$('#f-z').value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const[a,dp]=s.split('|').map(x=>x.trim());const m=a.match(/^([\d.,\/]+)?\s*(g|kg|ml|l|Stk|EL|TL|Prise|Bund|Dose|Pkg|Scheiben)?\.?\s+(.+)$/i)||[];let q=m[1]?Number(m[1].replace(',','.')):0;if(m[1]&&m[1].includes('/')){const[x,y]=m[1].split('/');q=x/y}return[q||0,m[2]||'',m[3]||a,dp||V]});
   const l={};document.querySelectorAll('[data-fl]').forEach(c=>{if(c.checked)l[c.dataset.fl]=$(`[data-flt="${c.dataset.fl}"]`).value.trim()||'Wie beschrieben.'});
   return{id:'eigen-'+Date.now(),t:$('#f-t').value.trim(),k:$('#f-k').value,min:Number($('#f-min').value)||30,z,s:$('#f-s').value.split('\n').map(s=>s.trim()).filter(Boolean),d:[...document.querySelectorAll('[data-fd]:checked')].map(c=>c.dataset.fd),a:[...document.querySelectorAll('[data-fa]:checked')].map(c=>c.dataset.fa),l,q:$('#f-q').value.trim()};
 }
@@ -404,6 +408,7 @@ document.addEventListener('click',e=>{
   if(t.hasAttribute('data-adjreset')){delete S.adj[S.sel];saveAdj();return}
   if(t.dataset.zero){setQ(+t.dataset.zero,0);return}
   if(t.hasAttribute('data-addz')){const q=+$('#addq').value;if(q>0){const a=S.adj[S.sel]||(S.adj[S.sel]={q:{},add:[]});a.add=a.add||[];a.add.push([q,'g',$('#addz').value,V]);saveAdj()}return}
+  if(t.hasAttribute('data-print')){if(S.edit){S.edit=false;keep()}setTimeout(()=>{try{print()}catch{toast('Drucken ging nicht')}},50);return}
   if(t.hasAttribute('data-close')){S.sel=null;detail();return}
   if(t.dataset.add){const x=S.shop.find(s=>s.id===t.dataset.add);if(x)x.p=S.portions||3;else S.shop.push({id:t.dataset.add,p:S.portions||3});shop();toast('Auf der Einkaufsliste');return}
   if(t.dataset.sp){const x=S.shop[t.dataset.sp];x.p=Math.max(1,Math.min(12,x.p+Number(t.dataset.d)));shop();return}
