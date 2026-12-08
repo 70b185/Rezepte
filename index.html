@@ -126,11 +126,17 @@ textarea{min-height:120px;resize:vertical}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600}
 @media(max-width:860px){.rgrid,.shop,.dcols{grid-template-columns:minmax(0,1fr)}.side{position:static}}
 @media(max-width:600px){.frow>span{flex-basis:100%}.pick{min-height:40px;padding:0 11px;font-size:15px}.two{grid-template-columns:1fr}.tab{padding:0 12px;font-size:17px}}
+/* Vorschaubilder */
+.pic{margin:-16px -16px 4px;border-radius:14px 14px 0 0;overflow:hidden;background:#f7f0e4}
+.pic svg,.dpic svg{display:block;width:100%;height:auto}
+.dpic{flex:0 0 200px;max-width:100%;border-radius:14px;overflow:hidden;border:1.5px solid var(--line);background:#f7f0e4}
+.dhead>.dpic+div{flex:1 1 220px}
 @media print{.head,.side,.rgrid,.foot,.btn,.toast,.shop>div:first-child,.stepper button{display:none!important}body{background:#fff;color:#000;font-size:12pt}.det{background:#fff;opacity:1}.det,.det p,.det li,.det h2,.det h3,.det .meta,.src,.have,.warn,.nut span,.it{color:#000!important}.det{border:0;padding:0;animation:none}.shop{display:block}.dcols{grid-template-columns:2fr 3fr}.ad,.nut div{break-inside:avoid}.it.done{display:none}}
 @media(prefers-reduced-motion:no-preference){.det{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wc" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.4 1" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter></defs></svg>
 <header class="head">
   <div class="wrap">
     <div class="top">
@@ -204,6 +210,7 @@ textarea{min-height:120px;resize:vertical}
     <div class="sect"><h2>Quellen und Regeln</h2></div>
     <div style="max-width:760px">
       <p>In der Rezeptkiste stehen nur Rezepte, die frei genutzt werden dürfen: eigene Rezepte nach dem Schema unten, oder Rezepte mit freier Lizenz, zum Beispiel aus dem Wikibooks-Kochbuch (CC BY-SA). Bei jedem Rezept steht die Quelle. Es werden keine Bilder gespeichert.</p>
+      <p>Die Vorschaubilder sind eigene Zeichnungen der Rezeptkiste (frei nutzbar, CC0). Sie sind keine Bilddateien, sondern stehen als Text in der Seite. Bei eigenen Rezepten setzt die Seite eine einfache Skizze aus der Zutatenliste zusammen.</p>
       <p>Rezepte nach Wikibooks sind bearbeitet (übersetzt, Mengen auf 3 Portionen umgerechnet, Konsistenzstufen ergänzt) und stehen wie die Vorlage unter <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Die Vorlage ist beim Rezept verlinkt.</p>
       <h3 class="sub">Schema für jedes Rezept</h3>
       <ul>
@@ -458,6 +465,156 @@ function fbar(){
   <div class="frow"><span>Nährwerte</span>${Object.entries(NF).map(([k,v])=>ch('n',k,v[0],` title="${esc(v[1])}"`)).join('')}</div>
   <div class="frow"><span>Energiebedarf</span>${Object.entries(NEED).map(([k,v])=>`<button class="pick" data-need="${k}" aria-pressed="${S.f.need==k}">${k==0?'Standardportion':v.split(' (')[0]+' am Tag'}</button>`).join('')}${anyF()?'<button class="pick reset" data-reset>Alle Filter aus</button>':''}</div>`;
 }
+/* ---- Vorschaubilder: Tuschelinie + Aquarellfläche, alles Inline-SVG, keine Bilddateien ---- */
+const INK='#3b2f2a',n1=v=>Math.round(v*10)/10;
+const E=(cx,cy,rx,ry)=>`M${n1(cx-rx)} ${n1(cy)}a${n1(rx)} ${n1(ry)} 0 1 0 ${n1(2*rx)} 0a${n1(rx)} ${n1(ry)} 0 1 0 ${n1(-2*rx)} 0z`;
+const WASH='M14 56C10 28 50 10 88 14C126 16 152 34 148 62C146 90 110 102 76 100C40 100 16 86 14 56Z';
+function ill(label,wash,shadow,S,C,L){
+ return `<svg viewBox="0 0 160 110" role="img" aria-label="${label}"><rect width="160" height="110" fill="#f7f0e4"/><path d="${WASH}" fill="${wash}" filter="url(#wc)"/><path d="${shadow}" fill="${INK}" opacity=".14" filter="url(#wc)"/><g filter="url(#wc)" transform="translate(1.3 .9)">${S.map(s=>`<path d="${s[0]}" fill="${s[1]}"/>`).join('')}<g fill="none" stroke-linecap="round">${C.map(c=>`<path d="${c[0]}" stroke="${c[1]}" stroke-width="${c[2]}"/>`).join('')}</g></g><g filter="url(#ink)" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${S.filter(s=>s[2]!==0).map(s=>`<path d="${s[0]}"${s[2]?` stroke-width="${s[2]}"`:''}/>`).join('')}${L.map(l=>`<path d="${l[0]}" opacity="${l[1]||1}" stroke-width="${l[2]||1.5}"/>`).join('')}</g></svg>`}
+function scene(){const S=[],C=[],L=[];const o={
+ plate(){S.push([E(80,62,63,30),'#fdfbf6'],[E(80,62,47,21),'#f4eee2']);return o},
+ bowl(col,hi,stripe){S.push(['M36 48C38 72 54 89 78 89C102 89 118 72 120 48Z','#fdfbf6',0],['M38 58C45 73 60 80 78 80C96 80 111 73 118 58L117 63C110 77 96 84 78 84C60 84 46 77 39 63Z',stripe,0],[E(78,48,42,15),'#fdfbf6'],[E(78,49,36,11),col],['M48 47C56 40 84 38 100 42C84 41 60 43 48 47Z',hi,0]);L.push(['M36 48C38 72 54 89 78 89C102 89 118 72 120 48'],['M64 90q14 4 28 0',.8],['M110 68l5-8',.45,1],['M106 75l6-9',.45,1],['M100 80l6-8',.45,1]);return o},
+ mound(cx,cy,w,h,col,sh){S.push([`M${cx-w} ${cy}C${cx-w-2} ${n1(cy-h*1.4)} ${n1(cx+w*.4)} ${n1(cy-h*1.7)} ${cx+w} ${n1(cy-h*.3)}C${cx+w+3} ${n1(cy+h*.8)} ${n1(cx-w*.6)} ${n1(cy+h*1.1)} ${cx-w} ${cy}Z`,col],[`M${cx-w+2} ${n1(cy+h*.3)}C${n1(cx-w*.4)} ${cy+h} ${n1(cx+w*.5)} ${n1(cy+h*.8)} ${n1(cx+w)} ${n1(cy+h*.1)}C${n1(cx+w*.6)} ${n1(cy+h*1.05)} ${n1(cx-w*.6)} ${n1(cy+h*1.1)} ${cx-w+2} ${n1(cy+h*.3)}Z`,sh,0]);return o},
+ pool(cx,cy,rx,ry,col,hi){S.push([E(cx,cy,rx,ry),col]);if(hi)S.push([E(cx-rx*.25,cy-ry*.35,rx*.5,ry*.28),hi,0]);return o},
+ ball(cx,cy,r,col,hi){S.push([E(cx,cy,r,r*.92),col,r<5?.9:undefined]);if(hi)C.push([`M${n1(cx-r*.5)} ${n1(cy-r*.4)}q${n1(r*.5)}-${n1(r*.5)} ${n1(r)}-${n1(r*.1)}`,hi,1.5]);return o},
+ coin(cx,cy,r,col,ink){S.push([E(cx,cy,r,r*.62),col,ink===undefined?.9:ink]);return o},
+ bit(cx,cy,w,h,rot,col){const a=rot*Math.PI/180,c=Math.cos(a),s=Math.sin(a),p=(x,y)=>`${n1(cx+x*c-y*s)} ${n1(cy+x*s+y*c)}`;S.push([`M${p(-w,-h)}L${p(w,-h*.8)}L${p(w*.9,h)}L${p(-w*.9,h*.9)}Z`,col,.9]);return o},
+ fill(d,col,ink){S.push([d,col,ink]);return o},stroke(d,col,w){C.push([d,col,w]);return o},line(d,op,w){L.push([d,op,w]);return o},
+ steam(xs,y){xs.forEach(x=>L.push([`M${x} ${y}c-4-5 4-8 0-13`,.38,1.3]));return o},
+ spoon(){S.push(['M10 90C12 84 24 82 30 87C28 94 14 97 10 90Z','#d9d5cf'],['M29 87.5L52 95L51 98L28 91Z','#d9d5cf']);return o},
+ each(a,f){a.forEach(x=>f(o,...x));return o},
+ out(label,wash,shadow){return ill(label,wash,shadow,S,C,L)}};return o}
+const SH_P=E(84,69,64,30),SH_B=E(84,92,46,7),RICE=['#fbf8f0','#e3d9c6'],MASH=['#f5dc8c','#e2c063'];
+const berries=[[70,31,6.5],[90,31,6.5],[80,27,7],[75,36,6.2],[86,36,6.2],[128,93,6.5],[141,88,6]];
+const PIC={
+moehrensuppe:()=>scene().bowl('#ef8a2e','#f7ae5f','#4a78b8')
+ .fill('M104 101C116 92 132 84 143 82C149 84 150 91 146 94C134 99 118 102 104 101Z','#f08a2c').fill('M8 93c0-6 6-8 10-6 2-5 10-4 10 1 5 0 6 7 0 8-6 3-20 3-20-3z','#e3c58f')
+ .stroke('M60 50c5-6 28-7 34-1s-9 8-19 7-12-5-4-6 11 0 9 1','#fff3df',2.4).each([['M146 86q5-9 12-10'],['M147 88q8-4 12-2'],['M147 91q7 1 10 6']],(o,d)=>o.stroke(d,'#4c9a52',3))
+ .steam([62,78,94],29).each([['M118 93l2 4'],['M128 88l2 4'],['M137 85l1.5 3.5']],(o,d)=>o.line(d,.7,1.1))
+ .out('Dampfende Karottensuppe in einer Schüssel, daneben Karotte und Ingwer','#f9dcc0',SH_B),
+lachs:()=>scene().plate()
+ .fill('M80 48C80 38 90 32 100 34C100 44 92 50 80 48Z','#3d8b47').fill('M86 52C90 40 104 36 116 40C112 52 98 58 86 52Z','#2f7339').fill('M96 56C102 46 116 44 126 50C120 60 106 62 96 56Z','#3d8b47')
+ .fill('M38 60C36 46 52 38 64 42C76 44 80 58 72 64C62 72 40 72 38 60Z',MASH[0]).fill('M40 63C48 70 64 70 72 64C66 73 44 73 40 63Z',MASH[1],0)
+ .fill('M62 66C62 74 64 82 82 86C100 88 116 80 118 70L118 64C110 76 78 80 62 66Z','#d96c59',0).fill('M62 66C70 56 104 54 118 64C118 72 100 80 84 80C70 80 62 74 62 66Z','#f6937f')
+ .fill('M112 82C116 75 128 74 134 78C130 87 118 89 112 82Z','#f7dc55')
+ .each([['M76 62q4 8-2 16'],['M88 59q5 10-1 20'],['M100 59q5 9 0 19'],['M110 62q3 7-1 14']],(o,d)=>o.stroke(d,'#fbd0c5',2))
+ .stroke('M48 56c4-7 18-8 22-2s-6 9-12 7-6-6-1-7','#dcb752',1.8).stroke('M116 81C120 78 126 77 130 79','#fff6b8',2)
+ .steam([72,92],29).each([['M90 49q10-7 22-8'],['M100 54q10-5 22-3'],['M84 46q6-8 13-10']],(o,d)=>o.line(d,.55,1)).line('M62 66C62 74 64 82 82 86C100 88 116 80 118 70L118 64')
+ .out('Teller mit Lachsfilet, Erdäpfelpüree, Spinat und Zitronenspalte','#dfecd9',SH_P),
+quarkcreme:()=>scene().fill('M50 34L58 90Q80 98 102 90L110 34Z','#e3eef2',0).fill('M51.5 44L58 90Q80 98 102 90L108.5 44Q80 53 51.5 44Z','#fffaf0',0)
+ .fill(E(68,66,7,5),'#e58aa3',0).fill(E(92,76,6,4.5),'#e58aa3',0).fill(E(84,59,5,4),'#eba0b5',0).fill(E(70,82,5,3.5),'#eba0b5',0).fill(E(80,34,30,8.5),'#fffaf0')
+ .each(berries.map((b,i)=>[...b,i]),(o,x,y,r,i)=>o.fill(E(x,y,r,r*.95),i%2?'#c2224b':'#d42a55').stroke(`M${x-3.5} ${y-2.5}q3-3 6-1`,'#f58aa6',1.6).line(`M${x-3} ${y+1}a2 2 0 0 0 4 0`,.6,1).line(`M${x} ${y+2.5}a2 2 0 0 0 3.5-1`,.6,1))
+ .spoon().line('M57 50L61 84',.3,1).line('M61 49L64 78',.3,1).line('M50 34a30 8.5 0 0 0 60 0',.5,1.2).line('M50 34L58 90Q80 98 102 90L110 34')
+ .out('Glas mit Topfencreme und Himbeeren, daneben ein Löffel','#f6dbe3',E(84,94,36,6)),
+frikassee:()=>scene().plate().mound(58,57,18,10,...RICE).pool(99,64,25,13,'#f4e6b8','#fbf3d6')
+ .each([[90,59,10],[105,58,-20],[99,69,30],[112,66,5]],(o,x,y,r)=>o.bit(x,y,5,3.4,r,'#ecc9a0'))
+ .each([[84,68],[98,62],[91,73],[108,72]],(o,x,y)=>o.coin(x,y,3.6,'#f08a2c'))
+ .each([[95,55],[110,61],[86,62],[103,74],[117,69],[93,66]],(o,x,y)=>o.ball(x,y,2.1,'#6bb04a'))
+ .each([['M50 54l3-1'],['M58 50l3 1'],['M64 56l3-1'],['M55 60l3 0'],['M47 59l2-1'],['M66 51l2 1']],(o,d)=>o.line(d,.45,1)).steam([72,92],29)
+ .out('Teller mit Hühnerfrikassee, Karotten, Erbsen und Reis','#dfecd9',SH_P),
+hackbaellchen:()=>scene().plate().mound(58,58,19,11,...MASH).stroke('M48 54c4-7 18-8 22-2s-6 9-12 7-6-6-1-7','#dcb752',1.8).pool(100,64,25,14,'#d9412e','#ea6a52')
+ .each([[92,60],[107,59],[100,70]],(o,x,y)=>o.ball(x,y,7.5,'#8a5a3c','#b98a66'))
+ .each([['M84 70l2-1'],['M114 68l2 1'],['M99 54l2 0'],['M116 60l1 2']],(o,d)=>o.stroke(d,'#3d8b47',1.6)).steam([72,92],29)
+ .out('Teller mit faschierten Bällchen in Paradeissauce und Erdäpfelpüree','#f6dcd2',SH_P),
+dal:()=>scene().plate().mound(58,57,18,10,...RICE).pool(100,63,26,14,'#e2703a','#f0935f')
+ .each([[90,66],[104,58],[112,68],[97,71]],(o,x,y)=>o.coin(x,y,3.4,'#f6a84e',0))
+ .stroke('M88 62c5-5 20-6 25-1s-7 7-14 6-9-4-3-5','#fff3df',2.2)
+ .each([['M50 54l3-1'],['M58 50l3 1'],['M64 56l3-1'],['M55 60l3 0'],['M47 59l2-1'],['M66 51l2 1']],(o,d)=>o.line(d,.45,1)).steam([72,92],29)
+ .out('Teller mit orangem Linsen-Dal und Reis','#f9e2c4',SH_P),
+pute:()=>scene().plate().mound(58,57,19,11,'#f2d48a','#dcb860')
+ .each([['M44 56c4-6 9 4 14-2s8 3 13-2'],['M46 62c5-5 9 3 14-1s7 2 11-2'],['M50 50c4-4 8 3 12-1s6 2 9-1']],(o,d)=>o.stroke(d,'#fbe9b4',2.2).line(d,.4,.9))
+ .pool(100,64,25,14,'#eebf94','#f7dcc0')
+ .each([[90,60,15],[106,58,-25],[99,70,20],[113,67,-5]],(o,x,y,r)=>o.bit(x,y,6,2.8,r,'#f1d9bd'))
+ .each([[97,62],[86,68],[109,71],[114,60]],(o,x,y)=>o.coin(x,y,4.2,'#d5e6a4').stroke(E(x+1.3,y+.9,3.6,2.1),'#5f9a3e',1.3)).steam([72,92],29)
+ .out('Teller mit Truthahngeschnetzeltem, Zucchini und Nudeln','#dfecd9',SH_P),
+ruehrei:()=>scene().plate().mound(60,59,20,11,'#f7d354','#e3b83a')
+ .each([['M46 56q6-6 13-2'],['M58 62q7-5 14 0'],['M56 50q6-4 12 0']],(o,d)=>o.stroke(d,'#fbe58c',2.4).line(d,.35,.9))
+ .each([['M50 52l3 1'],['M64 55l3-1'],['M57 58l3 1'],['M70 62l2-2'],['M48 62l3 0'],['M62 48l2 1']],(o,d)=>o.stroke(d,'#3d8b47',1.7))
+ .fill('M88 50C93 43 107 42 114 48C108 57 94 58 88 50Z','#d9412e').stroke('M93 50C98 46 104 45 109 48','#f6a090',2)
+ .fill('M102 56C108 50 121 51 126 58C119 65 107 64 102 56Z','#e04a35').stroke('M107 57C111 54 117 54 121 57','#f6a090',2)
+ .fill('M84 70C84 63 94 61 104 63C114 63 120 67 118 73L115 82C104 86 90 84 86 79Z','#b98352').fill('M88 71C89 66 96 65 104 66C111 67 115 69 114 73L112 79C104 82 93 81 90 77Z','#ecd6a8',0)
+ .each([['M96 71l1 1'],['M104 74l1-1'],['M99 77l1 0'],['M108 70l1 1']],(o,d)=>o.line(d,.5,1))
+ .out('Teller mit weicher Eierspeis, Paradeiserspalten und Vollkornbrot','#dde8f3',SH_P),
+griessbrei:()=>scene().bowl('#f7ecc9','#fdf6de','#4a78b8').fill('M66 49C66 44 74 43 80 44C88 44 92 47 90 51C88 55 70 55 66 49Z','#e2bf5e').stroke('M71 48q6-3 13 0','#f1d98a',1.8)
+ .each([[58,47],[62,53],[96,46],[98,52],[84,56],[72,41]],(o,x,y)=>o.stroke(`M${x} ${y}l.6 .3`,'#9a6a3a',1.5))
+ .fill('M134 80C142 76 149 83 147 91C145 99 139 101 135 99C131 101 125 99 123 91C121 83 127 76 134 80Z','#e0533d').stroke('M127 86q1-4 4-5','#f5a08c',2)
+ .fill('M135 78C137 72 143 71 146 73C144 78 139 80 135 78Z','#4c9a52').line('M134.5 80q-.5-4 1-7').spoon().steam([62,78,94],29)
+ .out('Schüssel mit Grießkoch und Apfelmus, daneben ein Apfel','#fbeec8',SH_B),
+haferbrei:()=>scene().bowl('#e6d2ad','#f1e3c6','#c8643c')
+ .each([[63,50],[75,46],[87,51],[97,47],[73,54]],(o,x,y)=>o.coin(x,y,4.8,'#f8e7a0').line(`M${x-1} ${y}l2 0`,.5,1))
+ .each([[56,46],[84,43],[92,55],[66,43]],(o,x,y)=>o.stroke(`M${x} ${y}l.6 .3`,'#9a6a3a',1.5))
+ .fill('M106 97C119 105 141 101 151 86C152 83 149 81 147 84C140 94 122 95 110 91C106 90 104 95 106 97Z','#f6d84a').stroke('M112 95C124 99 138 97 146 88','#fbea8e',1.8)
+ .line('M147 84l2-4',1,2).line('M106 97l-2 1',1,2).spoon().steam([62,78,94],29)
+ .out('Schüssel mit Haferbrei und Bananenscheiben, daneben eine Banane','#fbeec8',SH_B),
+huehnersuppe:()=>scene().bowl('#f3dd94','#f9ebb8','#3d8b47')
+ .each([['M52 50c3-3 6 2 9-1'],['M80 55c3-3 6 2 9-1'],['M96 51c3-3 6 2 9-1'],['M66 44c3-3 6 2 9-1']],(o,d)=>o.stroke(d,'#fff8dc',2.4).line(d,.4,.9))
+ .each([[62,53],[88,49],[75,49]],(o,x,y)=>o.coin(x,y,3.8,'#f08a2c'))
+ .bit(70,56,4.5,2.6,10,'#ecc9a0').bit(98,46,4.5,2.6,-15,'#ecc9a0').bit(84,44,4,2.4,20,'#ecc9a0')
+ .each([[58,46],[92,55],[104,49],[78,42],[68,50]],(o,x,y)=>o.stroke(`M${x} ${y}l1.5 .6`,'#3d8b47',1.8))
+ .stroke('M124 100C130 94 136 90 142 84','#4c9a52',2).each([[146,80],[138,82],[150,87],[141,90],[132,89]],(o,x,y)=>o.ball(x,y,4,'#4c9a52')).spoon().steam([62,78,94],29)
+ .out('Dampfende Hühnersuppe mit Karotten und Nudeln, daneben Petersilie','#f9e9c4',SH_B),
+gratin:()=>scene().fill('M14 56C12 52 18 50 24 52L24 62C18 64 13 61 14 56Z','#c8643c').fill('M146 56C148 52 142 50 136 52L136 62C142 64 147 61 146 56Z','#c8643c')
+ .fill('M22 58C22 44 40 38 80 38C120 38 138 44 138 58C138 64 136 70 132 78C128 88 110 92 80 92C50 92 32 88 28 78C24 70 22 64 22 58Z','#c8643c')
+ .fill('M22 58C22 44 40 38 80 38C120 38 138 44 138 58C138 72 120 78 80 78C40 78 22 72 22 58Z','#dd8a66').fill('M30 58C30 47 46 43 80 43C114 43 130 47 130 58C130 69 114 73 80 73C46 73 30 69 30 58Z','#f3d77e')
+ .each([[48,58,9,4],[78,66,10,3.5],[108,54,9,4],[66,48,8,3],[100,66,8,3]],(o,x,y,a,b)=>o.fill(E(x,y,a,b),'#e2a54a',0))
+ .each([[44,54],[70,60],[92,50],[116,62],[58,66]],(o,x,y)=>o.coin(x,y,6.5,'#f8e6a6',.7))
+ .each([[58,52],[84,57],[104,60],[76,48]],(o,x,y)=>o.ball(x-3,y+1,3.4,'#fbf5e2').ball(x+3,y+1,3.4,'#fbf5e2').ball(x,y-2,3.6,'#fbf5e2'))
+ .each([['M36 80q4 5 12 7'],['M124 80q-4 5-12 7']],(o,d)=>o.line(d,.45,1)).steam([64,80,96],33)
+ .out('Auflaufform mit goldbraunem Erdäpfel-Karfiol-Gratin','#f9e2c4',E(82,86,60,11))
+};
+/* Baukasten für eigene Rezepte: baut das Bild aus der Zutatenliste */
+const ING=[
+[/passierte (tomaten|paradeiser)|(tomaten|paradeiser), stückig/i,'#d9412e','sosse'],
+[/lachs/i,'#f58f7c','filet'],[/fisch|forelle|zander|saibling|kabeljau|seelachs/i,'#f3e6d6','filet'],
+[/hähnchen|huhn|hühner|hendl|pute|truthahn/i,'#ecc9a0','stuecke'],[/schinken/i,'#eaa3a0','stuecke'],
+[/hackfleisch|faschiert/i,'#8a5a3c','kugeln'],[/rind|schwein|kalb|schnitzel/i,'#a9714d','stuecke'],
+[/möhre|karotte|suppengrün|wurzelwerk/i,'#f08a2c','scheiben'],[/kürbis/i,'#f29a3a','berg'],
+[/kartoffel|erdäpfel|erdapfel/i,'#f3d77e','berg'],[/knödel/i,'#f1e2b8','kugeln'],
+[/spinat|mangold|kraut|salat/i,'#3d8b47','blatt'],[/erbse|fisole|bohne/i,'#6bb04a','punkte'],
+[/zucchini|gurke/i,'#8fbf5a','scheiben'],[/brokkoli/i,'#4c9a52','kugeln'],[/blumenkohl|karfiol/i,'#f4ecd6','kugeln'],
+[/paprika/i,'#e2503a','scheiben'],[/tomate|paradeis/i,'#d9412e','scheiben'],
+[/champignon|pilz|schwammerl/i,'#d8c7b0','stuecke'],
+[/linsen/i,'#e2703a','berg',2.5],[/reis/i,'#fbf7ee','berg',2.5],[/nudel|spätzle|nockerl/i,'#f2d48a','berg',2.5],
+[/polenta|mais/i,'#f4d35e','berg',3],[/grieß/i,'#f7ecc9','berg',5],[/hafer|hirse/i,'#e6d2ad','berg',5],
+[/quark|topfen|joghurt/i,'#fffaf2','berg'],
+[/heidelbeer/i,'#3d4f8f','punkte'],[/himbeer|erdbeer|kirsch|ribisel|beere/i,'#d42a55','punkte'],[/zwetschk|pflaume/i,'#6b3a6e','punkte'],
+[/banane/i,'#f6e08a','scheiben'],[/marille|aprikose|pfirsich/i,'#f5a94a','scheiben'],[/apfel|birne/i,'#e9cf7a','berg'],
+[/^eier?$/i,'#f7d354','berg'],[/käse/i,'#f2c14e','punkte'],[/brot|semmel$|toast/i,'#b98352','scheiben']];
+const TINT={Suppe:'#f9dcc0',Hauptgericht:'#dfecd9','Frühstück':'#fbeec8',Abendessen:'#dde8f3',Nachspeise:'#f6dbe3',Nachtisch:'#f6dbe3',Jause:'#e9e4f3'};
+function shade(h,f){const n=parseInt(h.slice(1),16);return'#'+[n>>16,n>>8&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(v*f))).toString(16).padStart(2,'0')).join('')}
+function rng(s){let a=0;for(const ch of s)a=(a*31+ch.charCodeAt(0))>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function parts(r){const out=[];for(const z of r.z){const nm=String(z[2]||'');if(/brühe|suppe$|wasser|pulver|saft|öl$|mus$/i.test(nm.split(',')[0])&&!/apfelmus/i.test(nm))continue;const m=ING.find(i=>i[0].test(nm.split(',')[0].trim())||i[0].test(nm));if(!m)continue;const u=z[1],q=Number(z[0])||1;const w=u==='g'||u==='ml'?q:u==='kg'||u==='l'?q*1000:u==='Stk'?q*60:u==='Scheiben'?q*40:u==='Bund'?80:5;out.push({c:m[1],f:m[2],w:w*(m[3]||1),meat:/filet|stuecke/.test(m[2])||m[1]==='#8a5a3c'})}return out.sort((a,b)=>b.w-a.w)}
+function shape(p,x,y,s,rnd){const c=p.c,d2=shade(c,.8),f=p.f,K=`stroke="${INK}"`;
+ const scat=(n,sp)=>Array.from({length:n},(_,i)=>{const a=i/n*6.283+rnd()*.8,q=i?sp*(.55+rnd()*.45):0;return[n1(x+Math.cos(a)*q),n1(y+Math.sin(a)*q*.8)]});
+ if(f==='sosse')return`<ellipse cx="${x}" cy="${y}" rx="${n1(s*1.45)}" ry="${n1(s*1.1)}" fill="${c}" ${K}/><ellipse cx="${n1(x-s*.3)}" cy="${n1(y-s*.25)}" rx="${n1(s*.7)}" ry="${n1(s*.4)}" fill="${shade(c,1.12)}" opacity=".5"/>`;
+ if(f==='berg')return`<ellipse cx="${x}" cy="${y}" rx="${n1(s*1.15)}" ry="${n1(s*.88)}" fill="${c}" ${K}/><path d="M${n1(x-s*.6)} ${y}c${n1(s*.2)}-${n1(s*.6)} ${n1(s)}-${n1(s*.6)} ${n1(s*1.1)}-${n1(s*.1)}s-${n1(s*.5)} ${n1(s*.6)}-${n1(s*.8)} ${n1(s*.2)}" fill="none" stroke="${d2}" stroke-width="1.6" stroke-linecap="round"/>`;
+ if(f==='filet'){const a=Math.round(-25+rnd()*20);return`<g transform="rotate(${a} ${x} ${y})"><rect x="${n1(x-s*1.2)}" y="${n1(y-s*.65)}" width="${n1(s*2.4)}" height="${n1(s*1.3)}" rx="${n1(s*.6)}" fill="${c}" ${K}/>${[-.5,0,.5].map(k=>`<path d="M${n1(x+k*s*1.2)} ${n1(y-s*.45)}q${n1(s*.25)} ${n1(s*.45)} 0 ${n1(s*.9)}" fill="none" stroke="${shade(c,1.18)}" stroke-width="2" stroke-linecap="round"/>`).join('')}</g>`}
+ if(f==='scheiben')return scat(5,s*.85).map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${n1(s*.4)}" fill="${c}" ${K}/><circle cx="${q[0]}" cy="${q[1]}" r="${n1(s*.2)}" fill="${shade(c,1.1)}"/>`).join('');
+ if(f==='punkte')return scat(10,s).map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${n1(s*.2)}" fill="${c}" ${K} stroke-width=".8"/>`).join('');
+ if(f==='kugeln')return scat(4,s*.8).map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${n1(s*.46)}" fill="${c}" ${K}/><circle cx="${n1(q[0]-s*.14)}" cy="${n1(q[1]-s*.14)}" r="${n1(s*.14)}" fill="${shade(c,1.15)}"/>`).join('');
+ if(f==='blatt')return scat(4,s*.6).map((q,i)=>`<ellipse cx="${q[0]}" cy="${q[1]}" rx="${n1(s*.75)}" ry="${n1(s*.36)}" fill="${i%2?c:d2}" ${K} stroke-width=".9" transform="rotate(${Math.round(rnd()*180)} ${q[0]} ${q[1]})"/>`).join('');
+ return scat(5,s*.85).map(q=>`<rect x="${n1(q[0]-s*.38)}" y="${n1(q[1]-s*.26)}" width="${n1(s*.76)}" height="${n1(s*.52)}" rx="${n1(s*.2)}" fill="${c}" ${K} transform="rotate(${Math.round(rnd()*180)} ${q[0]} ${q[1]})"/>`).join('')}
+function art(r){const rnd=rng(String(r.id)),P=parts(r),K=`stroke="${INK}" stroke-width="1.5"`;
+ let o=`<svg viewBox="0 0 160 110" role="img" aria-label="Skizze: ${esc(r.t)}"><rect width="160" height="110" fill="#f7f0e4"/><path d="${WASH}" fill="${TINT[r.k]||'#efe6d8'}" filter="url(#wc)"/><ellipse cx="83" cy="59" rx="46" ry="45" fill="${INK}" opacity=".13" filter="url(#wc)"/><g filter="url(#ink)" stroke-width="1.2">`;
+ if(r.k==='Suppe'){const top=P[0]||{c:'#f1d98a'},clear=top.meat,liq=clear?'#f3dd94':top.c;
+  o+=`<circle cx="80" cy="55" r="43" fill="#fdfbf6" ${K}/><circle cx="80" cy="55" r="35" fill="${liq}" stroke="${INK}"/>`;
+  if(clear)P.slice(0,3).forEach((p,i)=>{const a=i*2.1+rnd();o+=shape(p,n1(80+Math.cos(a)*14),n1(55+Math.sin(a)*13),9,rnd)});
+  else o+=`<path d="M62 57c0-12 9-20 19-20s17 8 17 17-7 15-15 15-12-6-12-12" fill="none" stroke="${shade(liq,1.22)}" stroke-width="3" stroke-linecap="round"/>`;
+ }else if(r.k==='Hauptgericht'||r.k==='Abendessen'){
+  o+=`<circle cx="80" cy="55" r="46" fill="#fdfbf6" ${K}/><circle cx="80" cy="55" r="35" fill="#f4eee2" stroke="${INK}" stroke-width=".8"/>`;
+  const sauce=P.find(p=>p.f==='sosse'),C=P.filter(p=>p.f!=='sosse').slice(0,3);
+  const pos={0:[],1:[[80,55,17]],2:[[63,55,14],[98,55,14]],3:[[64,45,12.5],[98,48,12.5],[79,70,12.5]]}[C.length];
+  let si=C.findIndex(p=>p.f!=='berg');if(si<0)si=0;
+  if(sauce&&!C.length)o+=shape(sauce,80,55,18,rnd);
+  C.forEach((p,i)=>{if(sauce&&i===si)o+=shape(sauce,pos[i][0],pos[i][1],pos[i][2],rnd)});
+  C.forEach((p,i)=>{o+=shape(p,pos[i][0],pos[i][1],pos[i][2]*(sauce&&i===si?.8:1),rnd)});
+ }else{const base=P[0]||{c:'#fffaf2'};
+  o+=`<circle cx="80" cy="55" r="43" fill="#fdfbf6" ${K}/><circle cx="80" cy="55" r="35" fill="${base.c}" stroke="${INK}"/><path d="M60 60c0-14 10-22 21-22s19 9 19 18-8 16-16 16" fill="none" stroke="${shade(base.c,.9)}" stroke-width="3" stroke-linecap="round"/>`;
+  P.slice(1,3).forEach((p,i,a)=>{o+=shape(p,a.length>1?(i?94:66):80,a.length>1?(i?60:50):55,p.f==='berg'?13:15,rnd)});
+ }
+ return o+'</g></svg>'}
+const picCache={};
+function pic(r){if(PIC[r.id])return picCache[r.id]||(picCache[r.id]=PIC[r.id]());try{return art(r)}catch(e){return''}}
 function cards(){
   $('#cats').innerHTML=['',...CATS].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${S.cat===c}">${c?kl(c):'Alle'}</button>`).join('');
   const q=norm($('#q').value).trim(),have=$('#have').value.split(',').map(norm).map(s=>s.trim()).filter(Boolean)
@@ -465,7 +622,7 @@ function cards(){
   const info=list.map(r=>({r,bad:why(r),m:have.length?matches(r,have):null}));
   const sorter=(a,b)=>have.length?(b.m.got.length-a.m.got.length)||(a.m.miss.length-b.m.miss.length):0;
   const ok=info.filter(x=>!x.bad.length).sort(sorter),no=info.filter(x=>x.bad.length).sort(sorter);
-  const card=x=>{const r=x.r;return `<button class="rc${x.bad.length?' off':''}" data-r="${esc(r.id)}"><div class="lv">${dots(r)}</div><h3>${esc(r.t)}</h3><div class="meta">${esc(kl(r.k))} · ${r.min} Min.${r.adj?' · <b style="color:var(--car)">angepasst</b>':''}</div>${x.m?`<div class="have"><b>${x.m.got.length} von ${x.m.got.length+x.m.miss.length}</b> da${x.m.miss.length?', fehlt: '+esc(x.m.miss.slice(0,3).map(z=>z[2].split(',')[0]).join(', '))+(x.m.miss.length>3?' …':''):''}</div>`:''}<div class="nm">ca. <span style="white-space:nowrap">${kc(nut(x.r).k)} kcal</span> · <span style="white-space:nowrap">${gr(nut(x.r).p)} g Eiweiß</span> · <span style="white-space:nowrap">${gr(nut(x.r).f)} g Fett</span> · <span style="white-space:nowrap">${gr(nut(x.r).c)} g Kohlenhydrate</span></div>${anyF()?(x.bad.length?`<div class="fit no">${esc(x.bad.join(', '))}</div>`:`<div class="fit">Passt zu allen Filtern</div>`):''}</button>`};
+  const card=x=>{const r=x.r;return `<button class="rc${x.bad.length?' off':''}" data-r="${esc(r.id)}"><div class="pic">${pic(r)}</div><div class="lv">${dots(r)}</div><h3>${esc(r.t)}</h3><div class="meta">${esc(kl(r.k))} · ${r.min} Min.${r.adj?' · <b style="color:var(--car)">angepasst</b>':''}</div>${x.m?`<div class="have"><b>${x.m.got.length} von ${x.m.got.length+x.m.miss.length}</b> da${x.m.miss.length?', fehlt: '+esc(x.m.miss.slice(0,3).map(z=>z[2].split(',')[0]).join(', '))+(x.m.miss.length>3?' …':''):''}</div>`:''}<div class="nm">ca. <span style="white-space:nowrap">${kc(nut(x.r).k)} kcal</span> · <span style="white-space:nowrap">${gr(nut(x.r).p)} g Eiweiß</span> · <span style="white-space:nowrap">${gr(nut(x.r).f)} g Fett</span> · <span style="white-space:nowrap">${gr(nut(x.r).c)} g Kohlenhydrate</span></div>${anyF()?(x.bad.length?`<div class="fit no">${esc(x.bad.join(', '))}</div>`:`<div class="fit">Passt zu allen Filtern</div>`):''}</button>`};
   $('#rtitle').textContent=anyF()?'Passt zu den Filtern':'Alle Rezepte';
   $('#rcount').textContent=ok.length+' Rezepte';
   $('#cards').innerHTML=ok.map(card).join('')||'<div class="empty">Kein Rezept passt zu allen gewählten Filtern. Einen Filter abwählen oder links den Haken setzen, dann stehen unten die Rezepte mit Grund.</div>';
@@ -474,7 +631,7 @@ function cards(){
 function detail(go){
   const r=S.sel&&byId(S.sel);if(!r){$('#detail').innerHTML='';return}
   const p=S.portions||3,f=p/3,n=nut(r),lvs=S.f.lv.length?[...S.f.lv].sort((a,b)=>b-a):levels(r),need=+S.f.need,tg=target(r),fac=need?Math.round(tg/n.k*10)/10:0,tags=[...r.d.filter(d=>DTAG[d]).map(d=>DTAG[d]),...(r.d.includes('laktosefrei')||r.a.includes('milch')?[]:['Laktosefrei']),...(r.a.includes('gluten')?[]:['Glutenfrei']),...(added(r)?[]:['Ohne Zuckerzusatz'])];
-  $('#detail').innerHTML=`<article class="det"><div class="dhead"><div><div class="lv" style="display:flex;gap:4px;margin-bottom:8px">${dots(r)}</div><h2>${esc(r.t)}</h2><div class="meta" style="color:var(--mut);margin-top:6px">${esc(kl(r.k))} · ${r.min} Minuten</div></div>
+  $('#detail').innerHTML=`<article class="det"><div class="dhead"><div class="dpic">${pic(r)}</div><div><div class="lv" style="display:flex;gap:4px;margin-bottom:8px">${dots(r)}</div><h2>${esc(r.t)}</h2><div class="meta" style="color:var(--mut);margin-top:6px">${esc(kl(r.k))} · ${r.min} Minuten</div></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="stepper"><button class="btn small" data-pp="-1" aria-label="Weniger Portionen">−</button><b>${p} Portionen</b><button class="btn small" data-pp="1" aria-label="Mehr Portionen">+</button></span><button class="btn small main" data-add="${esc(r.id)}">Auf die Einkaufsliste</button><button class="btn small" data-print>Drucken</button><button class="btn small" data-close>Schließen</button></div></div>
   <div class="tags">${tags.map(d=>`<span class="tag">${esc(d)}</span>`).join('')}${r.a.map(a=>`<span class="tag a">enthält ${esc(aname(a))}</span>`).join('')}</div>
   <div class="dcols"><div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 class="sub" style="margin:0">Zutaten</h3><span style="display:flex;gap:6px">${r.adj?'<button class="btn small" data-adjreset>Original</button>':''}<button class="btn small" data-edit aria-pressed="${S.edit}">${S.edit?'Fertig':'Anpassen'}</button></span></div>
