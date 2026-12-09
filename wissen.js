@@ -42,7 +42,7 @@ function inhalt(el){
   el.addEventListener('click',e=>{const b=e.target.closest('[data-isg]');if(!b)return;S.g=b.dataset.isg;if(S.g==='n'){S.k='';$('#isk').value=''}list()});
   list();
 }
-const TELLER=`<svg viewBox="0 0 320 320" role="img" aria-label="Teller: die Hälfte Gemüse und Obst, ein Viertel Getreide und Erdäpfel, ein Viertel Eiweiß"><circle cx="160" cy="160" r="156" fill="#fff" stroke="#d9cfc6" stroke-width="3"/><path d="M160 160V22A138 138 0 0 0 160 298Z" fill="#7fb069"/><path d="M160 160V22A138 138 0 0 1 298 160Z" fill="#e6b655"/><path d="M160 160H298A138 138 0 0 1 160 298Z" fill="#d9825f"/><path d="M160 22V298M160 160H298" stroke="#fff" stroke-width="5"/><g font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" fill="#1f1a17" text-anchor="middle"><text x="92" y="150" font-size="27">Gemüse</text><text x="92" y="178" font-size="27">und Obst</text><text x="92" y="202" font-size="17" font-weight="600">die Hälfte</text><text x="222" y="98" font-size="21">Getreide,</text><text x="222" y="120" font-size="21">Erdäpfel</text><text x="222" y="139" font-size="15" font-weight="600">ein Viertel</text><text x="220" y="214" font-size="21">Eiweiß</text><text x="220" y="233" font-size="15" font-weight="600">ein Viertel</text></g></svg>`;
+const TELLER=`<svg viewBox="0 0 320 320" role="img" aria-label="Teller: die Hälfte Gemüse und Obst, ein Viertel Getreide und Erdäpfel, ein Viertel Eiweiß"><circle cx="160" cy="160" r="156" fill="#fff" stroke="#d9cfc6" stroke-width="3"/><path d="M160 160V22A138 138 0 0 0 160 298Z" fill="#7fb069"/><path d="M160 160V22A138 138 0 0 1 298 160Z" fill="#e6b655"/><path d="M160 160H298A138 138 0 0 1 160 298Z" fill="#d9825f"/><path d="M160 22V298M160 160H298" stroke="#fff" stroke-width="5"/><g font-family="Nunito,Segoe UI,sans-serif" font-weight="700" fill="#1f1a17" text-anchor="middle"><text x="92" y="150" font-size="27">Gemüse</text><text x="92" y="178" font-size="27">und Obst</text><text x="92" y="202" font-size="17" font-weight="600">die Hälfte</text><text x="222" y="98" font-size="21">Getreide,</text><text x="222" y="120" font-size="21">Erdäpfel</text><text x="222" y="139" font-size="15" font-weight="600">ein Viertel</text><text x="220" y="214" font-size="21">Eiweiß</text><text x="220" y="233" font-size="15" font-weight="600">ein Viertel</text></g></svg>`;
 const TIPPS=`<div class="sect"><h2>Ernährungstipps</h2></div>
 <p style="max-width:760px">Das Wichtigste über gesundes Essen in Kürze, und wie man daraus ein gutes Gericht für drei Personen zusammenstellt. Die Tipps folgen den Österreichischen Ernährungsempfehlungen und sind für die Alltagsküche einer Wohngruppe geschrieben.</p>
 <nav class="chips tnav" aria-label="Abschnitte"><a class="chip" href="#t-teller">Der Teller</a><a class="chip" href="#t-woche">Tag und Woche</a><a class="chip" href="#t-naehr">Nährstoffe</a><a class="chip" href="#t-gericht">Gericht bauen</a><a class="chip" href="#t-verd">Gut verdaulich</a><a class="chip" href="#t-wenig">Wenn jemand wenig isst</a><a class="chip" href="#t-schluck">Breikost</a><a class="chip" href="#t-alltag">Häufige Themen</a><a class="chip" href="#t-kueche">Küchenpraxis</a></nav>
@@ -148,19 +148,19 @@ const CSS=`.isbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280p
 .is{border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px}
 .is.off{border-style:dashed}.is.off h3{text-decoration:line-through;text-decoration-thickness:1.5px}
 .ish{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:6px}
-.ish h3{font-size:23px;flex:1 1 60%;overflow-wrap:anywhere}
-.enr{font:700 19px/1 "Barlow Condensed",sans-serif;background:var(--beet);color:#fff;border-radius:8px;padding:6px 9px;white-space:nowrap}
+.ish h3{font-size:19px;flex:1 1 60%;overflow-wrap:anywhere}
+.enr{font:800 15px/1 var(--bf);background:var(--beet2);color:var(--ink);border-radius:8px;padding:6px 9px;white-space:nowrap}
 .is p{margin:4px 0 0}.isin{font-size:15px}
 .ishw{font-size:15px;border-left:4px solid var(--car);padding:2px 0 2px 10px;margin-top:8px!important}
 .tnav{margin:6px 0 20px}.tnav .chip{text-decoration:none}
 .tips{display:grid;gap:16px;max-width:980px}
 .tip{border:1.5px solid var(--line);border-radius:18px;background:var(--card);padding:clamp(16px,3vw,26px);scroll-margin-top:12px}
-.tip h3{font-size:30px;margin-bottom:10px}.tip ul,.tip ol{margin:8px 0;padding-left:1.2em}.tip li{margin:6px 0}.tip p{margin:8px 0}
+.tip h3{font-size:24px;margin-bottom:10px}.tip ul,.tip ol{margin:8px 0;padding-left:1.2em}.tip li{margin:6px 0}.tip p{margin:8px 0}
 .tcols{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:center}
 .teller svg{display:block;width:100%;height:auto}
 .ngrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
 .ngrid>div{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
-.ngrid b{font:700 21px/1.1 "Barlow Condensed",sans-serif}.ngrid p{margin:4px 0 0;font-size:15px}
+.ngrid b{font:600 18px/1.2 var(--hf)}.ngrid p{margin:4px 0 0;font-size:15px}
 .tip .nwwrap{max-width:none}.nw.tw{background:var(--bg)}.nw.tw th,.nw.tw td{text-align:left;white-space:normal;border-color:var(--line);vertical-align:top}.nw.tw thead th{background:var(--bg);position:static}
 @media(max-width:700px){.isbar,.tcols{grid-template-columns:minmax(0,1fr)}.teller{max-width:260px;margin:0 auto}.islist{grid-template-columns:minmax(0,1fr)}}
 @media print{.isbar,.tnav{display:none!important}.is,.tip{break-inside:avoid;background:#fff}}`;
