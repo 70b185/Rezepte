@@ -621,6 +621,9 @@ const PIC={
 'e-birnenkompott':()=>scene().bowl('#f3e9b8','#fbf5d6','#8a6fb0').each([[62,48,0],[78,45,1],[92,50,0]],(o,x,y,f)=>o.fill(`M${x-9} ${y+1}C${x-8} ${y-5} ${x+2} ${y-6} ${x+9} ${y-2}C${x+6} ${y+4} ${x-4} ${y+5} ${x-9} ${y+1}Z`,f?'#f6ecb0':'#f1e3a0',.9))
  .fill(E(76,53,11,3.6),'#fffdf6',.8).each([[70,52],[80,54],[66,46],[90,47]],(o,x,y)=>o.fill(E(x,y,.9,.7),'#9a6a3a',0)).ball(134,88,9,'#cfd66a','#e8eda0').fill('M128 82C128 70 140 70 140 82Z','#cfd66a').stroke('M134 73q1-5 5-6','#7a5a33',2.2)
  .spoon().out('Schale Birnenkompott mit Vanillejoghurt, daneben eine Birne','#f0ecd0',SH_B),
+'e-dillfisolen':()=>scene().plate().pool(68,63,30,14,'#f4efd8','#fdfaea').each(['M46 62l12-3','M52 68l12-2','M60 58l12-2','M66 66l12-3','M74 60l11-2','M62 72l12-2','M78 69l10-3','M50 57l10-2'],(o,d)=>o.stroke(d,'#4c9a52',3.4))
+ .each([[58,64,10],[72,63,-20],[84,64,15]],(o,x,y,r)=>o.bit(x,y,2.2,1.6,r,'#d98a80')).each(['M56 60l2-2','M70 69l2-2','M82 58l2-1','M64 62l1-2'],(o,d)=>o.stroke(d,'#2f7339',1.4)).each([[108,58],[118,66],[104,70]],(o,x,y)=>o.ball(x,y,7.5,'#f3d77e','#fbeeb8')).steam([66,88],28)
+ .out('Teller mit Fisolen in heller Dillsauce mit Speckwürfeln, daneben Erdäpfel','#e2efd6',SH_P),
 /* Zweite Reihe handgezeichneter Bilder (9.12.2026) */
 kuerbissuppe:()=>scene().bowl('#f29a3a','#f8b962','#4c9a52').swirl('#fff1d6')
  .each([[66,47],[74,52],[88,46],[95,51]],(o,x,y)=>o.fill(E(x,y,2.6,1.4),'#2f4a22',0))
