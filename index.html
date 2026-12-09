@@ -151,6 +151,8 @@ textarea{min-height:120px;resize:vertical}
       <a class="tab" href="#einkauf" data-v="einkauf">Einkaufsliste <span class="n" id="shopn" hidden></span></a>
       <a class="tab" href="#neues-rezept" data-v="neues-rezept">Neues Rezept</a>
       <a class="tab" href="#naehrwerte" data-v="naehrwerte">Nährwerte</a>
+      <a class="tab" href="#inhaltsstoffe" data-v="inhaltsstoffe">Inhaltsstoffe</a>
+      <a class="tab" href="#ernaehrung" data-v="ernaehrung">Ernährungstipps</a>
       <a class="tab" href="#quellen" data-v="quellen">Quellen</a>
     </nav>
   </div>
@@ -216,6 +218,9 @@ textarea{min-height:120px;resize:vertical}
     <p class="src">Richtwerte nach USDA FoodData Central und Packungsangaben, gerundet. Kohlenhydrate sind aus Energie, Eiweiß und Fett berechnet. Die Werte gelten für das rohe oder wie angegeben vorbereitete Lebensmittel und ersetzen keine diätologische Berechnung.</p>
   </section>
 
+  <section class="view" id="v-inhaltsstoffe" hidden></section>
+  <section class="view" id="v-ernaehrung" hidden></section>
+
   <section class="view" id="v-quellen" hidden>
     <div class="sect"><h2>Quellen und Regeln</h2></div>
     <div style="max-width:760px">
@@ -271,6 +276,8 @@ textarea{min-height:120px;resize:vertical}
 <div class="toast" id="toast" hidden></div>
 
 <script src="rezepte-mehr.js"></script>
+<script src="wissen-daten.js"></script>
+<script src="wissen.js"></script>
 <script>
 {
 const IDD={7:['Normal','Feste Kost wie gewohnt, ohne Einschränkung.'],6.5:['Leicht zu kauen','Normale, weiche und zarte Speisen ohne Größenvorgabe. Lässt sich mit der Gabelkante teilen. Nichts Hartes, Zähes, Faseriges oder Knuspriges, keine Kerne und Gräten.'],6:['Weich & mundgerecht','Weich und saftig, Stücke höchstens 1,5 cm, mit der Gabel zerdrückbar. Kein Messer nötig, Kauen schon.'],5:['Zerkleinert & durchfeuchtet','Fein zerkleinert (Stücke höchstens 4 mm breit), feucht und gebunden, mit der Gabel leicht zerdrückbar. Kaum Kauen nötig.'],4:['Püriert','Glatt und dick, ohne Bröckerl. Hält auf dem Löffel die Form und fällt beim Kippen als Ganzes ab. Kein Kauen nötig.'],3:['Stark dickflüssig','Glatt und flüssig-püriert, fließt langsam vom Löffel und tropft durch die Gabel. Kann aus dem Becher getrunken werden.']};
@@ -969,9 +976,9 @@ function readForm(){
   return{id:'eigen-'+Date.now(),t:$('#f-t').value.trim(),k:$('#f-k').value,min:Number($('#f-min').value)||30,z,s:$('#f-s').value.split('\n').map(s=>s.trim()).filter(Boolean),d:[...document.querySelectorAll('[data-fd]:checked')].map(c=>c.dataset.fd),a:[...document.querySelectorAll('[data-fa]:checked')].map(c=>c.dataset.fa),l,q:$('#f-q').value.trim()};
 }
 function route(){
-  const v=(location.hash||'#rezepte').slice(1),ok=['rezepte','klienten','einkauf','neues-rezept','naehrwerte','quellen'].includes(v)?v:'rezepte';
+  const v=(location.hash||'#rezepte').slice(1),ok=['rezepte','klienten','einkauf','neues-rezept','naehrwerte','inhaltsstoffe','ernaehrung','quellen'].includes(v)?v:'rezepte';
   document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+ok);
-  $('#fbar').hidden=ok!=='rezepte';if(ok==='naehrwerte')nwl();
+  $('#fbar').hidden=ok!=='rezepte';if(ok==='naehrwerte')nwl();if(window.wissen)wissen(ok);
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',t.dataset.v===ok));
 }
 const NWNAME={'paprika, g':'Paprika, grün oder gelb','ei':'Ei'};
