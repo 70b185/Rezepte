@@ -96,6 +96,7 @@ textarea{min-height:120px;resize:vertical}
 .ad{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-radius:12px;background:var(--bg);border:1.5px solid var(--line)}
 .ad .dot{width:32px;height:32px;font-size:15px}
 .ad p{margin:2px 0 0}
+.nwwrap{overflow-x:auto;max-width:900px}.nw{border-collapse:collapse;width:100%;font-size:16px;background:#fff;border-radius:12px}.nw th,.nw td{padding:8px 10px;border-bottom:1px solid #e6e1d8;text-align:right;white-space:nowrap}.nw th:first-child{text-align:left;white-space:normal;font-weight:600}.nw thead th{position:sticky;top:0;background:#fff;font-size:14px;vertical-align:bottom}.nw small{font-weight:400;color:var(--mut)}
 .src{margin-top:18px;font-size:14px;color:var(--mut)}
 .warn{font-size:14px;color:var(--mut);border-left:4px solid var(--car);padding:4px 0 4px 12px;margin-top:14px}
 .ck{display:flex;align-items:center;gap:8px;min-height:32px}
@@ -149,6 +150,7 @@ textarea{min-height:120px;resize:vertical}
       <a class="tab" href="#rezepte" data-v="rezepte">Rezepte</a>
       <a class="tab" href="#einkauf" data-v="einkauf">Einkaufsliste <span class="n" id="shopn" hidden></span></a>
       <a class="tab" href="#neues-rezept" data-v="neues-rezept">Neues Rezept</a>
+      <a class="tab" href="#naehrwerte" data-v="naehrwerte">Nährwerte</a>
       <a class="tab" href="#quellen" data-v="quellen">Quellen</a>
     </nav>
   </div>
@@ -203,6 +205,15 @@ textarea{min-height:120px;resize:vertical}
       <p class="warn">Eigene Rezepte bleiben in diesem Browser. Mit „Als Text kopieren“ lassen sie sich weitergeben und fest in die Rezeptkiste aufnehmen.</p>
     </form>
     <h3 class="sub">Eigene Rezepte</h3><div id="ownlist"></div>
+  </section>
+
+  <section class="view" id="v-naehrwerte" hidden>
+    <div class="sect"><h2>Nährwerte der Lebensmittel</h2></div>
+    <p style="max-width:760px">Alle Lebensmittel, die in den Rezepten vorkommen, mit Richtwerten je 100 g. Mit diesen Werten rechnet die Rezeptkiste die Nährwerte pro Portion aus, auch wenn du ein Rezept anpasst.</p>
+    <input id="nwq" type="search" placeholder="Lebensmittel suchen …" aria-label="Lebensmittel suchen" style="max-width:420px;margin:6px 0 14px">
+    <div class="nwwrap"><table class="nw"><thead><tr><th>Lebensmittel</th><th>Energie<br><small>kcal</small></th><th>Eiweiß<br><small>g</small></th><th>Fett<br><small>g</small></th><th>Kohlen&shy;hydrate<br><small>g</small></th><th>davon Zucker<br><small>g</small></th><th>1 Stück<br><small>g</small></th><th>in Rezepten</th></tr></thead><tbody id="nwbody"></tbody></table></div>
+    <p class="src" id="nwzero"></p>
+    <p class="src">Richtwerte nach USDA FoodData Central und Packungsangaben, gerundet. Kohlenhydrate sind aus Energie, Eiweiß und Fett berechnet. Die Werte gelten für das rohe oder wie angegeben vorbereitete Lebensmittel und ersetzen keine diätologische Berechnung.</p>
   </section>
 
   <section class="view" id="v-quellen" hidden>
@@ -677,10 +688,19 @@ function readForm(){
   return{id:'eigen-'+Date.now(),t:$('#f-t').value.trim(),k:$('#f-k').value,min:Number($('#f-min').value)||30,z,s:$('#f-s').value.split('\n').map(s=>s.trim()).filter(Boolean),d:[...document.querySelectorAll('[data-fd]:checked')].map(c=>c.dataset.fd),a:[...document.querySelectorAll('[data-fa]:checked')].map(c=>c.dataset.fa),l,q:$('#f-q').value.trim()};
 }
 function route(){
-  const v=(location.hash||'#rezepte').slice(1),ok=['rezepte','klienten','einkauf','neues-rezept','quellen'].includes(v)?v:'rezepte';
+  const v=(location.hash||'#rezepte').slice(1),ok=['rezepte','klienten','einkauf','neues-rezept','naehrwerte','quellen'].includes(v)?v:'rezepte';
   document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+ok);
-  $('#fbar').hidden=ok!=='rezepte';
+  $('#fbar').hidden=ok!=='rezepte';if(ok==='naehrwerte')nwl();
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',t.dataset.v===ok));
+}
+const NWNAME={'paprika, g':'Paprika, grün oder gelb','ei':'Ei'};
+function nwl(){
+  const cnt=new Map();for(const r of R)for(const e of new Set(r.z.map(z=>NUT.find(x=>z[2].toLowerCase().startsWith(x[0]))).filter(Boolean)))cnt.set(e,(cnt.get(e)||0)+1);
+  const nm=e=>NWNAME[e[0]]||e[0][0].toUpperCase()+e[0].slice(1),f=n=>(Math.round(n*10)/10).toLocaleString('de-AT');
+  const q=norm(($('#nwq').value||'').trim()),used=[...cnt.keys()].filter(e=>e[0]!=='eier').sort((a,b)=>nm(a).localeCompare(nm(b),'de'));
+  const rows=used.filter(e=>e[1]>0&&(!q||syn(nm(e)).includes(q)));
+  $('#nwbody').innerHTML=rows.map(e=>`<tr><th>${esc(nm(e))}</th><td>${f(e[1])}</td><td>${f(e[2])}</td><td>${f(e[3])}</td><td>${f(Math.max(e[4],(e[1]-4*e[2]-9*e[3])/4,0))}</td><td>${f(e[4])}</td><td>${e[5]?f(e[5]):'–'}</td><td>${cnt.get(e)}</td></tr>`).join('')||'<tr><td colspan="8">Nichts gefunden.</td></tr>';
+  $('#nwzero').textContent='Ohne nennenswerte Nährwerte gerechnet (0 kcal): '+used.filter(e=>!e[1]).map(nm).join(', ')+'.';
 }
 function keep(){const y=scrollY;detail();scrollTo(0,y)}
 function saveAdj(){save('rk-anpass',S.adj);keep();cards();shop()}
@@ -717,7 +737,7 @@ document.addEventListener('change',e=>{
   if(t.dataset.k){S.got=t.checked?[...S.got,t.dataset.k]:S.got.filter(k=>k!==t.dataset.k);shop();return}
   if(t.id==='showall'){S.showall=t.checked;cards();return}
 });
-$('#q').addEventListener('input',cards);$('#have').addEventListener('input',cards);
+$('#q').addEventListener('input',cards);$('#nwq').addEventListener('input',nwl);$('#have').addEventListener('input',cards);
 $('#nf').addEventListener('submit',e=>{e.preventDefault();const r=readForm();if(!Object.keys(r.l).length){toast('Mindestens eine IDDSI-Stufe wählen');return}S.own.push(r);save('rk-eigene',S.own);own();cards();e.target.reset();form();toast('Rezept gespeichert')});
 addEventListener('hashchange',route);
 form();own();all();route();
