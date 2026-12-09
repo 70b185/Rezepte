@@ -272,8 +272,8 @@ const KOST={schonkost:['Leicht verdaulich','angepasste Vollkost, früher leichte
 const DK={...WAY,...KOST},DTAG={vegetarisch:'Vegetarisch',vegan:'Vegan',laktosefrei:'Laktosefrei',schonkost:'Leicht verdaulich'};
 /* Die 14 Hauptallergene nach EU-Verordnung 1169/2011, Anhang II, mit den österreichischen Buchstabencodes. Laktose ist kein eigenes Allergen (Code G), nur ein Filter. */
 const ALL={gluten:['Gluten','A'],krebs:['Krebstiere','B'],ei:['Ei','C'],fisch:['Fisch','D'],erdnuss:['Erdnüsse','E'],soja:['Soja','F'],milch:['Milch','G'],laktose:['Laktose',''],nuss:['Schalenfrüchte (Nüsse)','H'],sellerie:['Sellerie','L'],senf:['Senf','M'],sesam:['Sesam','N'],sulfit:['Sulfite','O'],lupine:['Lupinen','P'],weichtier:['Weichtiere','R'],kaese:['Käse','']};
-/* Käse ist kein Allergen, nur ein Wunschfilter: Rezepte mit ko (Käse kann wegbleiben) gelten als passend. Topfen zählt nicht als Käse. */
-const CHEESE=/käse|parmesan|mozzarella|feta|gouda|emmentaler/i,cheesy=r=>r.z.some(z=>z[0]>0&&CHEESE.test(z[2])),KO=new Set(['gratin','h-reishaschee']),kopt=r=>!!r.ko||KO.has(r.id);
+/* Käse ist kein Allergen, nur ein Wunschfilter: Rezepte mit ko (Käse kann wegbleiben) gelten als passend. Topfen, Frischkäse und Aufstriche zählen nicht als Käse, Weichkäse wie Gorgonzola schon. */
+const CHEESE=/käse|parmesan|pecorino|mozzarella|feta|gouda|emmentaler|edamer|tilsiter|cheddar|halloumi|gorgonzola|camembert|\bbrie\b/i,SPREAD=/frischkäse|streichkäse|aufstrich/i,cheesy=r=>r.z.some(z=>z[0]>0&&CHEESE.test(z[2])&&!SPREAD.test(z[2])),KO=new Set(['gratin','h-reishaschee']),kopt=r=>!!r.ko||KO.has(r.id);
 const has=(r,a)=>a==='kaese'?cheesy(r)&&!kopt(r):a==='laktose'?r.a.includes('milch')&&!r.d.includes('laktosefrei'):r.a.includes(a);
 const aname=a=>a==='schwein'?'Schwein':ALL[a]?ALL[a][0]+(ALL[a][1]?' ('+ALL[a][1]+')':''):a;
 const KL={'Hauptgericht':'Hauptspeise'},kl=k=>KL[k]||k;
