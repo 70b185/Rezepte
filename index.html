@@ -500,11 +500,108 @@ function scene(){const S=[],C=[],L=[];const o={
  fill(d,col,ink){S.push([d,col,ink]);return o},stroke(d,col,w){C.push([d,col,w]);return o},line(d,op,w){L.push([d,op,w]);return o},
  steam(xs,y){xs.forEach(x=>L.push([`M${x} ${y}c-4-5 4-8 0-13`,.38,1.3]));return o},
  spoon(){S.push(['M10 90C12 84 24 82 30 87C28 94 14 97 10 90Z','#d9d5cf'],['M29 87.5L52 95L51 98L28 91Z','#d9d5cf']);return o},
+ swirl(col){C.push(['M60 50c5-6 28-7 34-1s-9 8-19 7-12-5-4-6 11 0 9 1',col,2.4]);return o},
+ grains(cx,cy){[[-8,-2],[0,-4],[7,-1],[-3,2],[5,3],[-10,2]].forEach(([a,b],i)=>L.push([`M${cx+a} ${cy+b}l3${i%2?' 1':'-1'}`,.45,1]));return o},
+ egg(cx,cy){S.push([E(cx,cy,9,6.5),'#fffdf6'],[E(cx+1,cy,4,3),'#f5b83a',.8]);return o},
+ bread(x,y,sp){S.push([`M${x-20} ${y-9}C${x-20} ${y-17} ${x+18} ${y-18} ${x+20} ${y-9}L${x+21} ${y+9}C${x+10} ${y+13} ${x-12} ${y+13} ${x-21} ${y+9}Z`,'#c9955c'],[`M${x-16} ${y-7}C${x-12} ${y-13} ${x+12} ${y-13} ${x+16} ${y-7}L${x+17} ${y+6}C${x+8} ${y+9} ${x-9} ${y+9} ${x-17} ${y+6}Z`,sp,.9]);C.push([`M${x-10} ${y-4}q8-5 18 0`,'#ffffff',2]);return o},
+ dish(top){S.push(['M22 58C24 78 50 92 80 92C110 92 136 78 138 58Z','#b85f3d',0],[E(80,58,58,24),'#c96f4a'],[E(80,58,50,19),top,.9]);L.push(['M22 58C24 78 50 92 80 92C110 92 136 78 138 58']);return o},
  each(a,f){a.forEach(x=>f(o,...x));return o},
  out(label,wash,shadow){return ill(label,wash,shadow,S,C,L)}};return o}
 const SH_P=E(84,69,64,30),SH_B=E(84,92,46,7),RICE=['#fbf8f0','#e3d9c6'],MASH=['#f5dc8c','#e2c063'];
 const berries=[[70,31,6.5],[90,31,6.5],[80,27,7],[75,36,6.2],[86,36,6.2],[128,93,6.5],[141,88,6]];
 const PIC={
+/* Zweite Reihe handgezeichneter Bilder (9.12.2026) */
+kuerbissuppe:()=>scene().bowl('#f29a3a','#f8b962','#4c9a52').swirl('#fff1d6')
+ .each([[66,47],[74,52],[88,46],[95,51]],(o,x,y)=>o.fill(E(x,y,2.6,1.4),'#2f4a22',0))
+ .fill('M112 100C112 86 124 78 140 80C150 82 152 92 146 98C136 104 120 104 112 100Z','#f29a3a').fill('M118 98C120 90 130 85 140 86C132 88 124 92 118 98Z','#f8c27a',0)
+ .line('M124 98q4-10 14-13',.5,1).line('M132 100q4-9 12-12',.5,1).stroke('M140 80q2-5 6-5','#4c7a3a',3).spoon().steam([62,78,94],29)
+ .out('Dampfende Kürbiscremesuppe mit Kernöltupfen, daneben ein Kürbisspalt','#f9dcc0',SH_B),
+zucchinisuppe:()=>scene().bowl('#a9cf7c','#c9e3a6','#4a78b8').swirl('#f7fbe9')
+ .each([['M70 46q3-4 7-4'],['M74 49q4-3 8-2'],['M72 47q0-5 3-7'],['M88 50q3-4 7-3'],['M90 52q4-1 6 1']],(o,d)=>o.stroke(d,'#2f7339',1.5))
+ .each([[124,92],[136,88],[130,97]],(o,x,y)=>o.coin(x,y,7.5,'#e4efc4',1.4).stroke(`M${x-5} ${y}a5 3 0 0 0 10 0`,'#5f9a44',1.8))
+ .spoon().steam([62,78,94],29).out('Zucchinicremesuppe mit Dille, daneben Zucchinischeiben','#e2efd6',SH_B),
+erbsensuppe:()=>scene().bowl('#7fb85a','#a3d07e','#c2603f').swirl('#eef8dc')
+ .each([[68,47],[74,51],[90,47],[84,52]],(o,x,y)=>o.ball(x,y,2.4,'#4c9a3a'))
+ .fill('M112 96C118 86 138 82 150 88C144 98 124 102 112 96Z','#5aa348').each([[122,93],[130,91],[138,90]],(o,x,y)=>o.ball(x,y,3.4,'#8fce68','#c6ecad'))
+ .spoon().steam([62,78,94],29).out('Erbsencremesuppe, daneben eine offene Erbsenschote','#e2efd6',SH_B),
+erdaepfelgulasch:()=>scene().bowl('#c4492a','#dd7350','#b0885a')
+ .each([[62,48,10],[74,44,-15],[86,49,20],[97,46,-5],[72,53,30],[90,54,-20]],(o,x,y,r)=>o.bit(x,y,5.6,3.6,r,'#f3d77e'))
+ .fill(E(80,48,6,3),'#fffaf0',.9).each([['M66 43l2-1'],['M93 43l2 1'],['M82 55l2 0']],(o,d)=>o.stroke(d,'#3d8b47',1.6))
+ .spoon().steam([62,78,94],29).out('Erdäpfelgulasch in einer Schüssel mit einem Tupfen Sauerrahm','#f6dcd2',SH_B),
+fisch:()=>scene().plate()
+ .each([[46,56],[56,50],[60,62],[48,66]],(o,x,y)=>o.ball(x,y,7,'#f3d77e','#fbeeb5').stroke(`M${x-2} ${y+1}l3-2`,'#3d8b47',1.5).stroke(`M${x+2} ${y+3}l2-2`,'#3d8b47',1.5))
+ .fill('M70 60C78 48 106 46 122 56C122 66 106 74 92 74C80 74 70 68 70 60Z','#f6efe2').each([['M82 56q4 7-1 14'],['M94 54q4 8-1 17'],['M106 55q3 7-1 14']],(o,d)=>o.stroke(d,'#e2d6c2',1.8))
+ .each([[84,78],[96,80],[108,77],[118,70]],(o,x,y)=>o.coin(x,y,5.6,'#f08a2c').line(`M${x-2} ${y}h4`,.4,.8))
+ .fill('M120 52C124 45 134 44 138 50C134 57 124 58 120 52Z','#f7dc55').stroke('M123 51C127 48 131 48 134 50','#fff6b8',1.8).steam([78,98],29)
+ .out('Teller mit gedünstetem Kabeljau, Karottenscheiben, Petersilerdäpfeln und Zitrone','#dfecd9',SH_P),
+polenta:()=>scene().plate().mound(60,58,22,12,'#f4d35e','#e0b93c').stroke('M48 54c5-8 22-9 26-2s-8 10-15 8-7-7-1-8','#fbe89a',2)
+ .pool(104,65,24,13,'#d9412e','#ea6a52')
+ .each([[94,61],[108,58],[114,68]],(o,x,y)=>o.coin(x,y,5,'#dcecb9',1.2).stroke(`M${x-3.5} ${y}a3.5 2 0 0 0 7 0`,'#5f9a44',1.5))
+ .each([[100,70],[90,68],[118,61]],(o,x,y)=>o.coin(x,y,3.6,'#f08a2c')).each([['M98 56l2-1'],['M110 74l2 0']],(o,d)=>o.stroke(d,'#3d8b47',1.5)).steam([72,92],29)
+ .out('Teller mit cremiger Polenta und Paradeiser-Gemüse aus Zucchini und Karotten','#fbeec8',SH_P),
+cremespinat:()=>scene().plate().pool(62,62,26,14,'#3d8b47','#62a868').stroke('M48 60c5-6 20-7 26-2s-8 8-15 7-8-4-3-5','#8fc58f',2)
+ .egg(56,58).egg(72,66)
+ .each([[100,54],[112,60],[102,68],[116,71]],(o,x,y)=>o.ball(x,y,7,'#f3d77e','#fbeeb5')).steam([64,90],29)
+ .out('Teller mit Cremespinat, zwei Eihälften und gekochten Erdäpfeln','#dfecd9',SH_P),
+schinkenfleckerl:()=>scene().dish('#f2d48a')
+ .each([[56,54,10],[70,50,-20],[84,55,15],[98,50,-10],[110,56,25],[64,62,-15],[92,63,5],[78,62,30]],(o,x,y,r)=>o.bit(x,y,5.5,4,r,'#f6e2a4'))
+ .each([[62,56,20],[76,56,-25],[90,57,10],[104,54,-15],[86,66,30],[70,66,0]],(o,x,y,r)=>o.bit(x,y,3.6,2.6,r,'#e88f8f'))
+ .each([[58,48],[100,62],[114,50]],(o,x,y)=>o.fill(E(x,y,5,2.4),'#c98a3e',0)).steam([64,80,96],26)
+ .out('Auflaufform mit goldbraun gebackenen Schinkenfleckerln','#fbeec8',E(84,90,56,8)),
+hirsebrei:()=>scene().bowl('#f2e0a8','#f9eecb','#8a6fb0')
+ .each([[64,48,-10],[78,45,5],[92,49,15]],(o,x,y,r)=>o.fill(`M${x-7} ${y+1}q7-7 14-1q-7 5-14 1z`,'#eadf8e',.9))
+ .each([[70,53],[84,52],[96,45],[60,45]],(o,x,y)=>o.fill(E(x,y,1.2,.8),'#9a6233',0))
+ .fill('M126 100C116 96 116 84 124 80C126 74 132 72 134 78C142 82 144 94 136 100Z','#dfe07a').stroke('M131 74q1-5 5-6','#7a5a33',2.2).stroke('M122 86q2-4 6-5','#f3f3b0',2)
+ .spoon().steam([62,78,94],29).out('Hirsebrei mit Birnenspalten und Zimt, daneben eine Birne','#fbeec8',SH_B),
+milchreis:()=>scene().bowl('#fffaf0','#ffffff','#c2603f').grains(66,49)
+ .pool(88,49,14,5,'#eac877','#f5dea0').each([[82,48,10],[90,50,-20],[95,47,25]],(o,x,y,r)=>o.bit(x,y,3.4,2.2,r,'#f3e3a8'))
+ .each([[62,46],[70,52],[58,50],[74,45]],(o,x,y)=>o.fill(E(x,y,1.2,.8),'#9a6233',0))
+ .ball(132,90,11,'#d8572f','#f0a05a').stroke('M132 80q2-6 6-7','#7a5a33',2.2).fill('M136 78q7-5 11 0q-6 4-11 0z','#4c9a52',.9)
+ .spoon().steam([62,78,94],29).out('Milchreis mit Apfelkompott und Zimt, daneben ein Apfel','#f6dbe3',SH_B),
+pudding:()=>scene().plate().pool(80,66,36,13,'#d42a55','#e8587c')
+ .fill('M58 64C58 46 66 38 80 38C94 38 102 46 102 64C96 70 64 70 58 64Z','#f8e7a8').fill('M60 62C66 68 94 68 100 62C96 71 64 71 60 62Z','#e9cf7a',0).stroke('M66 50q4-8 14-9','#fff6cf',2.4)
+ .each([[46,68],[114,66],[104,74],[54,74],[80,77]],(o,x,y)=>o.ball(x,y,4.2,'#c2224b','#f58aa6'))
+ .out('Gestürzter Vanillepudding in Himbeersauce mit ganzen Himbeeren','#f6dbe3',SH_P),
+palatschinken:()=>scene().plate()
+ .each([[80,54],[80,68]],(o,x,y)=>o.fill(`M${x-34} ${y}C${x-34} ${y-7} ${x+30} ${y-9} ${x+34} ${y-2}C${x+36} ${y+5} ${x-30} ${y+8} ${x-34} ${y}Z`,'#f3d684').fill(E(x+33,y-1,4,5),'#f08a2c',.9).fill(E(x-33,y+1,3.5,4.5),'#f08a2c',.9)
+  .each([[x-18,y-1],[x-2,y-3],[x+14,y-2],[x+4,y+3]],(o,a,b)=>o.fill(E(a,b,4,1.8),'#d9a14e',0)))
+ .each([[52,47],[66,45],[84,44],[100,46],[60,62],[92,61],[108,63]],(o,x,y)=>o.stroke(`M${x} ${y}l1 .5`,'#ffffff',2.2)).steam([70,90],27)
+ .out('Zwei gerollte Palatschinken mit Marillenmarmelade','#fbeec8',SH_P),
+topfenaufstrich:()=>scene().plate().bread(56,60,'#fffaf2').bread(102,63,'#fffaf2')
+ .each([[46,58],[56,55],[64,60],[52,63],[94,61],[104,58],[110,64],[100,66]],(o,x,y)=>o.stroke(`M${x} ${y}l3-1.5`,'#3d8b47',1.8))
+ .each([['M122 92q10-14 26-18'],['M126 96q12-12 26-14'],['M124 94q12-10 22-20']],(o,d)=>o.stroke(d,'#3d8b47',2))
+ .out('Zwei Vollkornbrote mit Topfenaufstrich und Schnittlauch','#e9e4f3',SH_P),
+erdaepfelkas:()=>scene().plate().bread(56,60,'#f6e7b0').bread(102,63,'#f6e7b0')
+ .each([[48,58],[60,56],[98,61],[108,65]],(o,x,y)=>o.stroke(`M${x} ${y}l3-1.5`,'#3d8b47',1.8))
+ .each([[54,62],[64,61],[104,60],[96,66]],(o,x,y)=>o.stroke(`M${x-2} ${y}a2.5 1.5 0 0 1 5 0`,'#fffdf5',1.6))
+ .ball(134,90,9,'#f3d77e','#fbeeb5').each([[130,88],[137,92]],(o,x,y)=>o.fill(E(x,y,1,.7),'#b98a4a',0))
+ .out('Zwei Brote mit Erdäpfelkas, Zwiebel und Schnittlauch, daneben ein Erdapfel','#e9e4f3',SH_P),
+'wb-shepherdspie':()=>scene().dish('#f5dc8c')
+ .each([['M44 56q8-6 16 0t16 0t16 0t16 0'],['M48 63q8-6 16 0t16 0t16 0'],['M52 50q8-5 16 0t16 0t16 0']],(o,d)=>o.stroke(d,'#dcb752',2))
+ .each([[60,60],[84,54],[104,62],[74,66]],(o,x,y)=>o.fill(E(x,y,5,2.2),'#c98a3e',0))
+ .fill('M118 60C122 55 130 56 130 62C128 67 120 66 118 60Z','#8a5a3c',.9).each([[122,60],[126,63]],(o,x,y)=>o.ball(x,y,1.8,'#6bb04a')).steam([64,80,96],26)
+ .out('Auflaufform mit Faschiertem unter goldbrauner Erdäpfelhaube','#dfecd9',E(84,90,56,8)),
+'wb-aelplermagronen':()=>scene().plate().mound(80,60,34,14,'#f2d48a','#dfba62')
+ .each([[58,56,20],[70,50,-30],[84,52,10],[98,55,-15],[108,62,30],[66,64,-10],[90,65,20],[78,60,0]],(o,x,y,r)=>o.stroke(`M${x-4} ${y}q4-5 8 0`,'#fbeab4',3).line(`M${x-4} ${y}q4-5 8 0`,.5,.9))
+ .each([[62,60],[94,58],[78,67],[104,68]],(o,x,y)=>o.bit(x,y,4.2,3,15,'#f3d77e'))
+ .each([['M66 48q6-4 12 0'],['M84 46q7-3 12 2'],['M74 52q6-3 10 1']],(o,d)=>o.stroke(d,'#a8672c',2.2)).steam([68,90],27)
+ .out('Teller mit Älplermagronen: Hörnchen, Erdäpfel, Käse und Röstzwiebel','#fbeec8',SH_P),
+'wb-erdnusshuhn':()=>scene().plate().mound(57,57,19,11,...RICE).grains(50,54)
+ .pool(101,64,26,14,'#c98a45','#e0aa6a')
+ .each([[90,60,10],[106,58,-20],[100,70,25],[114,66,0],[92,70,-10]],(o,x,y,r)=>o.bit(x,y,5.4,3.6,r,'#ecc9a0'))
+ .each([[98,63,30],[110,72,-15],[86,65,5]],(o,x,y,r)=>o.bit(x,y,3.4,2,r,'#e2503a'))
+ .each([[104,54],[118,60],[96,75]],(o,x,y)=>o.fill(E(x,y,2,1.4),'#e9c38a',.8)).steam([72,92],29)
+ .out('Teller mit Huhn in Erdnusssauce, Paprika und Reis','#f9dcc0',SH_P),
+'wb-reisbrei':()=>scene().bowl('#fdf9ee','#ffffff','#4a78b8').grains(64,49).grains(84,50)
+ .fill(E(79,47,6,3),'#f7dc6a',.9).stroke('M74 49q5 3 11 0','#fbeeb0',1.6)
+ .each([[66,45],[92,46],[72,53],[88,53],[60,50]],(o,x,y)=>o.fill(E(x,y,1.1,.7),'#9a6233',0))
+ .spoon().steam([62,78,94],29).out('Weicher Reisbrei mit Honig und Muskat','#fbeec8',SH_B),
+'wb-apfelpfannkuchen':()=>scene().plate()
+ .fill('M42 64C42 72 60 80 80 80C100 80 118 72 118 64L118 59C110 70 50 70 42 59Z','#d9a14e',0).fill(E(80,59,38,15),'#ecc068')
+ .each([[62,56,-15],[78,52,5],[94,56,20],[70,63,10],[90,64,-10]],(o,x,y,r)=>o.fill(`M${x-8} ${y+1}q8-8 16-1q-8 5-16 1z`,'#f6e7ae',.9).stroke(`M${x-5} ${y}q5-4 10 0`,'#d9a14e',1.2))
+ .each([[56,50],[72,47],[88,48],[104,54],[60,64],[100,64],[82,58]],(o,x,y)=>o.stroke(`M${x} ${y}l1 .5`,'#ffffff',2.2))
+ .line('M42 60C42 72 60 80 80 80C100 80 118 72 118 60').steam([70,90],27)
+ .out('Dicker Apfelpalatschinken mit Apfelspalten und Staubzucker','#f6dbe3',SH_P),
 moehrensuppe:()=>scene().bowl('#ef8a2e','#f7ae5f','#4a78b8')
  .fill('M104 101C116 92 132 84 143 82C149 84 150 91 146 94C134 99 118 102 104 101Z','#f08a2c').fill('M8 93c0-6 6-8 10-6 2-5 10-4 10 1 5 0 6 7 0 8-6 3-20 3-20-3z','#e3c58f')
  .stroke('M60 50c5-6 28-7 34-1s-9 8-19 7-12-5-4-6 11 0 9 1','#fff3df',2.4).each([['M146 86q5-9 12-10'],['M147 88q8-4 12-2'],['M147 91q7 1 10 6']],(o,d)=>o.stroke(d,'#4c9a52',3))
