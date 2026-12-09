@@ -72,9 +72,9 @@ textarea{min-height:120px;resize:vertical}
 .pick.reset{border-style:dashed;background:transparent;color:var(--mut)}
 .pick small{font-weight:600;opacity:.6}
 /* IDDSI-Punkte, Farben nach IDDSI-Rahmenwerk */
-.dot{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:800 13px/1 var(--bf);flex:none;border:1.5px solid rgba(0,0,0,.15)}
-.l3{background:#f5d10a;color:#1f1a17}.l4{background:#3a9b3a;color:#fff}.l5{background:#f08a1c;color:#1f1a17}.l6{background:#1f6fc4;color:#fff}.l7,.l7e{background:#1f1a17;color:#fff;border-color:#888}.l7e{box-shadow:inset 0 0 0 2px #1f1a17,inset 0 0 0 3.5px #fff}
-.l0{background:#fff;color:#1f1a17}.l1{background:#9a9a9a;color:#fff}.l2{background:#e86ea0;color:#fff}
+.dot{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:800 13px/1 var(--bf);flex:none;border:1.5px solid rgba(59,47,42,.22);color:#3b2f2a}
+.l3{background:#f3dc7c}.l4{background:#a5cf9d}.l5{background:#f4bd8a}.l6{background:#a9c8ea}.l7,.l7e{background:#d9cdbf}.l7e{box-shadow:inset 0 0 0 2px #d9cdbf,inset 0 0 0 3.5px #7a6a60}
+.l0{background:#fffdf8}.l1{background:#cfc8c0}.l2{background:#f0b3cb}
 /* Rezepte */
 .view{padding:var(--s5) 0 48px}
 .rgrid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:var(--s6);align-items:start}
@@ -101,7 +101,7 @@ textarea{min-height:120px;resize:vertical}
 .sub{margin:var(--s6) 0 var(--s3);font:600 21px/1.15 var(--hf)}
 .empty{padding:var(--s5);border:1.5px dashed var(--line2);border-radius:var(--R);color:var(--mut)}
 /* Vorschaubilder */
-.pic{margin:0 calc(-1*var(--s4)) var(--s1);background:var(--paper);border-bottom:1.5px solid var(--line)}
+.pic{margin:0 calc(-1*var(--s4)) var(--s2);background:var(--paper);border-bottom:1.5px solid var(--line)}
 .pic svg,.dpic svg{display:block;width:100%;height:auto}
 .dpic{flex:0 0 220px;max-width:100%;border-radius:var(--r);overflow:hidden;border:1.5px solid var(--line);background:var(--paper)}
 .dhead>.dpic+div{flex:1 1 240px}
@@ -1196,7 +1196,7 @@ function cards(){
   const info=list.map(r=>({r,bad:why(r),m:have.length?matches(r,have):null}));
   const sorter=(a,b)=>have.length?(b.m.got.length-a.m.got.length)||(a.m.miss.length-b.m.miss.length):0;
   const ok=info.filter(x=>!x.bad.length).sort(sorter),no=info.filter(x=>x.bad.length).sort(sorter);
-  const card=x=>{const r=x.r;return `<button class="rc${x.bad.length?' off':''}" data-r="${esc(r.id)}"><div class="pic">${pic(r)}</div><div class="lv">${dots(r)}</div><h3>${esc(r.t)}</h3><div class="meta">${esc(kl(r.k))} · ${r.min} Min.${r.adj?' · <b style="color:var(--car)">angepasst</b>':''}</div>${x.m?`<div class="have"><b>${x.m.got.length} von ${x.m.got.length+x.m.miss.length}</b> da${x.m.miss.length?', fehlt: '+esc(x.m.miss.slice(0,3).map(z=>z[2].split(',')[0]).join(', '))+(x.m.miss.length>3?' …':''):''}</div>`:''}<div class="nm">ca. <span style="white-space:nowrap">${kc(nut(x.r).k)} kcal</span> · <span style="white-space:nowrap">${gr(nut(x.r).p)} g Eiweiß</span> · <span style="white-space:nowrap">${gr(nut(x.r).f)} g Fett</span> · <span style="white-space:nowrap">${gr(nut(x.r).c)} g Kohlenhydrate</span></div>${anyF()?(x.bad.length?`<div class="fit no">${esc(x.bad.join(', '))}</div>`:`<div class="fit">Passt zu allen Filtern</div>`):''}</button>`};
+  const card=x=>{const r=x.r;return `<button class="rc${x.bad.length?' off':''}" data-r="${esc(r.id)}"><div class="pic">${pic(r)}</div><h3>${esc(r.t)}</h3><div class="meta">${esc(kl(r.k))} · ${r.min} Min.${r.adj?' · <b style="color:var(--car)">angepasst</b>':''}</div>${x.m?`<div class="have"><b>${x.m.got.length} von ${x.m.got.length+x.m.miss.length}</b> da${x.m.miss.length?', fehlt: '+esc(x.m.miss.slice(0,3).map(z=>z[2].split(',')[0]).join(', '))+(x.m.miss.length>3?' …':''):''}</div>`:''}<div class="nm">ca. <span style="white-space:nowrap">${kc(nut(x.r).k)} kcal</span> · <span style="white-space:nowrap">${gr(nut(x.r).p)} g Eiweiß</span> · <span style="white-space:nowrap">${gr(nut(x.r).f)} g Fett</span> · <span style="white-space:nowrap">${gr(nut(x.r).c)} g Kohlenhydrate</span></div>${anyF()?(x.bad.length?`<div class="fit no">${esc(x.bad.join(', '))}</div>`:`<div class="fit">Passt zu allen Filtern</div>`):''}</button>`};
   $('#rtitle').textContent=anyF()?'Passt zu den Filtern':'Alle Rezepte';
   $('#rcount').textContent=ok.length+' Rezepte';
   $('#cards').innerHTML=ok.map(card).join('')||'<div class="empty">Kein Rezept passt zu allen gewählten Filtern. Einen Filter abwählen oder links den Haken setzen, dann stehen unten die Rezepte mit Grund.</div>';
