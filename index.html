@@ -142,7 +142,6 @@ textarea{min-height:120px;resize:vertical}
     <div class="top">
       <div>
         <h1>Rezeptkiste</h1>
-        <p>Gut verdaulich kochen, passend für jede Person.</p>
       </div>
     </div>
     <div class="fbar" id="fbar"></div>
@@ -213,6 +212,7 @@ textarea{min-height:120px;resize:vertical}
       <p>Die Vorschaubilder sind eigene Zeichnungen der Rezeptkiste (frei nutzbar, CC0). Sie sind keine Bilddateien, sondern stehen als Text in der Seite. Bei eigenen Rezepten setzt die Seite eine einfache Skizze aus der Zutatenliste zusammen.</p>
       <p>Rezepte nach Wikibooks sind bearbeitet (übersetzt, Mengen auf 3 Portionen umgerechnet, Konsistenzstufen ergänzt) und stehen wie die Vorlage unter <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Die Vorlage ist beim Rezept verlinkt.</p>
       <p>Rezepte nach Hedwig Heyl stammen aus dem „Volks-Kochbuch für Schule, Fortbildungsschule und Haus“ von 1905. Das Buch ist gemeinfrei und bei <a href="https://www.gutenberg.org/ebooks/13921" target="_blank" rel="noopener">Project Gutenberg</a> nachzulesen. Die Rezepte sind auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert (kürzere Garzeiten, weniger Salz und Zucker, heutige Zutaten). Wo wir deutlich abweichen, steht es beim Rezept.</p>
+      <p>Herzgesunde Rezepte stammen vom National Heart, Lung, and Blood Institute (NHLBI), einem Institut der US-Gesundheitsbehörde NIH. Die Sammlung <a href="https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes" target="_blank" rel="noopener">Healthy Eating Recipes</a> wurde für Herz und Kreislauf entwickelt: wenig Salz, wenig gesättigtes Fett, viel Gemüse und Hülsenfrüchte. Texte des NHLBI sind gemeinfrei (Public Domain). Wir haben die Rezepte übersetzt, auf 3 Portionen und metrische Mengen umgerechnet und an Zutaten angepasst, die es bei uns gibt. Abweichungen stehen beim Rezept. Die Rezepte ersetzen keine ärztliche oder diätologische Beratung.</p>
       <h3 class="sub">Schema für jedes Rezept</h3>
       <ul>
         <li>Name, Mahlzeit, Zeit, Mengen für 3 Portionen</li>
@@ -285,7 +285,7 @@ const R=[
 s:['Karotten, Erdäpfel und Zwiebel schälen und klein würfeln, Ingwer reiben.','Zwiebel im Öl glasig dünsten, Karotten, Erdäpfel und Ingwer kurz mitdünsten.','Suppe angießen und 20 Minuten weich kochen.','Kokosmilch dazugeben, sehr fein pürieren, mit Salz und Muskat abschmecken.'],
 d:['vegan','vegetarisch','laktosefrei','glutenfrei','diabetes','schonkost'],a:['sellerie'],
 l:{7:'Wie beschrieben.',4:'Etwas weniger Suppe nehmen, sehr fein pürieren und durch ein Sieb streichen. Wenn nötig mit Püreeflocken andicken, bis sie auf dem Löffel die Form hält.',3:'Fein pürieren, durch ein Sieb streichen und so viel Suppe zugeben, dass sie langsam vom Löffel fließt.'}},
-{id:'frikassee',t:'Hühnerfrikassee mit Reis',k:'Hauptgericht',min:45,z:[[400,'g','Hühnerbrustfilet',F],[200,'g','Karotten',G],[150,'g','Erbsen',T],[600,'ml','Klare Hühnersuppe',V],[30,'g','Butter',K],[30,'g','Weizenmehl',V],[100,'ml','Schlagobers',K],[1,'TL','Zitronensaft',V],[200,'g','Reis',V]],
+{id:'frikassee',t:'Hühnergeschnetzeltes mit Reis',k:'Hauptgericht',min:45,z:[[400,'g','Hühnerbrustfilet',F],[200,'g','Karotten',G],[150,'g','Erbsen',T],[600,'ml','Klare Hühnersuppe',V],[30,'g','Butter',K],[30,'g','Weizenmehl',V],[100,'ml','Schlagobers',K],[1,'TL','Zitronensaft',V],[200,'g','Reis',V]],
 s:['Reis nach Packung garen.','Hühnerbrust in der heißen Suppe 15 Minuten leise ziehen lassen, herausnehmen und klein schneiden.','Karotten in Scheiben 8 Minuten in der Suppe garen, Erbsen 3 Minuten mitgaren. Abgießen, Suppe auffangen.','Butter schmelzen, Mehl darin anschwitzen, 500 ml Suppe nach und nach einrühren, 5 Minuten köcheln.','Schlagobers und Zitronensaft einrühren, Fleisch und Gemüse zurück in die Sauce geben.'],
 d:['diabetes','schonkost'],a:['milch','gluten','sellerie'],
 l:{7:'Wie beschrieben.',6:'Fleisch und Karotten in Stücke von höchstens 1,5 cm schneiden, Karotten gabelweich garen. Reis durch Erdäpfelpüree ersetzen.',5:'Fleisch und Karotten sehr fein hacken (höchstens 4 mm) und gut mit Sauce binden, Erbsen zerdrücken. Erdäpfelpüree statt Reis.',4:'Eine Portion mit reichlich Sauce fein pürieren, Erbsen durch ein Sieb streichen (Schalen). Erdäpfelpüree statt Reis, Bestandteile getrennt anrichten.'}},
@@ -455,7 +455,7 @@ const dots=r=>levels(r).map(l=>`<span class="dot l${lvc(l)}" title="IDDSI ${lvt(
 const fmt=(q,u)=>{if(!q)return '';let v=q;if(/^(g|ml)$/.test(u))v=v>=100?Math.round(v/10)*10:Math.round(v/5)*5||v;else v=Math.round(v*2)/2;return String(v).replace('.',',')+' '+u};
 const norm=s=>s.toLowerCase().replace(/[^a-zäöüß ]/g,' ');
 /* Österreichisch -> bundesdeutsch, damit die Suche beide Begriffe findet */
-const SYN=[['erdäpfel','kartoffeln kartoffel'],['erdapfel','kartoffel'],['karotte','möhren möhre'],['paradeis','tomaten tomate'],['schlagobers','sahne'],['kochobers','kochsahne sahne'],['obers','sahne'],['topfen','quark'],['faschiert','hackfleisch hack'],['karfiol','blumenkohl'],['semmelbrösel','paniermehl'],['wurzelwerk','suppengrün'],['truthahn','pute puten'],['hühner','hähnchen hühnchen'],['huhn','hähnchen'],['eierspeis','rührei'],['grießkoch','grießbrei'],['nachspeise','nachtisch dessert'],['püreeflocken','kartoffelflocken'],['marille','aprikose'],['ribisel','johannisbeere'],['fisolen','grüne bohnen'],['kren','meerrettich'],['semmel','brötchen'],['palatschinke','pfannkuchen'],['schwammerl','pilze'],['kohlsprossen','rosenkohl'],['sauce','soße'],['staubzucker','puderzucker'],['erdnussmus','erdnussbutter'],['hörnchen','makkaroni hörnli'],['klare','brühe'],['sauerrahm','saure sahne schmand'],['dille','dill'],['rote rüben','rote bete'],['polenta','maisgrieß']];
+const SYN=[['erdäpfel','kartoffeln kartoffel'],['erdapfel','kartoffel'],['karotte','möhren möhre'],['paradeis','tomaten tomate'],['schlagobers','sahne'],['kochobers','kochsahne sahne'],['obers','sahne'],['topfen','quark'],['faschiert','hackfleisch hack'],['geschnetzelt','frikassee'],['eingemacht','frikassee'],['karfiol','blumenkohl'],['semmelbrösel','paniermehl'],['wurzelwerk','suppengrün'],['truthahn','pute puten'],['hühner','hähnchen hühnchen'],['huhn','hähnchen'],['eierspeis','rührei'],['grießkoch','grießbrei'],['nachspeise','nachtisch dessert'],['püreeflocken','kartoffelflocken'],['marille','aprikose'],['ribisel','johannisbeere'],['fisolen','grüne bohnen'],['kren','meerrettich'],['semmel','brötchen'],['palatschinke','pfannkuchen'],['schwammerl','pilze'],['kohlsprossen','rosenkohl'],['sauce','soße'],['staubzucker','puderzucker'],['erdnussmus','erdnussbutter'],['hörnchen','makkaroni hörnli'],['klare','brühe'],['sauerrahm','saure sahne schmand'],['dille','dill'],['rote rüben','rote bete'],['polenta','maisgrieß']];
 const syn=s=>{const n=norm(s);let x=n;for(const[a,b]of SYN)if(n.includes(a))x+=' '+b;return x};
 const matches=(r,have)=>{const need=r.z.filter(z=>z[3]!==V);const got=need.filter(z=>have.some(h=>syn(z[2]).includes(h)));return{got,miss:need.filter(z=>!got.includes(z))}};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,1800)};
@@ -517,7 +517,7 @@ frikassee:()=>scene().plate().mound(58,57,18,10,...RICE).pool(99,64,25,13,'#f4e6
  .each([[84,68],[98,62],[91,73],[108,72]],(o,x,y)=>o.coin(x,y,3.6,'#f08a2c'))
  .each([[95,55],[110,61],[86,62],[103,74],[117,69],[93,66]],(o,x,y)=>o.ball(x,y,2.1,'#6bb04a'))
  .each([['M50 54l3-1'],['M58 50l3 1'],['M64 56l3-1'],['M55 60l3 0'],['M47 59l2-1'],['M66 51l2 1']],(o,d)=>o.line(d,.45,1)).steam([72,92],29)
- .out('Teller mit Hühnerfrikassee, Karotten, Erbsen und Reis','#dfecd9',SH_P),
+ .out('Teller mit Hühnergeschnetzeltem, Karotten, Erbsen und Reis','#dfecd9',SH_P),
 hackbaellchen:()=>scene().plate().mound(58,58,19,11,...MASH).stroke('M48 54c4-7 18-8 22-2s-6 9-12 7-6-6-1-7','#dcb752',1.8).pool(100,64,25,14,'#d9412e','#ea6a52')
  .each([[92,60],[107,59],[100,70]],(o,x,y)=>o.ball(x,y,7.5,'#8a5a3c','#b98a66'))
  .each([['M84 70l2-1'],['M114 68l2 1'],['M99 54l2 0'],['M116 60l1 2']],(o,d)=>o.stroke(d,'#3d8b47',1.6)).steam([72,92],29)
