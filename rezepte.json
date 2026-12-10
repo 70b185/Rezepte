@@ -208,7 +208,7 @@
     "zutaten": [
       { "menge": 6, "einheit": "Stk", "name": "Eier", "abteilung": "Kühlregal" },
       { "menge": 90, "einheit": "ml", "name": "Milch", "abteilung": "Kühlregal" },
-      { "menge": 2, "einheit": "Stk", "name": "Paradeiser", "abteilung": "Gemüse & Obst" },
+      { "menge": 4, "einheit": "Stk", "name": "Paradeiser", "abteilung": "Gemüse & Obst" },
       { "menge": 10, "einheit": "g", "name": "Butter", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "Bund", "name": "Schnittlauch", "abteilung": "Gemüse & Obst" },
       { "menge": 3, "einheit": "Scheiben", "name": "Vollkornbrot", "abteilung": "Brot" }
@@ -226,7 +226,7 @@
       "5": "Eierspeis fein zerkleinern und mit etwas Milch feucht halten, ohne Brot und Paradeiser.",
       "4": "Eierspeis mit warmer Milch glatt pürieren, ohne Brot, Paradeiser und Schnittlauch."
     },
-    "hinweis": "Ohne Brot glutenfrei.",
+    "hinweis": "Ohne Brot glutenfrei. Die Paradeiser sind das Gemüse dazu, im Sommer passt auch Gurke.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
@@ -642,22 +642,26 @@
       { "menge": 150, "einheit": "g", "name": "Sauerrahm", "abteilung": "Kühlregal" },
       { "menge": 2, "einheit": "Stk", "name": "Eier", "abteilung": "Kühlregal" },
       { "menge": 10, "einheit": "g", "name": "Butter", "abteilung": "Kühlregal" },
+      { "menge": 1, "einheit": "Stk", "name": "Gurke", "abteilung": "Gemüse & Obst" },
+      { "menge": 100, "einheit": "g", "name": "Naturjoghurt", "abteilung": "Kühlregal" },
+      { "menge": 1, "einheit": "TL", "name": "Dille, gehackt", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "Prise", "name": "Salz, Muskat", "abteilung": "Vorrat" }
     ],
     "schritte": [
       "Rohr auf 180 °C Umluft vorheizen. Fleckerl in Salzwasser weich kochen und abgießen.",
       "Zwiebel fein würfeln und in Butter glasig dünsten, Schinken klein würfeln.",
       "Sauerrahm mit Eiern, Salz und Muskat verrühren, mit Fleckerln, Zwiebel und Schinken mischen.",
-      "In eine gebutterte Form füllen und 25 Minuten backen."
+      "In eine gebutterte Form füllen und 25 Minuten backen.",
+      "Für den Gurkensalat die Gurke schälen, fein hobeln, leicht salzen und mit Joghurt und Dille vermischen. Zu den Schinkenfleckerln servieren."
     ],
     "eigenschaften": [],
     "enthaelt": ["schwein","ei","milch","gluten"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Mit Folie zugedeckt backen, damit keine Kruste entsteht. Schinken sehr fein schneiden, Fleckerl sehr weich kochen.",
-      "5": "Ohne Kruste backen, dann fein hacken (höchstens 4 mm) und mit etwas Sauerrahm feucht halten."
+      "6": "Mit Folie zugedeckt backen, damit keine Kruste entsteht. Schinken sehr fein schneiden, Fleckerl sehr weich kochen. Gurke schälen, entkernen und fein reiben.",
+      "5": "Ohne Kruste backen, dann fein hacken (höchstens 4 mm) und mit etwas Sauerrahm feucht halten. Gurke schälen, entkernen, fein reiben und gut ausdrücken."
     },
-    "hinweis": null,
+    "hinweis": "Wiener Klassiker. Die Schinkenfleckerl bleiben, wie sie sind, der Gurkensalat bringt das Gemüse dazu.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
@@ -846,18 +850,19 @@
     "zutaten": [
       { "menge": 400, "einheit": "g", "name": "Rindsfaschiertes", "abteilung": "Fleisch & Fisch" },
       { "menge": 1, "einheit": "Stk", "name": "Zwiebel", "abteilung": "Gemüse & Obst" },
+      { "menge": 200, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
       { "menge": 30, "einheit": "g", "name": "Butter", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "TL", "name": "Kräuter, getrocknet", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "EL", "name": "Weizenmehl, glatt", "abteilung": "Vorrat" },
       { "menge": 300, "einheit": "ml", "name": "Klare Rindsuppe", "abteilung": "Vorrat" },
       { "menge": 700, "einheit": "g", "name": "Erdäpfel, mehlig", "abteilung": "Gemüse & Obst" },
       { "menge": 100, "einheit": "ml", "name": "Milch", "abteilung": "Kühlregal" },
-      { "menge": 150, "einheit": "g", "name": "Erbsen", "abteilung": "Tiefkühl" },
+      { "menge": 300, "einheit": "g", "name": "Erbsen", "abteilung": "Tiefkühl" },
       { "menge": 1, "einheit": "Prise", "name": "Salz, Pfeffer", "abteilung": "Vorrat" }
     ],
     "schritte": [
       "Rohr auf 200 °C vorheizen. Erdäpfel schälen, würfeln und in Salzwasser 20 Minuten weich kochen.",
-      "Faschiertes in einer Pfanne ohne Fett krümelig anbraten. Zwiebel fein würfeln, in 10 g Butter glasig dünsten und mit den Kräutern zum Fleisch geben.",
+      "Faschiertes in einer Pfanne ohne Fett krümelig anbraten. Zwiebel und Karotten fein würfeln, in 10 g Butter 5 Minuten dünsten und mit den Kräutern zum Fleisch geben.",
       "Mehl darüberstreuen, 3 Minuten mitrösten, mit Suppe aufgießen und 30 Minuten leise köcheln, bis die Sauce das Fleisch gerade bedeckt.",
       "Erdäpfel abgießen, glatt stampfen und mit der restlichen Butter, Salz und Milch zu einem sehr weichen Püree rühren.",
       "Fleisch in eine Form füllen, Püree darauf verstreichen und 30 Minuten backen, bis die Haube goldbraun ist. Erbsen 3 Minuten kochen und dazu servieren."
@@ -867,10 +872,10 @@
     "konsistenz": {
       "7": "Wie beschrieben.",
       "6": "Mit Folie zugedeckt backen, damit keine Kruste entsteht. Erbsen sehr weich kochen und zerdrücken.",
-      "5": "Ohne Kruste backen. Faschiertes fein zerdrücken und mit Sauce binden, Erbsen zerdrücken.",
+      "5": "Ohne Kruste backen. Faschiertes und Karotten fein zerdrücken und mit Sauce binden, Erbsen zerdrücken.",
       "4": "Faschiertes mit Sauce glatt pürieren, Püree glatt rühren, Erbsen pürieren und durch ein Sieb streichen. Getrennt anrichten."
     },
-    "hinweis": "Die Vorlage nimmt meist Lammfaschiertes.",
+    "hinweis": "Karotten im Fleisch und Erbsen dazu gehören zum britischen Original. Die Vorlage nimmt meist Lammfaschiertes.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "freie-quelle", "text": "Nach Wikibooks Cookbook „Shepherd's Pie I“, CC BY-SA 4.0. Übersetzt, Mengen für 3 Portionen und Konsistenzstufen von der Rezeptkiste.", "link": "https://en.wikibooks.org/wiki/Cookbook:Shepherd's_Pie" }
   },
@@ -2470,33 +2475,34 @@
   },
   {
     "id": "e-thunfischnudeln",
-    "titel": "Thunfisch-Nudeln mit Erbsen",
+    "titel": "Thunfisch-Nudeln mit Erbsen und Karotten",
     "mahlzeit": "Hauptgericht",
     "minuten": 20,
     "portionen": 3,
     "zutaten": [
-      { "menge": 300, "einheit": "g", "name": "Nudeln (Hörnchen)", "abteilung": "Vorrat" },
+      { "menge": 250, "einheit": "g", "name": "Nudeln (Hörnchen)", "abteilung": "Vorrat" },
       { "menge": 300, "einheit": "g", "name": "Thunfisch im eigenen Saft, abgetropft (2 Dosen)", "abteilung": "Vorrat" },
-      { "menge": 200, "einheit": "g", "name": "Erbsen", "abteilung": "Tiefkühl" },
+      { "menge": 300, "einheit": "g", "name": "Erbsen", "abteilung": "Tiefkühl" },
+      { "menge": 200, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
       { "menge": 200, "einheit": "ml", "name": "Kochobers", "abteilung": "Kühlregal" },
       { "menge": 0.5, "einheit": "Stk", "name": "Zitrone", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "Prise", "name": "Salz, Pfeffer", "abteilung": "Vorrat" }
     ],
     "schritte": [
-      "Nudeln in Salzwasser kochen, die Erbsen die letzten 3 Minuten mitkochen. Abgießen.",
+      "Karotten schälen und klein würfeln. Nudeln in Salzwasser kochen, die Karotten gleich mitkochen und die Erbsen die letzten 3 Minuten dazugeben. Abgießen.",
       "Kochobers im Topf erwärmen, abgetropften Thunfisch zerpflücken und dazugeben.",
-      "Nudeln und Erbsen untermischen.",
+      "Nudeln und Gemüse untermischen.",
       "Mit Zitronensaft, Salz und Pfeffer abschmecken."
     ],
     "eigenschaften": [],
     "enthaelt": ["fisch","gluten","milch"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Nudeln und Erbsen sehr weich kochen, Nudeln klein schneiden.",
-      "5": "Nudeln sehr weich kochen und fein hacken, Erbsen zerdrücken, mit Sauce feucht halten.",
+      "6": "Nudeln, Karotten und Erbsen sehr weich kochen, Nudeln klein schneiden.",
+      "5": "Nudeln sehr weich kochen und fein hacken, Erbsen und Karotten zerdrücken, mit Sauce feucht halten.",
       "4": "Mit etwas mehr Kochobers glatt pürieren und durch ein Sieb streichen."
     },
-    "hinweis": "Vorratsessen. Eiweißreich.",
+    "hinweis": "Vorratsessen. Eiweißreich und mit einer guten Portion Gemüse.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
@@ -4275,23 +4281,25 @@
     "portionen": 3,
     "zutaten": [
       { "menge": 1, "einheit": "Stk", "name": "Zwiebel", "abteilung": "Gemüse & Obst" },
-      { "menge": 50, "einheit": "g", "name": "Stangensellerie", "abteilung": "Gemüse & Obst" },
-      { "menge": 100, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
+      { "menge": 100, "einheit": "g", "name": "Stangensellerie", "abteilung": "Gemüse & Obst" },
+      { "menge": 250, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
+      { "menge": 150, "einheit": "g", "name": "Zucchini", "abteilung": "Gemüse & Obst" },
       { "menge": 2, "einheit": "Stk", "name": "Knoblauchzehe", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "EL", "name": "Olivenöl", "abteilung": "Vorrat" },
       { "menge": 260, "einheit": "g", "name": "Truthahnfaschiertes", "abteilung": "Fleisch & Fisch" },
       { "menge": 1, "einheit": "Prise", "name": "Anis oder Fenchelsamen", "abteilung": "Vorrat" },
       { "menge": 170, "einheit": "g", "name": "Nudeln (Muschelnudeln)", "abteilung": "Vorrat" },
       { "menge": 3, "einheit": "EL", "name": "Paradeismark", "abteilung": "Vorrat" },
-      { "menge": 150, "einheit": "ml", "name": "Wasser", "abteilung": "Vorrat" },
+      { "menge": 400, "einheit": "g", "name": "Paradeiser, stückig (Dose)", "abteilung": "Vorrat" },
+      { "menge": 50, "einheit": "ml", "name": "Wasser", "abteilung": "Vorrat" },
       { "menge": 30, "einheit": "g", "name": "Parmesan, gerieben", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "Prise", "name": "Salz", "abteilung": "Vorrat" }
     ],
     "schritte": [
-      "Zwiebel, Sellerie, Karotten und Knoblauch sehr fein hacken oder reiben.",
+      "Zwiebel, Sellerie, Karotten, Zucchini und Knoblauch sehr fein hacken oder reiben.",
       "Faschiertes im Öl mit Anis und Salz 5 bis 10 Minuten krümelig anbraten.",
       "Gemüse dazugeben und 10 Minuten weich dünsten.",
-      "Paradeismark und Wasser einrühren und 5 bis 10 Minuten köcheln.",
+      "Paradeismark, Paradeiser und Wasser einrühren und 10 bis 15 Minuten köcheln.",
       "Inzwischen die Nudeln nach Packung kochen, abgießen und mit der Sauce mischen. Mit Parmesan bestreuen."
     ],
     "eigenschaften": [],
@@ -4302,7 +4310,7 @@
       "5": "Nudeln sehr weich kochen und fein hacken, mit viel Sauce mischen.",
       "4": "Sauce pürieren und durch ein Sieb streichen, statt Nudeln glattes Erdäpfelpüree."
     },
-    "hinweis": "Mageres Faschiertes und viel Gemüse in der Sauce. Der Käse kann wegbleiben. Rotwein und getrocknete Pilze aus der Vorlage sind dort freiwillig und hier weggelassen.",
+    "hinweis": "Mageres Faschiertes und viel Gemüse in der Sauce: fein gerieben fällt es kaum auf. Der Käse kann wegbleiben. Rotwein und getrocknete Pilze aus der Vorlage sind dort freiwillig und hier weggelassen.",
     "kaeseKannWegbleiben": true,
     "quelle": { "art": "freie-quelle", "text": "Nach „Turkey Bolognese With Shell Pasta“, National Heart, Lung, and Blood Institute (NHLBI) der US-Gesundheitsbehörde NIH, herzgesunde Rezepte, gemeinfrei (Public Domain). Übersetzt, auf 3 Portionen und metrische Mengen umgerechnet und an hiesige Zutaten angepasst; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/turkey-bolognese-shell-pasta" }
   },
@@ -5060,7 +5068,8 @@
       { "menge": 300, "einheit": "g", "name": "Hühnerbrust", "abteilung": "Fleisch & Fisch" },
       { "menge": 210, "einheit": "g", "name": "Reis", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Stk", "name": "Zwiebel", "abteilung": "Gemüse & Obst" },
-      { "menge": 1, "einheit": "Stk", "name": "Paprika, rot", "abteilung": "Gemüse & Obst" },
+      { "menge": 2, "einheit": "Stk", "name": "Paprika, rot", "abteilung": "Gemüse & Obst" },
+      { "menge": 150, "einheit": "g", "name": "Erbsen", "abteilung": "Tiefkühl" },
       { "menge": 1, "einheit": "EL", "name": "Rapsöl", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "EL", "name": "Paprikapulver, edelsüß", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "EL", "name": "Paradeismark", "abteilung": "Vorrat" },
@@ -5072,17 +5081,17 @@
       "Zwiebel und Paprika würfeln, Hühnerbrust in 2 cm große Stücke schneiden.",
       "Zwiebel im Öl goldgelb rösten, Fleisch dazugeben und rundum anbraten.",
       "Paprikapulver und Paradeismark kurz einrühren und sofort mit der Suppe aufgießen.",
-      "Reis, Paprikawürfel, Majoran, Salz und Pfeffer dazugeben, einmal aufkochen und zugedeckt bei kleinster Hitze 20 Minuten ausdünsten lassen."
+      "Reis, Paprikawürfel, Erbsen, Majoran, Salz und Pfeffer dazugeben, einmal aufkochen und zugedeckt bei kleinster Hitze 20 Minuten ausdünsten lassen."
     ],
     "eigenschaften": ["laktosefrei","schonkost"],
     "enthaelt": [],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Paprika häuten, Fleisch klein schneiden, mit etwas mehr Suppe saftig halten.",
+      "6": "Paprika häuten, Fleisch klein schneiden, Erbsen andrücken, mit etwas mehr Suppe saftig halten.",
       "5": "Fleisch fein hacken, Reis mit mehr Suppe sehr weich kochen.",
-      "4": "Fleisch mit Suppe pürieren, Reis und Paprika getrennt pürieren und durch ein Sieb streichen."
+      "4": "Fleisch mit Suppe pürieren, Reis und Gemüse getrennt pürieren und durch ein Sieb streichen."
     },
-    "hinweis": "Alles aus einem Topf. Mit Schweinefleisch ist es das klassische Reisfleisch, mit Huhn magerer.",
+    "hinweis": "Alles aus einem Topf, mit reichlich Paprika und Erbsen. Mit Schweinefleisch ist es das klassische Reisfleisch, mit Huhn magerer.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
@@ -5755,6 +5764,7 @@
       { "menge": 20, "einheit": "g", "name": "Butter", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "EL", "name": "Schnittlauch, geschnitten", "abteilung": "Gemüse & Obst" },
       { "menge": 150, "einheit": "g", "name": "Salatblätter (Häuptelsalat)", "abteilung": "Gemüse & Obst" },
+      { "menge": 1, "einheit": "Stk", "name": "Gurke", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "EL", "name": "Rapsöl", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "EL", "name": "Essig", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Salz, Muskat", "abteilung": "Vorrat" }
@@ -5764,13 +5774,13 @@
       "Reichlich Salzwasser aufkochen. Den Teig durch ein Nockerlsieb drücken oder mit einem Löffel kleine Nockerl abstechen. Kochen, bis sie oben schwimmen, dann abseihen.",
       "Butter in einer großen Pfanne schmelzen und die Nockerl darin schwenken.",
       "Die restlichen 4 Eier verquirlen, salzen, über die Nockerl gießen und unter Rühren nur kurz stocken lassen.",
-      "Salat mit Öl, Essig und Salz marinieren. Nockerl mit Schnittlauch bestreuen und mit dem Salat servieren."
+      "Gurke schälen und fein hobeln. Salat und Gurke mit Öl, Essig und Salz marinieren. Nockerl mit Schnittlauch bestreuen und mit dem Salat servieren."
     ],
     "eigenschaften": ["vegetarisch"],
     "enthaelt": ["gluten","ei","milch"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Nockerl klein abstechen und weich kochen, Ei ganz stocken lassen. Statt Blattsalat geschälte, fein geschnittene Gurke.",
+      "6": "Nockerl klein abstechen und weich kochen, Ei ganz stocken lassen. Ohne Blattsalat, nur geschälte, entkernte und fein geriebene Gurke.",
       "5": "Nockerl fein hacken und mit dem Ei saftig halten. Statt Salat weich gedünstetes, zerdrücktes Gemüse.",
       "4": "Nockerl lassen sich schlecht pürieren. Stattdessen weiches Rührei glatt pürieren und mit Erdäpfelpüree servieren."
     },
@@ -5865,7 +5875,8 @@
       { "menge": 300, "einheit": "g", "name": "Hühnerbrust", "abteilung": "Fleisch & Fisch" },
       { "menge": 1000, "einheit": "ml", "name": "Klare Hühnersuppe", "abteilung": "Vorrat" },
       { "menge": 100, "einheit": "g", "name": "Rundkornreis", "abteilung": "Vorrat" },
-      { "menge": 100, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
+      { "menge": 300, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
+      { "menge": 150, "einheit": "g", "name": "Zucchini", "abteilung": "Gemüse & Obst" },
       { "menge": 2, "einheit": "Stk", "name": "Eier", "abteilung": "Kühlregal" },
       { "menge": 3, "einheit": "EL", "name": "Zitronensaft", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "EL", "name": "Dille, gehackt", "abteilung": "Gemüse & Obst" },
@@ -5873,7 +5884,7 @@
     ],
     "schritte": [
       "Suppe aufkochen. Hühnerbrust einlegen und bei kleiner Hitze 15 Minuten gar ziehen lassen, herausnehmen und in kleine Stücke zupfen.",
-      "Karotten fein würfeln und mit dem Reis in der Suppe 18 Minuten weich kochen. Topf vom Herd nehmen.",
+      "Karotten und Zucchini fein würfeln und mit dem Reis in der Suppe 18 Minuten weich kochen. Topf vom Herd nehmen.",
       "Eier mit dem Zitronensaft in einer Schüssel verquirlen. Nach und nach zwei Schöpfer heiße Suppe einrühren.",
       "Die Eiermischung in die Suppe rühren und das Fleisch dazugeben. Nur noch erwärmen, nicht mehr kochen, bis die Suppe leicht sämig ist.",
       "Mit Salz, Pfeffer und Dille abschmecken."
@@ -5887,7 +5898,7 @@
       "4": "Weniger Flüssigkeit nehmen, sehr fein pürieren und durch ein Sieb streichen, bis die Suppe auf dem Löffel die Form hält.",
       "3": "Fein pürieren, durch ein Sieb streichen und mit Flüssigkeit verdünnen, bis die Suppe langsam vom Löffel fließt."
     },
-    "hinweis": "Sättigende, milde Suppe aus Griechenland. Kocht die Suppe nach dem Einrühren der Eier noch einmal auf, flockt das Ei aus. Das schmeckt trotzdem, sieht aber weniger schön aus.",
+    "hinweis": "Sättigende, milde Suppe aus Griechenland, hier mit etwas mehr Gemüse. Kocht die Suppe nach dem Einrühren der Eier noch einmal auf, flockt das Ei aus. Das schmeckt trotzdem, sieht aber weniger schön aus.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
@@ -5901,6 +5912,8 @@
       { "menge": 225, "einheit": "g", "name": "Rundkornreis", "abteilung": "Vorrat" },
       { "menge": 300, "einheit": "g", "name": "Hühnerbrust", "abteilung": "Fleisch & Fisch" },
       { "menge": 2, "einheit": "Stk", "name": "Zwiebel", "abteilung": "Gemüse & Obst" },
+      { "menge": 150, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
+      { "menge": 200, "einheit": "g", "name": "Erbsen", "abteilung": "Tiefkühl" },
       { "menge": 200, "einheit": "ml", "name": "Klare Hühnersuppe", "abteilung": "Vorrat" },
       { "menge": 3, "einheit": "EL", "name": "Sojasauce", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "EL", "name": "Zucker", "abteilung": "Vorrat" },
@@ -5909,8 +5922,8 @@
     ],
     "schritte": [
       "Reis nach Packung kochen.",
-      "Zwiebel in dünne Streifen, Hühnerbrust in kleine, dünne Stücke schneiden.",
-      "Suppe mit Sojasauce und Zucker in einer breiten Pfanne aufkochen. Zwiebel 5 Minuten darin weich kochen, dann das Fleisch dazugeben und 6 Minuten gar ziehen lassen.",
+      "Zwiebel in dünne Streifen, Karotten in dünne Stifte und Hühnerbrust in kleine, dünne Stücke schneiden.",
+      "Suppe mit Sojasauce und Zucker in einer breiten Pfanne aufkochen. Zwiebel und Karotten 5 Minuten darin weich kochen, dann Fleisch und Erbsen dazugeben und 6 Minuten gar ziehen lassen.",
       "Eier nur grob verquirlen und gleichmäßig darübergießen. Zugedeckt 2 bis 3 Minuten stocken lassen.",
       "Reis in Schüsseln füllen, Huhn und Ei samt Sauce darübergeben und mit fein geschnittener Jungzwiebel bestreuen."
     ],
@@ -5918,11 +5931,11 @@
     "enthaelt": ["ei","soja","gluten"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Fleisch sehr klein schneiden, Ei ganz stocken lassen, Reis weich kochen. Jungzwiebel weglassen.",
-      "5": "Fleisch fein hacken, mit Ei und Sauce binden, Reis sehr weich kochen.",
-      "4": "Huhn und Ei mit der Sauce glatt pürieren, Reis getrennt mit etwas Suppe pürieren."
+      "6": "Fleisch und Karotten sehr klein schneiden, Erbsen andrücken, Ei ganz stocken lassen, Reis weich kochen. Jungzwiebel weglassen.",
+      "5": "Fleisch fein hacken, Gemüse zerdrücken, mit Ei und Sauce binden, Reis sehr weich kochen.",
+      "4": "Huhn, Gemüse und Ei mit der Sauce glatt pürieren und durch ein Sieb streichen, Reis getrennt mit etwas Suppe pürieren."
     },
-    "hinweis": "In Japan ein schnelles Alltagsessen aus einer Pfanne. Alle Zutaten gibt es im Supermarkt. Sojasauce ist salzig, deshalb kein Salz extra.",
+    "hinweis": "In Japan ein schnelles Alltagsessen aus einer Pfanne, hier mit Karotten und Erbsen, damit auch Gemüse dabei ist. Alle Zutaten gibt es im Supermarkt. Sojasauce ist salzig, deshalb kein Salz extra.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
@@ -6739,8 +6752,8 @@
       { "menge": 450, "einheit": "g", "name": "Seelachsfilet", "abteilung": "Fleisch & Fisch" },
       { "menge": 1, "einheit": "EL", "name": "Zitronensaft", "abteilung": "Vorrat" },
       { "menge": 2, "einheit": "TL", "name": "Olivenöl", "abteilung": "Vorrat" },
-      { "menge": 225, "einheit": "g", "name": "Kohl (Wirsing)", "abteilung": "Gemüse & Obst" },
-      { "menge": 750, "einheit": "g", "name": "Erdäpfel, mehlig", "abteilung": "Gemüse & Obst" },
+      { "menge": 350, "einheit": "g", "name": "Kohl (Wirsing)", "abteilung": "Gemüse & Obst" },
+      { "menge": 650, "einheit": "g", "name": "Erdäpfel, mehlig", "abteilung": "Gemüse & Obst" },
       { "menge": 190, "einheit": "ml", "name": "Milch", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "Prise", "name": "Salz, Pfeffer, Muskat", "abteilung": "Vorrat" }
     ],
