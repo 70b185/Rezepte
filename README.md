@@ -5,7 +5,7 @@ Rezepte für gut verdauliches Kochen, filterbar nach Bedürfnissen: IDDSI-Konsis
 - Nur frei nutzbare Rezepte oder Eigenrezepte nach festem Schema, mit Quelle bei jedem Rezept. Keine Bilder.
 - Nährwerte: ca.-Werte nach USDA FoodData Central (gemeinfrei), gerundet.
 - Einstellungen, Anpassungen, eigene Rezepte und Einkaufsliste bleiben im Browser des Geräts.
-- „Mit Karten auswählen“ zeigt die aktuelle Auswahl als Kartenstapel: nach rechts wischen heißt „Mag ich“, nach links „Mag ich nicht“. Geht auch mit den großen Knöpfen oder den Pfeiltasten, auf Wunsch nur mit Bildern ohne Schrift. Die „Mag ich“-Liste bleibt ebenfalls im Browser.
+- „Mit Karten auswählen“ zeigt die aktuelle Auswahl als Kartenstapel: nach rechts wischen heißt „Mag ich“, nach links „Mag ich nicht“. Geht auch mit den großen Knöpfen oder den Pfeiltasten, auf Wunsch nur mit Bildern ohne Schrift. Die „Mag ich“-Liste bleibt ebenfalls im Browser. Über „Weiterleiten“ entsteht ein Link, der die Liste auf einem anderen Gerät öffnet; „Drucken“ gibt sie mit Bildern aus. Im Modus nur mit Bildern zeigen kleine Zeichnungen die Hauptzutaten, der Lautsprecher-Knopf liest das Gericht vor.
 
 Keine medizinische Beratung. Kostform und IDDSI-Stufe mit Logopädie bzw. Ärztin abstimmen.
 
