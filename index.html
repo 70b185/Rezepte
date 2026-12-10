@@ -128,6 +128,7 @@ textarea{min-height:120px;resize:vertical}
 .ad p{margin:2px 0 0}
 .nwwrap{overflow-x:auto;max-width:900px;border:1.5px solid var(--line2);border-radius:var(--r);background:var(--card)}.nw{border-collapse:collapse;width:100%;font-size:16px}.nw th,.nw td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.nw tbody tr:last-child>*{border-bottom:0}.nw th:first-child{text-align:left;white-space:normal;font-weight:700}.nw thead th{position:sticky;top:0;background:var(--car2);border-bottom:1.5px solid var(--line2);font-size:15px;font-weight:800;vertical-align:bottom}.nw small{font-size:13px;font-weight:600;color:var(--mut)}.nw tbody tr:nth-child(even)>*{background:var(--bg)}.nw td{font-variant-numeric:tabular-nums}
 .src{margin-top:var(--s4);font-size:14px;color:var(--mut)}
+.tipp{font-size:14px;color:var(--mut);border-left:4px solid var(--line,#d8d2c0);padding:4px 0 4px 12px;margin-top:8px}
 .warn{font-size:14px;color:var(--mut);border-left:4px solid var(--car);padding:4px 0 4px 12px;margin-top:var(--s4)}
 .ck{display:flex;align-items:center;gap:var(--s2);min-height:32px}
 .ck input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--car)}
@@ -295,6 +296,7 @@ textarea{min-height:120px;resize:vertical}
       <ul>
         <li><b>Konsistenz:</b> Stufen und Namen nach dem IDDSI-Rahmenwerk. „7 leicht zu kauen“ ist normale, aber weiche Kost ohne Größenvorgabe.</li>
         <li><b>Leicht verdaulich:</b> „angepasste Vollkost“ nach dem Leitfaden Ernährungstherapie in Klinik und Praxis (LEKuP 2019), früher leichte Vollkost oder Schonkost. Grundsatz: weglassen, was die Person nicht verträgt. Hier heißt das mild gewürzt, schonend gegart, nichts stark Blähendes oder sehr Fettes.</li>
+        <li><b>Hinweise „Geht auch mit Vollkorn“ und „Sparsam salzen“:</b> Die Österreichischen Ernährungsempfehlungen raten, bei Getreide Vollkorn zu bevorzugen und mit Salz sparsam umzugehen (höchstens 6 g am Tag). Die Rezeptkiste zeigt die Hinweise bei Rezepten mit hellen Nudeln, Reis oder Brot und bei Rezepten mit salzigen Zutaten. Es sind Anregungen, keine Vorschriften.</li>
         <li><b>Diabetes:</b> Laut LEKuP gibt es keine eigene Diabeteskost mehr, jede ausgewogene Kost ist geeignet. Darum zeigt die Rezeptkiste die Kohlenhydrate pro Portion und den Filter „Ohne Zuckerzusatz“.</li>
         <li><b>Energie- und eiweißreich:</b> für Menschen, die zu wenig essen oder abnehmen. Der LEKuP nennt bei Mangelernährung 30 bis 35 kcal und 1,2 bis 1,5 g Eiweiß pro kg Körpergewicht am Tag. Der Filter zeigt Rezepte, die energiereich sind und mindestens 15 % der Energie aus Eiweiß liefern (eigene Ableitung aus diesen Zahlen).</li>
         <li><b>Ohne:</b> die 14 Hauptallergene nach EU-Verordnung 1169/2011 mit den in Österreich üblichen Buchstabencodes. Die Filterleiste zeigt zuerst nur die Allergene, die in den Rezepten vorkommen.</li>
@@ -352,6 +354,13 @@ const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>
 const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 /* Nährwerte je 100 g: kcal, Eiweiß, Fett, Zucker; Gramm je Stück/Bund/Scheibe. Gerundete Richtwerte nach USDA FoodData Central (gemeinfrei). */
 const NUT=[];
+/* Hinweise nach den Österreichischen Ernährungsempfehlungen: Vollkorn bevorzugen, mit Salz sparsam umgehen. Werden aus den Zutaten abgeleitet. */
+const HELL=/^(nudeln|suppennudeln|lasagne|reis\b|couscous|bulgur|toastbrot|weißbrot|fladenbrot|tortilla-wraps|semmel, frisch)/i,SALZIG=/suppe\b|suppenwürfel|sojasauce|speck|schinken|wurst|würstel|käse|feta|parmesan|mozzarella|sardellen|kapern|oliven\b|essiggurkerl|räucher|fischstäbchen/i;
+const STARK=/sojasauce|speck|schinken|wurst|würstel|feta|schafkäse|sardellen|räucher|fischstäbchen/i;
+function tipps(r){const n=r.z.filter(z=>z[0]||z[1]==='Prise').map(z=>z[2]),t=[],h=n.find(x=>HELL.test(x)&&!/vollkorn|natur/i.test(x)&&!/^erdäpfel/i.test(x));
+  if(h)t.push('<b>Geht auch mit Vollkorn:</b> '+(/reis/i.test(h)?'Naturreis':/brot|semmel|wrap/i.test(h)?'Vollkornbrot oder Vollkornwraps':/couscous|bulgur/i.test(h)?'Vollkorn-Couscous oder Vollkorn-Bulgur':'Vollkornnudeln')+' bringen mehr Ballaststoffe und sättigen länger. Sie brauchen etwas länger, bis sie weich sind.');
+  const sz=n.filter(x=>SALZIG.test(x)&&!/frischkäse|topfen/i.test(x));if(sz.length>1||sz.some(x=>STARK.test(x)))t.push('<b>Sparsam salzen:</b> Suppe, Speck, Schinken, Käse oder Sojasauce bringen schon Salz mit. Erst am Schluss kosten, Kräuter und Gewürze geben auch Geschmack.');
+  return t}
 async function daten(){
   const hol=async f=>{const a=await fetch(f,{cache:'no-cache'});if(!a.ok)throw new Error(f+' '+a.status);return a.json()};
   const [dr,dn]=await Promise.all([hol('rezepte.json'),hol('naehrwerte.json')]);
@@ -1074,7 +1083,7 @@ function detail(go){
   ${S.edit?`<p class="have">Mengen für 3 Standardportionen ändern, 0 nimmt eine Zutat heraus. Nährwerte und Filter rechnen sofort mit. Gespeichert wird in diesem Browser.</p><ul class="zt">${r.z.map((z,i)=>`<li style="grid-template-columns:6.5em minmax(0,1fr) auto;align-items:center"><span class="q"><input type="number" min="0" step="any" value="${z[0]}" data-qi="${i}" aria-label="Menge ${esc(z[2])}" style="min-height:38px;padding:4px 8px;text-align:right"></span><span${z[0]?'':' style="text-decoration:line-through;color:var(--mut)"'}>${esc(z[1])} ${esc(z[2])}</span><button class="btn small" data-zero="${i}" aria-label="${esc(z[2])} herausnehmen">✕</button></li>`).join('')}</ul>
   <div style="display:grid;grid-template-columns:minmax(0,1fr) 6em auto;gap:6px;margin-top:10px"><select id="addz" aria-label="Zutat hinzufügen">${NUT.filter(x=>x[1]>0&&!x[5]).map(x=>`<option>${esc(x[0][0].toUpperCase()+x[0].slice(1))}</option>`).join('')}</select><input id="addq" type="number" min="1" value="50" aria-label="Gramm"><button class="btn small" data-addz>+ g</button></div>`
   :`<ul class="zt">${r.z.filter(z=>z[0]||z[1]==='Prise').map(z=>`<li><span class="q">${esc(fmt(z[0]*f,z[1]))}</span><span>${esc(z[2])}</span></li>`).join('')}</ul>`}</div>
-  <div><h3 class="sub" style="margin-top:0">Zubereitung</h3><ol>${r.s.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${r.note?`<p class="warn">${esc(r.note)}</p>`:''}</div></div>
+  <div><h3 class="sub" style="margin-top:0">Zubereitung</h3><ol>${r.s.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${r.note?`<p class="warn">${esc(r.note)}</p>`:''}${tipps(r).map(t=>`<p class="tipp">${t}</p>`).join('')}</div></div>
   <div class="nut"><div><b>${kc(n.k)} kcal</b><span>Energie</span></div><div><b>${gr(n.p)} g</b><span>Eiweiß</span></div><div><b>${gr(n.f)} g</b><span>Fett</span></div><div><b>${gr(n.c)} g</b><span>Kohlenhydrate</span></div><div><b>${gr(n.z)} g</b><span>davon Zucker</span></div></div>
   <p class="have" style="margin:8px 0 0">Pro Standardportion (ein Drittel des Rezepts, etwa ${kc(n.w)} g), ca.-Werte.${n.miss.length?' Ohne: '+esc(n.miss.join(', '))+'.':''}${need?` Bei ${esc(NEED[need].split(' (')[0])} am Tag sind für ${esc(kl(r.k))} etwa ${Math.round(tg/10)*10} kcal sinnvoll, also <b>etwa ${String(fac).replace('.',',')} Standardportionen</b> pro Person.`:''}</p>
   <h3 class="sub">${S.f.lv.length?'So geht es in den gewählten Konsistenzen':'Konsistenzstufen'}</h3><div class="adapt">${lvs.map(st=>{const lv=lvFor(r,st);return `<div class="ad">${dot(st)}<div><b>${esc(IDD[st][0])}</b>${lv!=null&&lv!==st?` · zubereitet als ${lvn(lv)} ${esc(IDD[lv][0])}`:''}<p>${lv==null?'<span style="color:var(--no)">In dieser Konsistenz nicht möglich.</span>':esc(r.l[lv])}</p></div></div>`}).join('')}</div>
