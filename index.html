@@ -434,7 +434,7 @@ const DRINK={0:'Dünnflüssig',1:'Leicht dickflüssig',2:'Mäßig dickflüssig',
 /* Rezeptfelder bleiben: d = Eigenschaften (vegetarisch, vegan, laktosefrei, schonkost), a = enthält (Allergene, schwein).
    Alte Einträge wie glutenfrei oder diabetes in d werden nicht mehr gebraucht und einfach übergangen. */
 const WAY={vegetarisch:['Vegetarisch',r=>r.d.includes('vegetarisch')||r.d.includes('vegan')],vegan:['Vegan',r=>r.d.includes('vegan')],ohneschwein:['Ohne Schweinefleisch',r=>!r.a.includes('schwein')]};
-const SWEET=/zucker|honig|sirup|marmelade|konfitüre|gelee|schokolade|nougat|kakaogetränk|kompott|pudding|biskotten|keks/,added=r=>r.z.some(z=>z[0]>0&&SWEET.test(z[2].toLowerCase())&&!/ohne zucker/i.test(z[2]));
+const SWEET=/zucker|honig|sirup|dicksaft|marmelade|konfitüre|gelee|schokolade|nougat|kakaogetränk|kompott|pudding|biskotten|keks/,added=r=>r.z.some(z=>z[0]>0&&SWEET.test(z[2].toLowerCase())&&!/ohne zucker|xylit/i.test(z[2]));
 const KOST={schonkost:['Leicht verdaulich','angepasste Vollkost, früher leichte Vollkost oder Schonkost',r=>r.d.includes('schonkost')],ozz:['Ohne Zuckerzusatz','keine gezuckerte Zutat; natürlicher Zucker aus Obst und Milch bleibt',r=>!added(r)],eer:['Energie- und eiweißreich','für Menschen, die zu wenig essen: energiereich und mindestens 15 % der Energie aus Eiweiß',(r,n)=>NF.kraeftig[2](n,r)&&n.k>0&&n.p*4/n.k>=.15]};
 const DK={...WAY,...KOST},DTAG={vegetarisch:'Vegetarisch',vegan:'Vegan',laktosefrei:'Laktosefrei',schonkost:'Leicht verdaulich'};
 /* Die 14 Hauptallergene nach EU-Verordnung 1169/2011, Anhang II, mit den österreichischen Buchstabencodes. Laktose ist kein eigenes Allergen (Code G), nur ein Filter. */

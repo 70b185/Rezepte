@@ -1,7 +1,7 @@
 /* Rezeptkiste: Knopf „Alternativen“ in der Einkaufsliste. Eigene Texte (CC0).
    Eine Regel gilt für alle Zutaten, deren Name zum Muster „re“ passt. Jede Alternative hat:
    n = Name, z = Name auf der Liste und für die Nährwerte (sonst n), d = Abteilung im Laden (sonst wie das Original),
-   f = Mengenfaktor bei gleicher Einheit (0.8 = 80 %), je = [Menge, Einheit] pro Stück,
+   f = Mengenfaktor bei gleicher Einheit (0.8 = 80 %), np = Menge nach Packung (keine feste Menge), je = [Menge, Einheit] pro Stück,
    wie = Wofür und wie es klappt, neu = Was sich an Kennzeichnung und Nährwerten ändert, q = Quellen.
    Mengen sind Richtwerte. Die Nährwert-Angaben stammen aus naehrwerte.json. */
 (()=>{
@@ -9,6 +9,9 @@ const Q={
   vz:['Verbraucherzentrale: Backzutaten einfach ersetzen','https://www.verbraucherzentrale.de/wissen/lebensmittel/lebensmittelproduktion/eier-mehl-zucker-butter-backzutaten-einfach-ersetzen-12366'],
   lwg:['Bayerische Landesanstalt für Weinbau und Gartenbau: Honigverwendung in der Küche','https://www.lwg.bayern.de/mam/cms06/bienen/dateien/honigverwendung_in_der_kueche.pdf'],
   lk:['Landwirtschaftskammer Salzburg: Kochen und Backen mit Honig','https://sbg.lko.at/tipps-rund-ums-kochen-und-backen-mit-honig+2400+3727561'],
+  vzs:['Verbraucherzentrale: Alternative Süßmacher','https://www.verbraucherzentrale.de/wissen/lebensmittel/schlankheitsmittel-und-diaeten/kokosblueten-birkenzucker-stevia-co-alternative-suessmacher-im-trend-13370'],
+  vzh:['Verbraucherzentrale Hamburg: Statt Zucker natürlich süßen?','https://www.vzhh.de/themen/lebensmittel-ernaehrung/zucker/statt-zucker-natuerlich-suessen-kokosbluete-birke-stevia-roter-banane-agave-co'],
+  vzst:['Verbraucherzentrale: Stevia','https://www.verbraucherzentrale.de/wissen/lebensmittel/gesund-ernaehren/stevia-zuckerfreie-suesse-mit-fraglichem-natuerlichem-image-51999'],
   ages:['AGES: Pflanzliche Milchalternativen','https://www.ages.at/mensch/ernaehrung-lebensmittel/lebensmittelinformationen/pflanzliche-milchalternativen'],
   nw:['Nährwerttabelle der Rezeptkiste','#naehrwerte'],
   kp:['Küchenpraxis, eigene Einschätzung','']
@@ -22,10 +25,18 @@ const R=[
   {n:'Margarine',f:1,wie:'Geht in den meisten Rezepten genauso wie Butter, auch im Mürbteig und aufs Brot.',neu:'Meist ohne Milch und vegan, aber nicht immer. Bitte die Zutatenliste auf der Packung lesen. Fett und Energie ähnlich wie Butter.',q:['vz']}]},
  {re:/^(zucker(?!rübe|schote)|staubzucker)/i,alt:[
   {n:'Honig',f:.8,wie:'Etwas weniger nehmen, weil heller Honig süßer schmeckt. Im Teig die Flüssigkeit etwas verringern. Honiggebäck wird schneller braun: weniger heiß und dafür etwas länger backen. Für Glasur und Karamell nicht geeignet.',neu:'Nicht mehr vegan. Honig ist auch Zucker (rund 80 %): für „Ohne Zuckerzusatz“ und bei Diabetes bringt der Tausch nichts. Etwas weniger Energie, weil Honig Wasser enthält.',q:['lwg','lk','nw']},
-  {n:'Weniger Zucker',z:'Zucker',f:.67,wie:'Die meisten Rezepte gelingen auch mit bis zu einem Drittel weniger Zucker.',neu:'Weniger Zucker und Energie, alles andere bleibt gleich.',q:['vz']}]},
+  {n:'Weniger Zucker',z:'Zucker',f:.67,wie:'Die meisten Rezepte gelingen auch mit bis zu einem Drittel weniger Zucker.',neu:'Weniger Zucker und Energie, alles andere bleibt gleich.',q:['vz']},
+  {n:'Birkenzucker (Xylit)',f:1,wie:'Schmeckt und süßt fast wie Zucker, gleich viel nehmen. Für Germteig nicht geeignet, weil die Germ ihn nicht verwerten kann.',neu:'Kein Zucker und nur gut halb so viel Energie, kaum Wirkung auf den Blutzucker. Größere Mengen können Blähungen und Durchfall machen, deshalb sparsam verwenden. Achtung: für Hunde giftig, Reste und Gebäck sicher wegräumen.',q:['vzs','vzh','kp']},
+  {n:'Erythrit',f:1.3,wie:'Süßt etwas schwächer als Zucker, daher etwas mehr nehmen (Angabe auf der Packung beachten). Kann beim Abkühlen auskristallisieren und leicht kühl schmecken.',neu:'Kein Zucker und praktisch keine Energie, kaum Wirkung auf den Blutzucker. Sehr große Mengen können Blähungen und Durchfall machen, es ist aber verträglicher als Birkenzucker.',q:['vzs','vzh','kp']},
+  {n:'Stevia-Streusüße',z:'Stevia-Streusüße (Menge nach Packung)',np:1,wie:'Zum Süßen von Tee, Joghurt, Kompott und Cremen. Die Menge steht auf der Packung, weil Stevia 200- bis 400-mal süßer ist als Zucker. Zum Backen kaum geeignet: dem Teig fehlt die Masse des Zuckers. Leichter Beigeschmack nach Lakritze.',neu:'Kein Zucker. Stevia selbst liefert keine Energie, Streusüße enthält aber oft Füllstoffe wie Erythrit oder Maltodextrin. In der Rezeptkiste wird dafür keine Energie gerechnet.',q:['vzs','vzh','vzst']},
+  {n:'Agavendicksaft',f:.75,d:'Vorrat',wie:'Süßer als Zucker, etwa drei Viertel der Menge reichen. Im Teig die Flüssigkeit etwas verringern. Gut für Müsli, Joghurt und Marinaden.',neu:'Bleibt vegan. Ist auch Zucker (rund 300 kcal je 100 g) mit sehr viel Fruchtzucker: bei Fruktose-Unverträglichkeit nicht geeignet, für „Ohne Zuckerzusatz“ bringt der Tausch nichts.',q:['vzs','vzh']},
+  {n:'Ahornsirup',f:1,d:'Vorrat',wie:'Süßt etwas schwächer als Zucker (60 bis 70 %), schmeckt nach Karamell. Im Teig die Flüssigkeit etwas verringern.',neu:'Bleibt vegan. Ist auch Zucker, mit etwas weniger Energie.',q:['vzs','vzh']},
+  {n:'Kokosblütenzucker',f:1,wie:'Wie Zucker verwenden, schmeckt nach Karamell. Löst sich im Rührteig etwas schlechter.',neu:'Ist Zucker mit fast gleich viel Energie und wirkt auf den Blutzucker ähnlich. Bei Diabetes kein Vorteil.',q:['vzs','vzh']},
+  {n:'Dattelsirup',f:.8,d:'Vorrat',wie:'Süßer als Zucker: 80 g ersetzen 100 g Zucker. Schmeckt fruchtig nach Karamell und färbt dunkel. Im Teig die Flüssigkeit etwas verringern.',neu:'Bleibt vegan. Ist auch Zucker mit viel Fruchtzucker, etwas weniger Energie.',q:['vzs','vzh']}]},
  {re:/^honig/i,alt:[
   {n:'Zucker',f:1,wie:'Gleich viel oder etwas mehr nehmen. Im Teig einen kleinen Schluck Flüssigkeit ergänzen.',neu:'Damit vegan möglich. Zucker und Energie bleiben ähnlich.',q:['lwg','nw']},
-  {n:'Ahornsirup',f:1,wie:'Flüssig wie Honig, gut für Müsli, Joghurt und Marinaden. Schmeckt leicht nach Karamell.',neu:'Damit vegan möglich. Bleibt Zucker.',q:['vz','kp']}]},
+  {n:'Ahornsirup',f:1,wie:'Flüssig wie Honig, gut für Müsli, Joghurt und Marinaden. Schmeckt leicht nach Karamell.',neu:'Damit vegan möglich. Bleibt Zucker.',q:['vz','kp']},
+  {n:'Agavendicksaft',f:1,wie:'Flüssig wie Honig und ähnlich süß, schmeckt neutral.',neu:'Damit vegan möglich. Bleibt Zucker, mit sehr viel Fruchtzucker.',q:['vzs','kp']}]},
  {re:/^eier?$/i,alt:[
   {n:'Apfelmus',z:'Apfelmus ohne Zucker',d:'Vorrat',je:[60,'g'],wie:'Nur für süße Teige (Kuchen, Muffins, Palatschinken). Nicht für Eierspeis, Knödel oder Panier.',neu:'Ohne Ei: das Allergen Ei fällt weg, mit Pflanzendrink auch vegan. Weniger Eiweiß und Fett, etwas mehr Zucker.',q:['vz','nw']},
   {n:'Banane, zerdrückt',z:'Banane',d:'Gemüse & Obst',je:[.5,'Stk'],wie:'Nur für süße Teige. Schmeckt nach Banane.',neu:'Ohne Ei: das Allergen Ei fällt weg. Weniger Eiweiß und Fett, mehr Zucker.',q:['vz','nw']},
@@ -57,13 +68,14 @@ const regel=n=>R.find(r=>r.re.test(n));
 const zahl=(v,u)=>{if(/^(g|ml)$/.test(u))v=v>=100?Math.round(v/10)*10:Math.round(v/5)*5||Math.round(v);else v=Math.round(v*2)/2||.5;return String(v).replace('.',',')+' '+u};
 /* Rechnet Menge und Einheit um. Gibt null zurück, wenn der Tausch bei dieser Einheit nicht geht (z. B. Prise). */
 function um(a,q,u){
+  if(a.np)return [0,'Prise'];
   if(a.je)return u==='Stk'?[a.je[0]*q,a.je[1]]:null;
   if(a.f&&u!=='Stk'&&u!=='Prise')return [a.f*q,u];
   return null;
 }
 function menge(a,e){
   if(!e.q)return '';const m=um(a,e.q,e.u);
-  return !m?'':a.f===1?'gleich viel':'ca. '+zahl(m[0],m[1]);
+  return !m?'':a.np?'nach Packung':a.f===1?'gleich viel':'ca. '+zahl(m[0],m[1]);
 }
 /* Ersetzt eine Rezeptzutat [Menge, Einheit, Name, Abteilung], wenn für sie eine Alternative gewählt ist.
    Die getauschte Zeile merkt sich hinten das Original und die Nummer der Alternative: [.., Name, Menge, Einheit, Nummer]. */

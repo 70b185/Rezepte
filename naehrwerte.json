@@ -2,6 +2,12 @@
 "format": 1,
 "hinweis": "Richtwerte je 100 g, gerundet nach USDA FoodData Central. Eine Zutat gehört zum ersten Eintrag, mit dessen name ihr kleingeschriebener Name beginnt. Die Reihenfolge zählt also: genauere Namen stehen vor allgemeinen. grammJeStueck gilt für Stück, Bund, Scheibe und Ähnliches.",
 "naehrwerte": [
+  { "name": "birkenzucker", "kcal": 240, "eiweiss": 0, "fett": 0, "zucker": 0 },
+  { "name": "erythrit", "kcal": 0, "eiweiss": 0, "fett": 0, "zucker": 0 },
+  { "name": "stevia", "kcal": 0, "eiweiss": 0, "fett": 0, "zucker": 0 },
+  { "name": "agavendicksaft", "kcal": 300, "eiweiss": 0.1, "fett": 0.1, "zucker": 70 },
+  { "name": "kokosblütenzucker", "kcal": 390, "eiweiss": 1, "fett": 0.5, "zucker": 90 },
+  { "name": "dattelsirup", "kcal": 310, "eiweiss": 1, "fett": 0.1, "zucker": 65 },
   { "name": "margarine", "kcal": 720, "eiweiss": 0.2, "fett": 80, "zucker": 0.5 },
   { "name": "ahornsirup", "kcal": 260, "eiweiss": 0, "fett": 0.1, "zucker": 60 },
   { "name": "sojadrink", "kcal": 33, "eiweiss": 3.3, "fett": 1.8, "zucker": 0.5 },
