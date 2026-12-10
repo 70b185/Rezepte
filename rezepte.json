@@ -1559,8 +1559,9 @@
     "portionen": 3,
     "zutaten": [
       { "menge": 300, "einheit": "g", "name": "Rindfleisch (Schulter)", "abteilung": "Fleisch & Fisch" },
-      { "menge": 1100, "einheit": "g", "name": "Erdäpfel, speckig", "abteilung": "Gemüse & Obst" },
+      { "menge": 900, "einheit": "g", "name": "Erdäpfel, speckig", "abteilung": "Gemüse & Obst" },
       { "menge": 50, "einheit": "g", "name": "Wurzelwerk, gemischt", "abteilung": "Gemüse & Obst" },
+      { "menge": 450, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
       { "menge": 1100, "einheit": "ml", "name": "Wasser", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "EL", "name": "Petersilie, gehackt", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "Prise", "name": "Salz", "abteilung": "Vorrat" }
@@ -1568,18 +1569,18 @@
     "schritte": [
       "Fleisch in kochendes Salzwasser legen und 30 Minuten leise kochen, abschäumen.",
       "Wurzelwerk dazugeben und weitere 30 Minuten kochen.",
-      "Erdäpfel schälen, in Stücke schneiden und mit der Petersilie dazugeben. Noch 30 Minuten kochen, bis alles weich ist.",
-      "Fleisch in Scheiben schneiden und mit Erdäpfeln und etwas Suppe anrichten."
+      "Erdäpfel schälen und in Stücke schneiden, Karotten in Scheiben schneiden. Alles mit der Petersilie dazugeben und noch 30 Minuten kochen, bis alles weich ist.",
+      "Fleisch in Scheiben schneiden und mit Erdäpfeln, Gemüse und etwas Suppe anrichten."
     ],
     "eigenschaften": ["laktosefrei","schonkost"],
     "enthaelt": ["sellerie"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Fleisch und Erdäpfel in Stücke von höchstens 1,5 cm schneiden, ohne dünne Suppe anrichten.",
-      "5": "Fleisch fein hacken, Erdäpfel zerdrücken und mit wenig Suppe binden.",
-      "4": "Fleisch mit etwas Suppe glatt pürieren, Erdäpfel als glattes Püree. Getrennt anrichten."
+      "6": "Fleisch, Erdäpfel und Gemüse in Stücke von höchstens 1,5 cm schneiden, ohne dünne Suppe anrichten.",
+      "5": "Fleisch fein hacken, Erdäpfel und Gemüse zerdrücken und mit wenig Suppe binden.",
+      "4": "Fleisch mit etwas Suppe glatt pürieren, Erdäpfel und Gemüse als glattes Püree. Getrennt anrichten."
     },
-    "hinweis": null,
+    "hinweis": "Die Karotten kochen mit, so ist das Gemüse gleich dabei.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Rindfleisch mit Bruehkartoffeln“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
   },
@@ -1658,23 +1659,26 @@
       { "menge": 25, "einheit": "g", "name": "Sellerie (Knolle)", "abteilung": "Gemüse & Obst" },
       { "menge": 190, "einheit": "g", "name": "Reis", "abteilung": "Vorrat" },
       { "menge": 750, "einheit": "ml", "name": "Wasser", "abteilung": "Vorrat" },
+      { "menge": 450, "einheit": "g", "name": "Fisolen", "abteilung": "Tiefkühl" },
+      { "menge": 1, "einheit": "TL", "name": "Rapsöl", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Salz, Pfeffer", "abteilung": "Vorrat" }
     ],
     "schritte": [
       "Fleisch in 2 cm große Würfel schneiden und mit der gewürfelten Zwiebel im Öl goldgelb braten, würzen.",
       "Sellerie fein würfeln und mit Reis und Wasser dazugeben.",
       "Zugedeckt etwa 30 Minuten weich kochen, bis der Reis das Wasser aufgenommen hat.",
-      "Vor dem Anrichten noch einmal abschmecken."
+      "Vor dem Anrichten noch einmal abschmecken.",
+      "Fisolen in Salzwasser 10 Minuten weich kochen, abgießen und im Öl schwenken."
     ],
     "eigenschaften": ["laktosefrei"],
     "enthaelt": ["sellerie"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Mit 900 ml Wasser als weichen, feuchten Reis kochen, Fleisch in Stücke von höchstens 1,5 cm.",
-      "5": "Fleisch fein hacken, Reis breiig kochen und alles feucht halten.",
-      "4": "Mit etwas Suppe glatt pürieren."
+      "6": "Mit 900 ml Wasser als weichen, feuchten Reis kochen, Fleisch in Stücke von höchstens 1,5 cm. Fisolen sehr weich kochen und in kurze Stücke schneiden.",
+      "5": "Fleisch fein hacken, Reis breiig kochen und alles feucht halten. Fisolen fein hacken oder zerdrücken.",
+      "4": "Mit etwas Suppe glatt pürieren. Fisolen glatt pürieren und durch ein Sieb streichen."
     },
-    "hinweis": "Die Vorlage nimmt Hammelfleisch und nur 100 g davon für diese Menge.",
+    "hinweis": "Die Fisolen gehören als Gemüse dazu. Die Vorlage nimmt Hammelfleisch und nur 100 g davon für diese Menge.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Hammelfleisch, geschnitten, mit Reis“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
   },
@@ -1787,23 +1791,27 @@
       { "menge": 60, "einheit": "g", "name": "Weizenmehl, glatt", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Bund", "name": "Petersilie", "abteilung": "Gemüse & Obst" },
       { "menge": 1100, "einheit": "ml", "name": "Wasser", "abteilung": "Vorrat" },
+      { "menge": 450, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
+      { "menge": 1, "einheit": "TL", "name": "Rapsöl", "abteilung": "Vorrat" },
+      { "menge": 1, "einheit": "EL", "name": "Petersilie, gehackt", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "Prise", "name": "Salz, Pfeffer", "abteilung": "Vorrat" }
     ],
     "schritte": [
       "Wurzelwerk klein schneiden und im Salzwasser weich kochen.",
       "Fisch in Stücke teilen, auf Gräten prüfen und im Sud 8 Minuten garziehen lassen. Herausheben und warm stellen.",
       "Zwiebel fein würfeln und in Butter anschwitzen, Mehl dazugeben und mit etwa 600 ml Sud zu einer sämigen Sauce verkochen.",
-      "Mit gehackter Petersilie und Pfeffer würzen und über den Fisch geben."
+      "Mit gehackter Petersilie und Pfeffer würzen und über den Fisch geben.",
+      "Für das Gemüse Karotten schälen, in dünne Scheiben schneiden und mit einem Schuss Wasser und dem Öl zugedeckt 10 Minuten weich dünsten. Leicht salzen und mit Petersilie bestreuen."
     ],
     "eigenschaften": [],
     "enthaelt": ["fisch","milch","gluten","sellerie"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Fisch in Stücke von höchstens 1,5 cm teilen, Petersilie sehr fein hacken.",
-      "5": "Fisch fein zerdrücken und mit Sauce binden. Ohne Petersilie.",
-      "4": "Fisch mit Sauce glatt pürieren. Ohne Petersilie."
+      "6": "Fisch in Stücke von höchstens 1,5 cm teilen, Petersilie sehr fein hacken. Karotten sehr weich dünsten und klein schneiden.",
+      "5": "Fisch fein zerdrücken und mit Sauce binden. Ohne Petersilie. Karotten fein zerdrücken, ohne Petersilie.",
+      "4": "Fisch mit Sauce glatt pürieren. Ohne Petersilie. Karotten glatt pürieren, ohne Petersilie."
     },
-    "hinweis": null,
+    "hinweis": "Mit Karottengemüse; dazu passen Erdäpfel oder Reis.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Fisch, grüner“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
   },
@@ -3281,22 +3289,26 @@
       { "menge": 5, "einheit": "Stk", "name": "Eier", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "Stk", "name": "Zwiebel", "abteilung": "Gemüse & Obst" },
       { "menge": 3, "einheit": "EL", "name": "Olivenöl", "abteilung": "Vorrat" },
+      { "menge": 450, "einheit": "g", "name": "Paradeiser", "abteilung": "Gemüse & Obst" },
+      { "menge": 1, "einheit": "EL", "name": "Olivenöl", "abteilung": "Vorrat" },
+      { "menge": 1, "einheit": "TL", "name": "Apfelessig", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Salz", "abteilung": "Vorrat" }
     ],
     "schritte": [
       "Erdäpfel schälen und in dünne Scheiben schneiden, Zwiebel fein würfeln.",
       "Beides im Öl in einer beschichteten Pfanne zugedeckt bei mittlerer Hitze 15 Minuten weich dünsten, nicht bräunen.",
       "Eier mit Salz verquirlen, Erdäpfel untermischen und zurück in die Pfanne geben.",
-      "Bei kleiner Hitze zugedeckt 8 Minuten stocken lassen, mit Hilfe eines Tellers wenden und weitere 4 Minuten backen."
+      "Bei kleiner Hitze zugedeckt 8 Minuten stocken lassen, mit Hilfe eines Tellers wenden und weitere 4 Minuten backen.",
+      "Für den Paradeisersalat die Paradeiser in Scheiben schneiden und mit Öl, Essig und einer Prise Salz marinieren."
     ],
     "eigenschaften": ["vegetarisch","laktosefrei"],
     "enthaelt": ["ei"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Nur hell backen, ohne braune Kruste. In Stücke von höchstens 1,5 cm schneiden.",
-      "5": "Hell backen und mit der Gabel fein zerdrücken, mit etwas Sauce oder Joghurt feucht halten."
+      "6": "Nur hell backen, ohne braune Kruste. In Stücke von höchstens 1,5 cm schneiden. Paradeiser häuten, entkernen und klein würfeln.",
+      "5": "Hell backen und mit der Gabel fein zerdrücken, mit etwas Sauce oder Joghurt feucht halten. Paradeiser häuten, entkernen und fein hacken."
     },
-    "hinweis": "Schmeckt warm und kalt. Dazu passt Paradeisersalat.",
+    "hinweis": "Schmeckt warm und kalt, der Paradeisersalat gehört dazu.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
@@ -4107,6 +4119,7 @@
       { "menge": 1, "einheit": "EL", "name": "Zitronensaft", "abteilung": "Vorrat" },
       { "menge": 360, "einheit": "g", "name": "Lachsfilet", "abteilung": "Fleisch & Fisch" },
       { "menge": 1, "einheit": "TL", "name": "Rapsöl", "abteilung": "Vorrat" },
+      { "menge": 450, "einheit": "g", "name": "Brokkoli", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "Prise", "name": "Knoblauchpulver", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Pfeffer", "abteilung": "Vorrat" }
     ],
@@ -4115,17 +4128,18 @@
       "Sauerrahm, Dille, fein geschnittene Jungzwiebel, Senf und Zitronensaft verrühren.",
       "Ein Blech dünn mit Öl bestreichen, den Lachs mit der Hautseite nach unten darauflegen und mit Knoblauchpulver und Pfeffer würzen.",
       "Die Sauce auf dem Fisch verteilen.",
-      "Etwa 20 Minuten backen, bis der Fisch innen nicht mehr glasig ist und leicht zerfällt."
+      "Etwa 20 Minuten backen, bis der Fisch innen nicht mehr glasig ist und leicht zerfällt.",
+      "Brokkoli in kleine Röschen teilen und über Dampf oder in wenig Salzwasser 6 bis 8 Minuten weich garen."
     ],
     "eigenschaften": [],
     "enthaelt": ["fisch","milch","senf"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Ohne Haut. Fisch zerteilen und auf Gräten prüfen.",
-      "5": "Ohne Haut. Fisch fein zerdrücken und mit der Sauce mischen.",
-      "4": "Ohne Haut. Fisch mit Sauce und etwas Suppe glatt pürieren."
+      "6": "Ohne Haut. Fisch zerteilen und auf Gräten prüfen. Brokkoli sehr weich garen, nur die Röschen ohne harte Stiele.",
+      "5": "Ohne Haut. Fisch fein zerdrücken und mit der Sauce mischen. Brokkoliröschen fein zerdrücken.",
+      "4": "Ohne Haut. Fisch mit Sauce und etwas Suppe glatt pürieren. Brokkoli glatt pürieren und durch ein Sieb streichen."
     },
-    "hinweis": "Die Vorlage nimmt fettfreien Sauerrahm, mit Naturjoghurt wird es leichter. Dazu passen Erdäpfel und gedämpftes Gemüse.",
+    "hinweis": "Die Vorlage nimmt fettfreien Sauerrahm, mit Naturjoghurt wird es leichter. Der Brokkoli gehört dazu, außerdem passen Erdäpfel.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "freie-quelle", "text": "Nach „Baked Salmon Dijon“, National Heart, Lung, and Blood Institute (NHLBI) der US-Gesundheitsbehörde NIH, herzgesunde Rezepte, gemeinfrei (Public Domain). Übersetzt, auf 3 Portionen und metrische Mengen umgerechnet und an hiesige Zutaten angepasst; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/baked-salmon-dijon" }
   },
@@ -4143,6 +4157,9 @@
       { "menge": 30, "einheit": "g", "name": "Semmelbrösel", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "TL", "name": "Rapsöl", "abteilung": "Vorrat" },
       { "menge": 0.5, "einheit": "Stk", "name": "Zitrone", "abteilung": "Gemüse & Obst" },
+      { "menge": 250, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
+      { "menge": 250, "einheit": "g", "name": "Erbsen", "abteilung": "Tiefkühl" },
+      { "menge": 1, "einheit": "TL", "name": "Rapsöl", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Zwiebelpulver", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Scharfe Sauce (2 Tropfen, nach Geschmack)", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Salz", "abteilung": "Vorrat" },
@@ -4153,17 +4170,18 @@
       "Fisch mit Zitronensaft beträufeln und trocken tupfen.",
       "Buttermilch mit fein gehacktem Knoblauch und der scharfen Sauce verrühren. Brösel mit Zwiebelpulver, Salz und Pfeffer auf einem Teller mischen.",
       "Fisch kurz in die Buttermilch legen, dann beidseitig in den Bröseln wenden und kurz ruhen lassen.",
-      "In eine dünn geölte Form legen und auf mittlerer Schiene 20 Minuten backen, nicht wenden. Mit Zitronenspalten servieren."
+      "In eine dünn geölte Form legen und auf mittlerer Schiene 20 Minuten backen, nicht wenden. Mit Zitronenspalten servieren.",
+      "Für das Gemüse Karotten schälen, in dünne Scheiben schneiden und mit einem Schuss Wasser und dem Öl zugedeckt 8 Minuten dünsten. Erbsen dazugeben, 4 Minuten mitdünsten und leicht salzen."
     ],
     "eigenschaften": ["schonkost"],
     "enthaelt": ["fisch","milch","gluten"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Nur hell backen, damit die Kruste weich bleibt. Zerteilen und auf Gräten prüfen.",
-      "5": "Kruste abnehmen, Fisch fein zerdrücken und mit etwas Sauce oder Suppe binden.",
-      "4": "Fisch ohne Brösel dünsten und mit etwas Milch glatt pürieren."
+      "6": "Nur hell backen, damit die Kruste weich bleibt. Zerteilen und auf Gräten prüfen. Karotten und Erbsen sehr weich dünsten, Erbsen andrücken.",
+      "5": "Kruste abnehmen, Fisch fein zerdrücken und mit etwas Sauce oder Suppe binden. Karotten und Erbsen fein zerdrücken.",
+      "4": "Fisch ohne Brösel dünsten und mit etwas Milch glatt pürieren. Karotten und Erbsen glatt pürieren und durch ein Sieb streichen."
     },
-    "hinweis": "Knusprig ohne Frittieren und mit sehr wenig Fett. Die Vorlage nimmt wahlweise zerbröselte Cornflakes statt Brösel.",
+    "hinweis": "Knusprig ohne Frittieren und mit sehr wenig Fett. Das Erbsen-Karotten-Gemüse gehört dazu, außerdem passen Petersilerdäpfel. Die Vorlage nimmt wahlweise zerbröselte Cornflakes statt Brösel.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "freie-quelle", "text": "Nach „Baked Fish“, National Heart, Lung, and Blood Institute (NHLBI) der US-Gesundheitsbehörde NIH, herzgesunde Rezepte, gemeinfrei (Public Domain). Übersetzt, auf 3 Portionen und metrische Mengen umgerechnet und an hiesige Zutaten angepasst; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/baked-fish" }
   },
@@ -4339,23 +4357,27 @@
       { "menge": 1, "einheit": "Stk", "name": "Ei", "abteilung": "Kühlregal" },
       { "menge": 0.5, "einheit": "Stk", "name": "Zwiebel", "abteilung": "Gemüse & Obst" },
       { "menge": 2, "einheit": "EL", "name": "Ketchup", "abteilung": "Vorrat" },
-      { "menge": 1, "einheit": "TL", "name": "Rapsöl", "abteilung": "Vorrat" }
+      { "menge": 1, "einheit": "TL", "name": "Rapsöl", "abteilung": "Vorrat" },
+      { "menge": 450, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
+      { "menge": 1, "einheit": "TL", "name": "Rapsöl", "abteilung": "Vorrat" },
+      { "menge": 1, "einheit": "EL", "name": "Petersilie, gehackt", "abteilung": "Gemüse & Obst" }
     ],
     "schritte": [
       "Backrohr auf 175 °C vorheizen. Zwiebel sehr fein hacken.",
       "Faschiertes, Haferflocken, Ei, Zwiebel und Ketchup gut vermengen.",
       "In eine kleine, dünn geölte Kastenform drücken.",
-      "Etwa 25 bis 30 Minuten backen, bis der Braten innen durch ist (74 °C). In Scheiben schneiden."
+      "Etwa 25 bis 30 Minuten backen, bis der Braten innen durch ist (74 °C). In Scheiben schneiden.",
+      "Für das Gemüse Karotten schälen, in dünne Scheiben schneiden und mit einem Schuss Wasser und dem Öl zugedeckt 10 Minuten weich dünsten. Leicht salzen und mit Petersilie bestreuen."
     ],
     "eigenschaften": ["laktosefrei"],
     "enthaelt": ["gluten","ei"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "In Stücke von höchstens 1,5 cm schneiden und mit Sauce servieren.",
-      "5": "Fein zerdrücken und mit Sauce oder Suppe binden.",
-      "4": "Mit Suppe glatt pürieren."
+      "6": "In Stücke von höchstens 1,5 cm schneiden und mit Sauce servieren. Karotten sehr weich dünsten und klein schneiden.",
+      "5": "Fein zerdrücken und mit Sauce oder Suppe binden. Karotten fein zerdrücken, ohne Petersilie.",
+      "4": "Mit Suppe glatt pürieren. Karotten glatt pürieren, ohne Petersilie."
     },
-    "hinweis": "Nur fünf Zutaten, mager und eiweißreich. Dazu passen Erdäpfelpüree und Gemüse. Die Vorlage nimmt getrocknete Zwiebel.",
+    "hinweis": "Wenige Zutaten, mager und eiweißreich. Das Karottengemüse gehört dazu, außerdem passt Erdäpfelpüree. Die Vorlage nimmt getrocknete Zwiebel.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "freie-quelle", "text": "Nach „Turkey Meat Loaf“, National Heart, Lung, and Blood Institute (NHLBI) der US-Gesundheitsbehörde NIH, herzgesunde Rezepte, gemeinfrei (Public Domain). Übersetzt, auf 3 Portionen und metrische Mengen umgerechnet und an hiesige Zutaten angepasst; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.nhlbi.nih.gov/sites/default/files/publications/03-2921.pdf" }
   },
@@ -4825,6 +4847,9 @@
       { "menge": 30, "einheit": "g", "name": "Semmelbrösel", "abteilung": "Vorrat" },
       { "menge": 2, "einheit": "EL", "name": "Petersilie, gehackt", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "EL", "name": "Rapsöl", "abteilung": "Vorrat" },
+      { "menge": 250, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
+      { "menge": 250, "einheit": "g", "name": "Erbsen", "abteilung": "Tiefkühl" },
+      { "menge": 1, "einheit": "TL", "name": "Rapsöl", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Salz, Pfeffer", "abteilung": "Vorrat" }
     ],
     "schritte": [
@@ -4832,17 +4857,18 @@
       "Hirse heiß abspülen, dazugeben, mit Suppe aufgießen und zugedeckt 15 Minuten köcheln, dann 5 Minuten quellen und etwas abkühlen lassen.",
       "Käse, Ei, die Hälfte der Brösel und Petersilie untermischen, salzen und pfeffern.",
       "Mit nassen Händen neun Laibchen formen und in den restlichen Bröseln wenden.",
-      "Im Rapsöl bei mittlerer Hitze auf jeder Seite 4 Minuten goldbraun braten."
+      "Im Rapsöl bei mittlerer Hitze auf jeder Seite 4 Minuten goldbraun braten.",
+      "Für das Gemüse Karotten schälen, in dünne Scheiben schneiden und mit einem Schuss Wasser und dem Öl zugedeckt 8 Minuten dünsten. Erbsen dazugeben, 4 Minuten mitdünsten und leicht salzen."
     ],
     "eigenschaften": ["vegetarisch"],
     "enthaelt": ["milch","ei","gluten"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Ohne Bröselkruste und nur hell braten. Mit Sauce oder Joghurt servieren.",
-      "5": "Laibchen fein zerdrücken und mit Sauce binden.",
-      "4": "Hirse sehr weich kochen, die Masse mit Suppe glatt pürieren."
+      "6": "Ohne Bröselkruste und nur hell braten. Mit Sauce oder Joghurt servieren. Karotten und Erbsen sehr weich dünsten, Erbsen andrücken.",
+      "5": "Laibchen fein zerdrücken und mit Sauce binden. Karotten und Erbsen fein zerdrücken.",
+      "4": "Hirse sehr weich kochen, die Masse mit Suppe glatt pürieren. Karotten und Erbsen glatt pürieren und durch ein Sieb streichen."
     },
-    "hinweis": "Dazu passen Salat oder gedünstetes Gemüse. Hier gehört der Käse zur Bindung, ohne Käse ein zweites Ei nehmen.",
+    "hinweis": "Das Erbsen-Karotten-Gemüse gehört dazu. Hier gehört der Käse zur Bindung, ohne Käse ein zweites Ei nehmen.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "nach-vorbild", "text": "Eigenrezept der Rezeptkiste (CC0). Grundrezept, Schlüsselzutaten und Gewürze nach dem Vorbild „Hirselaibchen“ auf gesundheit.gv.at, dem Gesundheitsportal des österreichischen Gesundheitsministeriums. Mengen für 3 Portionen, Zubereitung und Text sind neu geschrieben.", "link": "https://www.gesundheit.gv.at/leben/ernaehrung/gesunde-rezepte/omelette-laibchen-vegetarisch/hirselaibchen.html" }
   },
@@ -5111,23 +5137,27 @@
       { "menge": 1, "einheit": "EL", "name": "Petersilie, gehackt", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "Stk", "name": "Knoblauchzehe", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "TL", "name": "Rapsöl", "abteilung": "Vorrat" },
+      { "menge": 450, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
+      { "menge": 1, "einheit": "TL", "name": "Rapsöl", "abteilung": "Vorrat" },
+      { "menge": 1, "einheit": "EL", "name": "Petersilie, gehackt", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "Prise", "name": "Salz, Pfeffer", "abteilung": "Vorrat" }
     ],
     "schritte": [
       "Backrohr auf 200 °C vorheizen. Erdäpfel waschen, mehrmals einstechen, dünn mit Öl einreiben und salzen.",
       "Auf dem Rost 50 Minuten backen, bis sie innen ganz weich sind.",
       "Topfen mit Joghurt, Kräutern, fein geriebenem Knoblauch, Salz und Pfeffer glatt rühren.",
-      "Erdäpfel kreuzweise einschneiden, aufdrücken und mit dem Kräutertopfen füllen."
+      "Erdäpfel kreuzweise einschneiden, aufdrücken und mit dem Kräutertopfen füllen.",
+      "Für das Gemüse Karotten schälen, in dünne Scheiben schneiden und mit einem Schuss Wasser und dem Öl zugedeckt 10 Minuten weich dünsten. Leicht salzen und mit Petersilie bestreuen."
     ],
     "eigenschaften": ["vegetarisch","schonkost"],
     "enthaelt": ["milch"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Das weiche Innere aus der Schale löffeln und mit dem Topfen servieren. Schale nicht mitessen.",
-      "5": "Erdäpfelinneres zerdrücken und mit Topfen und etwas Milch cremig mischen.",
-      "4": "Erdäpfelinneres mit Milch glatt pürieren, Kräuter sehr fein hacken oder weglassen, Topfen glatt rühren."
+      "6": "Das weiche Innere aus der Schale löffeln und mit dem Topfen servieren. Schale nicht mitessen. Karotten sehr weich dünsten und klein schneiden.",
+      "5": "Erdäpfelinneres zerdrücken und mit Topfen und etwas Milch cremig mischen. Karotten fein zerdrücken, ohne Petersilie.",
+      "4": "Erdäpfelinneres mit Milch glatt pürieren, Kräuter sehr fein hacken oder weglassen, Topfen glatt rühren. Karotten glatt pürieren, ohne Petersilie."
     },
-    "hinweis": "Einfach, günstig und mit über 20 g Eiweiß pro Portion. Ohne Käse.",
+    "hinweis": "Einfach, günstig und mit über 20 g Eiweiß pro Portion. Ohne Käse. Das Karottengemüse gehört dazu.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
@@ -7872,6 +7902,9 @@
       { "menge": 1, "einheit": "EL", "name": "Sonnenblumenöl", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "TL", "name": "Senf", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "EL", "name": "Schnittlauch, geschnitten", "abteilung": "Gemüse & Obst" },
+      { "menge": 1, "einheit": "Stk", "name": "Gurke", "abteilung": "Gemüse & Obst" },
+      { "menge": 100, "einheit": "g", "name": "Naturjoghurt", "abteilung": "Kühlregal" },
+      { "menge": 1, "einheit": "TL", "name": "Dille, gehackt", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "Prise", "name": "Salz, Pfeffer", "abteilung": "Vorrat" }
     ],
     "schritte": [
@@ -7879,17 +7912,18 @@
       "Hühnerkeulen häuten, salzen, im verquirlten Ei wenden und in den mit Paprikapulver gemischten Bröseln wälzen.",
       "Auf ein Blech mit Backpapier legen, mit Rapsöl beträufeln und 35 bis 40 Minuten goldbraun backen.",
       "Erdäpfel noch warm schälen und in Scheiben schneiden. Suppe mit fein gehackter Zwiebel, Essig und Senf aufkochen und heiß darübergießen. Öl, Salz und Pfeffer untermischen.",
-      "Salat 10 Minuten ziehen lassen, mit Schnittlauch bestreuen und zum Hendl servieren."
+      "Salat 10 Minuten ziehen lassen, mit Schnittlauch bestreuen und zum Hendl servieren.",
+      "Für den Gurkensalat die Gurke schälen, fein hobeln, leicht salzen und mit Joghurt und Dille vermischen."
     ],
-    "eigenschaften": ["laktosefrei"],
-    "enthaelt": ["gluten","ei","senf"],
+    "eigenschaften": [],
+    "enthaelt": ["gluten","ei","senf","milch"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Fleisch vom Knochen lösen und klein schneiden, ohne harte Kruste. Erdäpfelsalat weich und saftig.",
-      "5": "Fleisch ohne Panier fein hacken und mit Suppe binden, Erdäpfel zerdrücken.",
-      "4": "Fleisch ohne Panier mit Suppe glatt pürieren, Erdäpfel als glattes Püree."
+      "6": "Fleisch vom Knochen lösen und klein schneiden, ohne harte Kruste. Erdäpfelsalat weich und saftig. Gurke schälen, entkernen und fein reiben.",
+      "5": "Fleisch ohne Panier fein hacken und mit Suppe binden, Erdäpfel zerdrücken. Gurke schälen, entkernen, fein reiben und gut ausdrücken.",
+      "4": "Fleisch ohne Panier mit Suppe glatt pürieren, Erdäpfel als glattes Püree. Ohne Gurkensalat, dafür weich gedünstete, pürierte Karotten."
     },
-    "hinweis": "Backhendl ohne Frittieren. Mit Hühnerbrust geht es schneller: nur 20 Minuten backen.",
+    "hinweis": "Backhendl ohne Frittieren, mit Erdäpfel- und Gurkensalat. Mit Hühnerbrust geht es schneller: nur 20 Minuten backen. Ohne Joghurt im Gurkensalat laktosefrei.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
@@ -8433,6 +8467,9 @@
       { "menge": 2, "einheit": "EL", "name": "Senf", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "TL", "name": "Zucker", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "EL", "name": "Schnittlauch, geschnitten", "abteilung": "Gemüse & Obst" },
+      { "menge": 450, "einheit": "g", "name": "Blattspinat", "abteilung": "Tiefkühl" },
+      { "menge": 1, "einheit": "TL", "name": "Rapsöl", "abteilung": "Vorrat" },
+      { "menge": 1, "einheit": "Prise", "name": "Muskat", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Salz, Pfeffer", "abteilung": "Vorrat" }
     ],
     "schritte": [
@@ -8440,17 +8477,18 @@
       "Butter schmelzen, Mehl einrühren und hell anschwitzen.",
       "Nach und nach Suppe und Milch einrühren und 5 Minuten leise köcheln.",
       "Senf und Zucker einrühren und mit Salz und Pfeffer abschmecken.",
-      "Eier halbieren, mit Erdäpfeln und Sauce anrichten und mit Schnittlauch bestreuen."
+      "Eier halbieren, mit Erdäpfeln und Sauce anrichten und mit Schnittlauch bestreuen.",
+      "Blattspinat mit dem Öl in einem Topf auftauen, 5 Minuten dünsten, gut abtropfen lassen und mit Salz und Muskat würzen."
     ],
     "eigenschaften": ["vegetarisch"],
     "enthaelt": ["ei","milch","gluten","senf"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Eier vierteln, Erdäpfel in kleine Stücke teilen.",
-      "5": "Eier und Erdäpfel zerdrücken und mit der Sauce binden.",
-      "4": "Eier mit Sauce glatt pürieren, Erdäpfel als glattes Püree."
+      "6": "Eier vierteln, Erdäpfel in kleine Stücke teilen. Spinat fein hacken.",
+      "5": "Eier und Erdäpfel zerdrücken und mit der Sauce binden. Spinat sehr fein hacken und gut abtropfen lassen.",
+      "4": "Eier mit Sauce glatt pürieren, Erdäpfel als glattes Püree. Spinat glatt pürieren."
     },
-    "hinweis": "Einfach, günstig und mild. Mit Dijonsenf wird die Sauce kräftiger.",
+    "hinweis": "Einfach, günstig und mild, mit Blattspinat als Gemüse. Mit Dijonsenf wird die Sauce kräftiger.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
