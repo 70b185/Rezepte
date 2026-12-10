@@ -309,6 +309,7 @@ textarea{min-height:120px;resize:vertical}
       </div>
       <div>
         <div class="sect"><h2>Einkaufsliste</h2><span style="display:flex;gap:8px"><button class="btn small" data-print>Drucken</button><button class="btn small" id="scopy">Kopieren</button><button class="btn small" id="sclear">Leeren</button></span></div>
+        <form class="xadd" id="xadd" autocomplete="off"><input id="xn" type="text" maxlength="60" placeholder="Was fehlt noch? z. B. Kaffee" aria-label="Eigene Zutat"><input id="xq" type="text" maxlength="20" placeholder="Menge" aria-label="Menge (freiwillig)"><button class="btn" type="submit">Hinzufügen</button></form>
         <div id="shoplist"></div>
       </div>
     </div>
@@ -424,6 +425,7 @@ textarea{min-height:120px;resize:vertical}
 
 <script src="wissen-daten.js"></script>
 <script src="wissen.js"></script>
+<script src="alternativen.js"></script>
 <script>
 {
 const IDD={7:['Normal','Feste Kost wie gewohnt, ohne Einschränkung.'],6.5:['Leicht zu kauen','Normale, weiche und zarte Speisen ohne Größenvorgabe. Lässt sich mit der Gabelkante teilen. Nichts Hartes, Zähes, Faseriges oder Knuspriges, keine Kerne und Gräten.'],6:['Weich & mundgerecht','Weich und saftig, Stücke höchstens 1,5 cm, mit der Gabel zerdrückbar. Kein Messer nötig, Kauen schon.'],5:['Zerkleinert & durchfeuchtet','Fein zerkleinert (Stücke höchstens 4 mm breit), feucht und gebunden, mit der Gabel leicht zerdrückbar. Kaum Kauen nötig.'],4:['Püriert','Glatt und dick, ohne Bröckerl. Hält auf dem Löffel die Form und fällt beim Kippen als Ganzes ab. Kein Kauen nötig.'],3:['Stark dickflüssig','Glatt und flüssig-püriert, fließt langsam vom Löffel und tropft durch die Gabel. Kann aus dem Becher getrunken werden.']};
@@ -473,7 +475,7 @@ const REF=2000,liq=r=>r.k==='Suppe'?.5:1,per=(v,n)=>n.w>0?v/n.w*100:0,target=r=>
 const NF={eiweiss:['Eiweißreich','mindestens 20 % der Energie aus Eiweiß',n=>n.k>0&&n.p*4/n.k>=.2],fettarm:['Fettarm','höchstens 3 g Fett pro 100 g (Suppen 1,5 g)',(n,r)=>per(n.f,n)<=3*liq(r)],zuckerarm:['Zuckerarm','höchstens 5 g Zucker pro 100 g (Suppen 2,5 g)',(n,r)=>per(n.z,n)<=5*liq(r)],leicht:['Energiearm','mindestens 20 % unter dem Richtwert für diese Mahlzeit',(n,r)=>n.k<=.8*target(r)],kraeftig:['Energiereich','mindestens 20 % über dem Richtwert für diese Mahlzeit',(n,r)=>n.k>=1.2*target(r)]};
 const NEED={0:'kein Wert',1400:'1.400 kcal (kleiner Bedarf, kaum Bewegung)',1700:'1.700 kcal (wenig Bewegung)',2100:'2.100 kcal (mittel)',2500:'2.500 kcal (viel Bewegung)'};
 const SHARE={'Frühstück':.25,'Abendessen':.25,'Hauptgericht':.25,'Suppe':.125,'Nachspeise':.125,'Jause':.125,'Beilage':.125,'Nachtisch':.125};
-const S={f:load('rk-filter',{lv:[],d:[],a:[],n:[],need:0}),own:load('rk-eigene',[]),shop:load('rk-einkauf',[{id:'moehrensuppe',p:3},{id:'lachs',p:3}]),got:load('rk-hab',[]),cat:'',sel:null,showall:false,adj:load('rk-anpass',{}),edit:false,alla:false,mag:load('rk-mag',[]),onlymag:false,deck:[]};
+const S={f:load('rk-filter',{lv:[],d:[],a:[],n:[],need:0}),own:load('rk-eigene',[]),shop:load('rk-einkauf',[{id:'moehrensuppe',p:3},{id:'lachs',p:3}]),got:load('rk-hab',[]),extra:load('rk-extra',[]),cat:'',sel:null,showall:false,adj:load('rk-anpass',{}),edit:false,alla:false,mag:load('rk-mag',[]),onlymag:false,deck:[]};
 /* gespeicherte Filter aus älteren Versionen bereinigen */
 {const f=S.f,arr=(v,ok)=>(Array.isArray(v)?v:[]).filter(ok);f.lv=arr(f.lv,l=>IDD[l]);f.d=arr(f.d,k=>DK[k]);f.a=arr(f.a,k=>ALL[k]);f.n=arr(f.n,k=>NF[k]);if(!NEED[f.need])f.need=0}
 const eff=r=>{const a=S.adj[r.id];if(!a)return{...r,_b:r.z.length};const z=r.z.map((x,i)=>a.q&&a.q[i]!=null?[a.q[i],...x.slice(1)]:x).concat(a.add||[]);return{...r,z,_b:r.z.length,adj:true}};
@@ -1196,10 +1198,12 @@ function shop(){
   $('#shopn').hidden=!S.shop.length;$('#shopn').textContent=S.shop.length;
   $('#shoprec').innerHTML=S.shop.map((x,i)=>`<div class="li"><span><b>${esc(byId(x.id).t)}</b></span><span class="stepper"><button class="btn small" data-sp="${i}" data-d="-1" aria-label="Weniger">−</button><span style="white-space:nowrap">${x.p} Port.</span><button class="btn small" data-sp="${i}" data-d="1" aria-label="Mehr">+</button><button class="btn small" data-rm="${i}" aria-label="Entfernen">✕</button></span></div>`).join('')||'<div class="empty">Noch nichts geplant. Bei einem Rezept „Auf die Einkaufsliste“ drücken.</div>';
   const m=new Map();for(const x of S.shop){const r=byId(x.id);for(const z of r.z){if(!z[0]&&z[1]!=='Prise')continue;const k=z[2]+'|'+z[1];const e=m.get(k)||{n:z[2],u:z[1],q:0,dp:z[3]};e.q+=z[0]*x.p/3;m.set(k,e)}}
+  let ai=0;const alt=(e,k)=>window.ALT?ALT.html(e,k,ai++):'';
   const dp=[G,F,K,T,B,V],groups=[...new Set([...dp,...[...m.values()].map(e=>e.dp)])];
-  $('#shoplist').innerHTML=groups.map(g=>{const it=[...m.values()].filter(e=>e.dp===g).sort((a,b)=>a.n.localeCompare(b.n,'de'));return it.length?`<div class="dept">${esc(g===V?'Vorrat (prüfen)':g)}</div>`+it.map(e=>{const k=e.n+'|'+e.u,d=S.got.includes(k);return `<label class="it${d?' done':''}"><input type="checkbox" data-k="${esc(k)}"${d?' checked':''}><span>${esc(e.n)}</span><span class="q">${esc(fmt(e.q,e.u))}</span></label>`}).join(''):''}).join('');
-  S.text=groups.map(g=>{const it=[...m.values()].filter(e=>e.dp===g&&!S.got.includes(e.n+'|'+e.u));return it.length?g+'\n'+it.map(e=>'- '+fmt(e.q,e.u)+' '+e.n).join('\n'):''}).filter(Boolean).join('\n\n');
-  save('rk-einkauf',S.shop);save('rk-hab',S.got);
+  $('#shoplist').innerHTML=groups.map(g=>{const it=[...m.values()].filter(e=>e.dp===g).sort((a,b)=>a.n.localeCompare(b.n,'de'));return it.length?`<div class="dept">${esc(g===V?'Vorrat (prüfen)':g)}</div>`+it.map(e=>{const k=e.n+'|'+e.u,d=S.got.includes(k);return `<div class="itw"><label class="it${d?' done':''}"><input type="checkbox" data-k="${esc(k)}"${d?' checked':''}><span>${esc(e.n)}</span><span class="q">${esc(fmt(e.q,e.u))}</span></label>${alt(e,k)}</div>`}).join(''):''}).join('')
+    +(S.extra.length?'<div class="dept">Eigene Einträge</div>'+S.extra.map((x,i)=>{const k='x|'+x.n,d=S.got.includes(k);return `<div class="itw"><label class="it${d?' done':''}"><input type="checkbox" data-k="${esc(k)}"${d?' checked':''}><span>${esc(x.n)}</span><span class="q">${esc(x.q)}</span></label>${alt({n:x.n},k)}<button class="xrm" type="button" data-xrm="${i}" aria-label="${esc(x.n)} entfernen">✕</button></div>`}).join(''):'');
+  S.text=groups.map(g=>{const it=[...m.values()].filter(e=>e.dp===g&&!S.got.includes(e.n+'|'+e.u));return it.length?g+'\n'+it.map(e=>'- '+fmt(e.q,e.u)+' '+e.n).join('\n'):''}).concat((x=>x.length?'Eigene Einträge\n'+x.map(x=>'- '+(x.q?x.q+' ':'')+x.n).join('\n'):'')(S.extra.filter(x=>!S.got.includes('x|'+x.n)))).filter(Boolean).join('\n\n');
+  save('rk-einkauf',S.shop);save('rk-hab',S.got);save('rk-extra',S.extra);
 }
 function form(){
   $('#f-k').innerHTML=CATS.map(c=>`<option value="${c}">${kl(c)}</option>`).join('');
@@ -1378,7 +1382,8 @@ document.addEventListener('click',e=>{
   if(t.dataset.sp){const x=S.shop[t.dataset.sp];x.p=Math.max(1,Math.min(12,x.p+Number(t.dataset.d)));shop();return}
   if(t.dataset.rm){S.shop.splice(Number(t.dataset.rm),1);shop();return}
   if(t.id==='scopy'){copy(S.text||'');return}
-  if(t.id==='sclear'){S.shop=[];S.got=[];shop();return}
+  if(t.id==='sclear'){S.shop=[];S.got=[];S.extra=[];shop();return}
+  if(t.dataset.xrm){const x=S.extra.splice(Number(t.dataset.xrm),1)[0];S.got=S.got.filter(k=>k!=='x|'+x.n);shop();return}
   if(t.id==='f-copy'){copy(JSON.stringify(readForm(),null,1));return}
   if(t.dataset.ocp){copy(JSON.stringify(S.own.find(r=>r.id===t.dataset.ocp),null,1));return}
   if(t.dataset.odel){S.own=S.own.filter(r=>r.id!==t.dataset.odel);save('rk-eigene',S.own);own();cards();return}
@@ -1391,6 +1396,7 @@ document.addEventListener('change',e=>{
   if(t.id==='onlymag'){S.onlymag=t.checked;cards();return}
 });
 $('#q').addEventListener('input',cards);$('#nwq').addEventListener('input',nwl);$('#have').addEventListener('input',cards);
+$('#xadd').addEventListener('submit',e=>{e.preventDefault();const n=$('#xn').value.trim(),q=$('#xq').value.trim();if(!n){$('#xn').focus();return}const x=S.extra.find(x=>x.n.toLowerCase()===n.toLowerCase());if(x){if(q)x.q=q;toast('Steht schon auf der Liste')}else{S.extra.push({n,q});toast('Hinzugefügt')}$('#xn').value='';$('#xq').value='';shop();$('#xn').focus()});
 $('#nf').addEventListener('submit',e=>{e.preventDefault();const r=readForm();if(!Object.keys(r.l).length){toast('Mindestens eine IDDSI-Stufe wählen');return}S.own.push(r);save('rk-eigene',S.own);own();cards();e.target.reset();form();toast('Rezept gespeichert')});
 addEventListener('hashchange',()=>{magHash();route()});
 daten().then(()=>{form();own();all();magHash();route()}).catch(e=>{$('#cards').innerHTML='<p>Die Rezepte konnten nicht geladen werden. Bitte die Seite über die Webadresse öffnen und neu laden.</p>';console.error(e)});

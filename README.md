@@ -6,6 +6,7 @@ Rezepte für gut verdauliches Kochen, filterbar nach Bedürfnissen: IDDSI-Konsis
 - Nährwerte: ca.-Werte nach USDA FoodData Central (gemeinfrei), gerundet.
 - Einstellungen, Anpassungen, eigene Rezepte und Einkaufsliste bleiben im Browser des Geräts.
 - „Mit Karten auswählen“ zeigt die aktuelle Auswahl als Kartenstapel: nach rechts wischen heißt „Mag ich“, nach links „Mag ich nicht“. Geht auch mit den großen Knöpfen oder den Pfeiltasten, auf Wunsch nur mit Bildern ohne Schrift. Die „Mag ich“-Liste bleibt ebenfalls im Browser. Über „Weiterleiten“ entsteht ein Link, der die Liste auf einem anderen Gerät öffnet; „Drucken“ gibt sie mit Bildern aus. Im Modus nur mit Bildern zeigen kleine Zeichnungen die Hauptzutaten, der Lautsprecher-Knopf liest das Gericht vor.
+- In der Einkaufsliste zeigt der Knopf „Alternativen“ bei Zutaten wie Butter, Zucker, Eiern oder Milch, was sich stattdessen nehmen lässt, mit Richtmenge, Hinweis zu Kennzeichnung und Nährwerten und Quelle. Die Regeln stehen in `alternativen.js`. Über das Feld darüber lassen sich eigene Einträge auf die Liste setzen.
 
 Keine medizinische Beratung. Kostform und IDDSI-Stufe mit Logopädie bzw. Ärztin abstimmen.
 
