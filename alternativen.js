@@ -1,6 +1,7 @@
 /* Rezeptkiste: Knopf „Alternativen“ in der Einkaufsliste. Eigene Texte (CC0).
    Eine Regel gilt für alle Zutaten, deren Name zum Muster „re“ passt. Jede Alternative hat:
-   n = Name, f = Mengenfaktor bei gleicher Einheit (0.8 = 80 %), je = [Menge, Einheit] pro Stück,
+   n = Name, z = Name auf der Liste und für die Nährwerte (sonst n), d = Abteilung im Laden (sonst wie das Original),
+   f = Mengenfaktor bei gleicher Einheit (0.8 = 80 %), je = [Menge, Einheit] pro Stück,
    wie = Wofür und wie es klappt, neu = Was sich an Kennzeichnung und Nährwerten ändert, q = Quellen.
    Mengen sind Richtwerte. Die Nährwert-Angaben stammen aus naehrwerte.json. */
 (()=>{
@@ -12,59 +13,72 @@ const Q={
   nw:['Nährwerttabelle der Rezeptkiste','#naehrwerte'],
   kp:['Küchenpraxis, eigene Einschätzung','']
 };
-const OEL={n:'Rapsöl',f:1,wie:'Geht zum Braten, Dünsten und Backen, schmeckt neutral.',neu:'Fett und Energie bleiben gleich.',q:['nw','kp']};
+const OEL={n:'Rapsöl',d:'Vorrat',f:1,wie:'Geht zum Braten, Dünsten und Backen, schmeckt neutral.',neu:'Fett und Energie bleiben gleich.',q:['nw','kp']};
 const R=[
  {re:/^butterschmalz/i,alt:[
-  {n:'Rapsöl',f:1,wie:'Zum Anbraten gut geeignet, verträgt Hitze. Der Buttergeschmack fehlt.',neu:'Ohne Milch, damit auch vegan möglich. Fett und Energie bleiben gleich.',q:['nw','kp']}]},
+  {n:'Rapsöl',d:'Vorrat',f:1,wie:'Zum Anbraten gut geeignet, verträgt Hitze. Der Buttergeschmack fehlt.',neu:'Ohne Milch, damit auch vegan möglich. Fett und Energie bleiben gleich.',q:['nw','kp']}]},
  {re:/^butter(?!milch)/i,alt:[
-  {n:'Rapsöl',f:.8,wie:'Zum Dünsten, Braten und für Rührteig. Im Rührteig zusätzlich etwa 20 ml Flüssigkeit je 100 g Butter dazugeben. Für Mürbteig und als Brotaufstrich nicht geeignet.',neu:'Ohne Milch: laktosefrei und vegan möglich, das Allergen Milch fällt weg. Fett und Energie bleiben fast gleich, weil Butter nur zu rund 80 % aus Fett besteht.',q:['vz','nw']},
+  {n:'Rapsöl',d:'Vorrat',f:.8,wie:'Zum Dünsten, Braten und für Rührteig. Im Rührteig zusätzlich etwa 20 ml Flüssigkeit je 100 g Butter dazugeben. Für Mürbteig und als Brotaufstrich nicht geeignet.',neu:'Ohne Milch: laktosefrei und vegan möglich, das Allergen Milch fällt weg. Fett und Energie bleiben fast gleich, weil Butter nur zu rund 80 % aus Fett besteht.',q:['vz','nw']},
   {n:'Margarine',f:1,wie:'Geht in den meisten Rezepten genauso wie Butter, auch im Mürbteig und aufs Brot.',neu:'Meist ohne Milch und vegan, aber nicht immer. Bitte die Zutatenliste auf der Packung lesen. Fett und Energie ähnlich wie Butter.',q:['vz']}]},
  {re:/^(zucker(?!rübe|schote)|staubzucker)/i,alt:[
   {n:'Honig',f:.8,wie:'Etwas weniger nehmen, weil heller Honig süßer schmeckt. Im Teig die Flüssigkeit etwas verringern. Honiggebäck wird schneller braun: weniger heiß und dafür etwas länger backen. Für Glasur und Karamell nicht geeignet.',neu:'Nicht mehr vegan. Honig ist auch Zucker (rund 80 %): für „Ohne Zuckerzusatz“ und bei Diabetes bringt der Tausch nichts. Etwas weniger Energie, weil Honig Wasser enthält.',q:['lwg','lk','nw']},
-  {n:'Weniger Zucker',f:.67,wie:'Die meisten Rezepte gelingen auch mit bis zu einem Drittel weniger Zucker.',neu:'Weniger Zucker und Energie, alles andere bleibt gleich.',q:['vz']}]},
+  {n:'Weniger Zucker',z:'Zucker',f:.67,wie:'Die meisten Rezepte gelingen auch mit bis zu einem Drittel weniger Zucker.',neu:'Weniger Zucker und Energie, alles andere bleibt gleich.',q:['vz']}]},
  {re:/^honig/i,alt:[
   {n:'Zucker',f:1,wie:'Gleich viel oder etwas mehr nehmen. Im Teig einen kleinen Schluck Flüssigkeit ergänzen.',neu:'Damit vegan möglich. Zucker und Energie bleiben ähnlich.',q:['lwg','nw']},
   {n:'Ahornsirup',f:1,wie:'Flüssig wie Honig, gut für Müsli, Joghurt und Marinaden. Schmeckt leicht nach Karamell.',neu:'Damit vegan möglich. Bleibt Zucker.',q:['vz','kp']}]},
  {re:/^eier?$/i,alt:[
-  {n:'Apfelmus',je:[60,'g'],wie:'Nur für süße Teige (Kuchen, Muffins, Palatschinken). Nicht für Eierspeis, Knödel oder Panier.',neu:'Ohne Ei: das Allergen Ei fällt weg, mit Pflanzendrink auch vegan. Weniger Eiweiß und Fett, etwas mehr Zucker.',q:['vz','nw']},
-  {n:'Banane, zerdrückt',je:[.5,'Stk'],wie:'Nur für süße Teige. Schmeckt nach Banane.',neu:'Ohne Ei: das Allergen Ei fällt weg. Weniger Eiweiß und Fett, mehr Zucker.',q:['vz','nw']},
-  {n:'Speisestärke mit Wasser',je:[1.5,'EL'],wie:'Je Ei 1 bis 2 EL Stärke mit 2 bis 3 EL Wasser verrühren. Bindet Teige und Laibchen, lockert aber nicht.',neu:'Ohne Ei: das Allergen Ei fällt weg. Deutlich weniger Eiweiß.',q:['vz','nw']}]},
+  {n:'Apfelmus',z:'Apfelmus ohne Zucker',d:'Vorrat',je:[60,'g'],wie:'Nur für süße Teige (Kuchen, Muffins, Palatschinken). Nicht für Eierspeis, Knödel oder Panier.',neu:'Ohne Ei: das Allergen Ei fällt weg, mit Pflanzendrink auch vegan. Weniger Eiweiß und Fett, etwas mehr Zucker.',q:['vz','nw']},
+  {n:'Banane, zerdrückt',z:'Banane',d:'Gemüse & Obst',je:[.5,'Stk'],wie:'Nur für süße Teige. Schmeckt nach Banane.',neu:'Ohne Ei: das Allergen Ei fällt weg. Weniger Eiweiß und Fett, mehr Zucker.',q:['vz','nw']},
+  {n:'Speisestärke mit Wasser',z:'Speisestärke',d:'Vorrat',je:[1.5,'EL'],wie:'Je Ei 1 bis 2 EL Stärke mit 2 bis 3 EL Wasser verrühren. Bindet Teige und Laibchen, lockert aber nicht.',neu:'Ohne Ei: das Allergen Ei fällt weg. Deutlich weniger Eiweiß.',q:['vz','nw']}]},
  {re:/^milch/i,alt:[
   {n:'Laktosefreie Milch',f:1,wie:'Verhält sich beim Kochen und Backen wie normale Milch, schmeckt etwas süßer.',neu:'Laktosefrei. Das Allergen Milch bleibt, die Nährwerte bleiben gleich.',q:['kp']},
-  {n:'Sojadrink, ungesüßt, mit Kalzium',f:1,wie:'Zum Kochen und Backen wie Milch. Kommt beim Eiweiß der Kuhmilch am nächsten.',neu:'Ohne Milch: laktosefrei und vegan möglich. Dafür kommt das Allergen Soja dazu. Auf zugesetztes Kalzium und Vitamin B12 achten.',q:['ages']},
-  {n:'Haferdrink, ungesüßt, mit Kalzium',f:1,wie:'Mild und leicht süßlich, gut für Brei, Müsli und Teige.',neu:'Ohne Milch: laktosefrei und vegan möglich. Enthält Gluten (Hafer) und deutlich weniger Eiweiß als Milch.',q:['ages']}]},
+  {n:'Sojadrink, ungesüßt, mit Kalzium',z:'Sojadrink, ungesüßt',d:'Vorrat',f:1,wie:'Zum Kochen und Backen wie Milch. Kommt beim Eiweiß der Kuhmilch am nächsten.',neu:'Ohne Milch: laktosefrei und vegan möglich. Dafür kommt das Allergen Soja dazu. Auf zugesetztes Kalzium und Vitamin B12 achten.',q:['ages']},
+  {n:'Haferdrink, ungesüßt, mit Kalzium',z:'Haferdrink, ungesüßt',d:'Vorrat',f:1,wie:'Mild und leicht süßlich, gut für Brei, Müsli und Teige.',neu:'Ohne Milch: laktosefrei und vegan möglich. Enthält Gluten (Hafer) und deutlich weniger Eiweiß als Milch.',q:['ages']}]},
  {re:/^(natur|mager)joghurt/i,alt:[
   {n:'Laktosefreies Joghurt',f:1,wie:'Wie normales Joghurt verwenden.',neu:'Laktosefrei. Das Allergen Milch bleibt, die Nährwerte bleiben gleich.',q:['kp']},
   {n:'Sojajoghurt, natur',f:1,wie:'Für Müsli, Dips und kalte Saucen. Ungesüßt kaufen.',neu:'Ohne Milch: laktosefrei und vegan möglich. Dafür kommt das Allergen Soja dazu. Eiweiß ähnlich, etwas weniger Fett und Zucker.',q:['nw','ages']}]},
  {re:/^schlagobers/i,alt:[
-  {n:'Kochobers (15 % Fett)',f:1,wie:'Für Saucen und Suppen. Lässt sich nicht steif schlagen.',neu:'Nur halb so viel Fett und deutlich weniger Energie. Das Allergen Milch bleibt.',q:['nw']},
-  {n:'Hafer- oder Soja-Kochcreme',f:1,wie:'Für Saucen und Suppen. Zum Aufschlagen nur, wenn es auf der Packung steht.',neu:'Ohne Milch: laktosefrei und vegan möglich. Je nach Sorte kommt Gluten (Hafer) oder Soja dazu.',q:['kp']}]},
+  {n:'Kochobers (15 % Fett)',z:'Kochobers',f:1,wie:'Für Saucen und Suppen. Lässt sich nicht steif schlagen.',neu:'Nur halb so viel Fett und deutlich weniger Energie. Das Allergen Milch bleibt.',q:['nw']},
+  {n:'Hafer- oder Soja-Kochcreme',z:'Pflanzliche Kochcreme',d:'Vorrat',f:1,wie:'Für Saucen und Suppen. Zum Aufschlagen nur, wenn es auf der Packung steht.',neu:'Ohne Milch: laktosefrei und vegan möglich. Je nach Sorte kommt Gluten (Hafer) oder Soja dazu.',q:['kp']}]},
  {re:/^sauerrahm/i,alt:[
   {n:'Naturjoghurt',f:1,wie:'Für Dips, kalte Saucen und zum Verfeinern am Schluss. Nicht mehr aufkochen, sonst flockt es aus.',neu:'Viel weniger Fett (3,5 statt 15 g je 100 g) und weniger Energie. Das Allergen Milch bleibt.',q:['nw','kp']}]},
  {re:/^weizenmehl/i,alt:[
   {n:'Dinkelmehl',f:1,wie:'Gleiche Type nehmen (glatt, griffig oder Vollkorn), dann gelingt der Teig genauso.',neu:'Enthält weiterhin Gluten, die Kennzeichnung ändert sich nicht.',q:['kp']},
   {n:'Glutenfreie Mehlmischung',f:1,wie:'Fertige Mischung nehmen und nach Packung verarbeiten. Der Teig braucht oft etwas mehr Flüssigkeit. Zum Binden von Saucen reicht Speisestärke (halbe Menge).',neu:'Glutenfrei möglich, wenn auch alle anderen Zutaten glutenfrei sind.',q:['kp']}]},
  {re:/^semmelbrösel/i,alt:[
-  {n:'Polenta (Maisgrieß), fein',f:1,wie:'Zum Panieren und Überbacken. Wird schön knusprig.',neu:'Glutenfrei möglich, wenn „glutenfrei“ auf der Packung steht.',q:['kp']},
+  {n:'Polenta (Maisgrieß), fein',z:'Polenta (Maisgrieß)',f:1,wie:'Zum Panieren und Überbacken. Wird schön knusprig.',neu:'Glutenfrei möglich, wenn „glutenfrei“ auf der Packung steht.',q:['kp']},
   {n:'Haferflocken, zart',f:1,wie:'Zum Binden von Laibchen und Füllungen statt Brösel.',neu:'Mehr Ballaststoffe. Enthält weiterhin Gluten, außer die Flocken sind als glutenfrei gekennzeichnet.',q:['vz','kp']}]},
  {re:/^(olivenöl|sonnenblumenöl)/i,alt:[OEL]},
- {re:/^rapsöl/i,alt:[{n:'Olivenöl',f:1,wie:'Für Salate und zum sanften Anbraten. Schmeckt kräftiger.',neu:'Fett und Energie bleiben gleich.',q:['nw','kp']}]}
+ {re:/^rapsöl/i,alt:[{n:'Olivenöl',d:'Vorrat',f:1,wie:'Für Salate und zum sanften Anbraten. Schmeckt kräftiger.',neu:'Fett und Energie bleiben gleich.',q:['nw','kp']}]}
 ];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const offen=new Set();
 const regel=n=>R.find(r=>r.re.test(n));
 const zahl=(v,u)=>{if(/^(g|ml)$/.test(u))v=v>=100?Math.round(v/10)*10:Math.round(v/5)*5||Math.round(v);else v=Math.round(v*2)/2||.5;return String(v).replace('.',',')+' '+u};
-function menge(a,e){
-  if(!e.q)return '';
-  if(a.je&&e.u==='Stk')return 'ca. '+zahl(a.je[0]*e.q,a.je[1]);
-  if(a.f&&e.u!=='Stk'&&e.u!=='Prise')return a.f===1?'gleich viel':'ca. '+zahl(a.f*e.q,e.u);
-  return '';
+/* Rechnet Menge und Einheit um. Gibt null zurück, wenn der Tausch bei dieser Einheit nicht geht (z. B. Prise). */
+function um(a,q,u){
+  if(a.je)return u==='Stk'?[a.je[0]*q,a.je[1]]:null;
+  if(a.f&&u!=='Stk'&&u!=='Prise')return [a.f*q,u];
+  return null;
 }
-/* Knopf und Fenster für eine Zeile der Einkaufsliste. e = {n: Name, u: Einheit, q: Menge}, k = Schlüssel der Zeile. */
-function html(e,k,i){
-  const r=regel(e.n);if(!r)return '';
-  const o=offen.has(k),id='alt'+i;
-  return `<button class="altb" type="button" data-alt="${esc(k)}" aria-expanded="${o}" aria-controls="${id}">Alternativen</button><div class="altp" id="${id}"${o?'':' hidden'}><p class="alth">Statt ${esc(e.n)} geht auch:</p>${r.alt.map(a=>{const m=menge(a,e);return `<div class="alta"><div class="altn"><b>${esc(a.n)}</b>${m?`<span>${esc(m)}</span>`:''}</div><p>${esc(a.wie)}</p><p class="altc"><b>Was sich ändert:</b> ${esc(a.neu)}</p><p class="altq">Quelle: ${a.q.map(q=>Q[q][1]?`<a href="${esc(Q[q][1])}"${Q[q][1][0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(Q[q][0])}</a>`:esc(Q[q][0])).join(' · ')}</p></div>`}).join('')}<p class="altf">Mengen sind Richtwerte. Bei Allergien und Unverträglichkeiten immer die Zutatenliste auf der Packung lesen.</p></div>`;
+function menge(a,e){
+  if(!e.q)return '';const m=um(a,e.q,e.u);
+  return !m?'':a.f===1?'gleich viel':'ca. '+zahl(m[0],m[1]);
+}
+/* Ersetzt eine Rezeptzutat [Menge, Einheit, Name, Abteilung], wenn für sie eine Alternative gewählt ist.
+   Die getauschte Zeile merkt sich hinten das Original: [.., Name, Menge, Einheit]. */
+function tausch(z,wahl){
+  const i=wahl[z[2]];if(i==null)return z;
+  const r=regel(z[2]),a=r&&r.alt[i];if(!a||!z[0])return z;
+  const m=um(a,z[0],z[1]);if(!m)return z;
+  return [m[0],m[1],a.z||a.n,a.d||z[3],z[2],z[0],z[1]];
+}
+/* Knopf und Fenster für eine Zeile der Einkaufsliste. e = {n: Name, u: Einheit, q: Menge; nach einem Tausch
+   o/ou/oq = Original}, k = Schlüssel der Zeile, wahl = gewählte Alternativen (Name -> Nummer) oder null, wenn hier nichts wählbar ist. */
+function html(e,k,i,wahl){
+  const on=e.o||e.n,r=regel(on);if(!r)return '';
+  const o=offen.has(on),id='alt'+i,g=wahl?wahl[on]:null,eo=e.o?{n:on,u:e.ou,q:e.oq}:e;
+  return `<button class="altb" type="button" data-alt="${esc(on)}" aria-expanded="${o}" aria-controls="${id}">${e.o?'Getauscht':'Alternativen'}</button><div class="altp" id="${id}"${o?'':' hidden'}><p class="alth">Statt ${esc(on)} geht auch:</p>${r.alt.map((a,j)=>{const m=menge(a,eo),geht=wahl&&(!eo.q||um(a,eo.q,eo.u));return `<div class="alta${g===j?' on':''}"><div class="altn"><b>${esc(a.n)}</b>${m?`<span>${esc(m)}</span>`:''}</div><p>${esc(a.wie)}</p><p class="altc"><b>Was sich ändert:</b> ${esc(a.neu)}</p><p class="altq">Quelle: ${a.q.map(q=>Q[q][1]?`<a href="${esc(Q[q][1])}"${Q[q][1][0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(Q[q][0])}</a>`:esc(Q[q][0])).join(' · ')}</p>${geht?(g===j?`<p class="altw"><b>✓ Gewählt</b><button class="btn small" type="button" data-altz="${esc(on)}">Zurück zu ${esc(on)}</button></p>`:`<p class="altw"><button class="btn small main" type="button" data-altn="${j}" data-alto="${esc(on)}">Nehmen</button></p>`):''}</div>`}).join('')}<p class="altf">${wahl?'„Nehmen“ ersetzt die Zutat auf der Liste und in allen Rezepten unter „Gekocht wird“. Die Nährwerte rechnen mit. ':''}Mengen sind Richtwerte. Bei Allergien und Unverträglichkeiten immer die Zutatenliste auf der Packung lesen.</p></div>`;
 }
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-alt]');if(!b)return;
@@ -79,6 +93,11 @@ st.textContent=`.itw{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--
 .altb:hover{border-color:var(--ink)}
 .altb[aria-expanded=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .altb[aria-expanded=true]::before{color:inherit}
+.alto{display:block;font-size:13.5px;color:var(--mut)}
+.alta.on{background:var(--bg);margin:0 calc(var(--s2)*-1);padding-left:var(--s2);padding-right:var(--s2);border-radius:var(--r)}
+.altw{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s2)!important}
+.altw b{color:var(--ok)}
+.gkn{flex:1 1 100%;font-size:14px;color:var(--mut)}
 .altp{flex:1 1 100%;margin:var(--s1) 0 var(--s3);padding:var(--s3) var(--s4);background:var(--card);border:1.5px solid var(--line);border-left:4px solid var(--car);border-radius:var(--r);font-size:15px}
 .altp p{margin:var(--s1) 0 0}
 .alth{font:600 17px/1.2 var(--hf);margin:0!important}
@@ -93,7 +112,7 @@ st.textContent=`.itw{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--
 .xadd input+input{flex:1 1 90px}
 .xrm{flex:none;min-width:36px;min-height:36px;border-radius:999px;border:1.5px solid var(--line2);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:700;margin:4px 0}
 .xrm:hover{border-color:var(--ink)}
-@media print{.altb,.xadd,.xrm{display:none!important}.altp{border:1pt solid #999;color:#000;background:#fff}.altq,.altf{color:#000}}`;
+@media print{.altb,.xadd,.xrm,.altw{display:none!important}.altp{border:1pt solid #999;color:#000;background:#fff}.altq,.altf{color:#000}}`;
 document.head.append(st);
-window.ALT={html,regel};
+window.ALT={html,regel,tausch};
 })();
