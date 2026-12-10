@@ -1388,70 +1388,75 @@
   },
   {
     "id": "h-fleischlaibchen",
-    "titel": "Fleischlaibchen aus Resten",
+    "titel": "Fleischlaibchen aus Resten mit Karottengemüse",
     "mahlzeit": "Hauptgericht",
     "minuten": 25,
     "portionen": 3,
     "zutaten": [
-      { "menge": 190, "einheit": "g", "name": "Rindfleisch, gekocht", "abteilung": "Fleisch & Fisch" },
-      { "menge": 30, "einheit": "g", "name": "Grammeln", "abteilung": "Fleisch & Fisch" },
+      { "menge": 250, "einheit": "g", "name": "Rindfleisch, gekocht", "abteilung": "Fleisch & Fisch" },
       { "menge": 1, "einheit": "Stk", "name": "Semmel, altbacken", "abteilung": "Brot" },
       { "menge": 1, "einheit": "Stk", "name": "Ei", "abteilung": "Kühlregal" },
+      { "menge": 0.5, "einheit": "Stk", "name": "Zwiebel", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "EL", "name": "Semmelbrösel", "abteilung": "Vorrat" },
-      { "menge": 20, "einheit": "g", "name": "Butter", "abteilung": "Kühlregal" },
+      { "menge": 1, "einheit": "EL", "name": "Rapsöl", "abteilung": "Vorrat" },
+      { "menge": 450, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
+      { "menge": 1, "einheit": "EL", "name": "Petersilie, gehackt", "abteilung": "Gemüse & Obst" },
       { "menge": 190, "einheit": "ml", "name": "Wasser", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Salz, Pfeffer", "abteilung": "Vorrat" }
     ],
     "schritte": [
       "Semmel in Wasser einweichen und gut ausdrücken.",
-      "Fleisch und Grammeln sehr fein hacken und mit Semmel, Ei, etwas geriebener Zwiebel, Salz und Pfeffer vermengen.",
+      "Fleisch sehr fein hacken und mit Semmel, Ei, geriebener Zwiebel, Salz und Pfeffer vermengen.",
       "Sechs Laibchen formen, flach drücken und in Bröseln wenden.",
-      "In heißer Butter auf jeder Seite etwa 3 Minuten braten."
+      "Im Öl bei mittlerer Hitze auf jeder Seite etwa 3 Minuten braten.",
+      "Karotten schälen, in dünne Scheiben schneiden und mit einem Schuss Wasser zugedeckt 10 Minuten weich dünsten. Leicht salzen und mit Petersilie bestreuen."
     ],
     "eigenschaften": [],
-    "enthaelt": ["gluten","ei","milch","schwein"],
+    "enthaelt": ["gluten","ei","milch"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Ohne Brösel braten, nur hell. In Stücke von höchstens 1,5 cm teilen und mit Sauce oder Suppe feucht servieren.",
-      "5": "Ohne Brösel braten, mit der Gabel fein zerdrücken und mit Sauce binden."
+      "6": "Ohne Brösel braten, nur hell. In Stücke von höchstens 1,5 cm teilen und mit Sauce oder Suppe feucht servieren. Karotten sehr weich dünsten und klein schneiden.",
+      "5": "Ohne Brösel braten, mit der Gabel fein zerdrücken und mit Sauce binden. Karotten fein zerdrücken."
     },
-    "hinweis": "Kleine Portion, gut als Abendessen mit Püree oder Gemüse.",
+    "hinweis": "Gute Resteverwertung für gekochtes Rindfleisch. Statt Grammeln und Butter wie in der Vorlage reicht etwas Öl zum Braten. Dazu passt Erdäpfelpüree.",
     "kaeseKannWegbleiben": false,
-    "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Bouletten“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
+    "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Bouletten“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert, ohne Grammeln und mit Karottengemüse; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
   },
   {
     "id": "h-reishaschee",
-    "titel": "Fleischhaschee mit Reis",
+    "titel": "Fleischhaschee mit Gemüsereis",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
     "portionen": 3,
     "zutaten": [
       { "menge": 300, "einheit": "g", "name": "Rindfleisch, gekocht", "abteilung": "Fleisch & Fisch" },
-      { "menge": 75, "einheit": "g", "name": "Reis", "abteilung": "Vorrat" },
-      { "menge": 560, "einheit": "ml", "name": "Klare Rindsuppe", "abteilung": "Vorrat" },
-      { "menge": 20, "einheit": "g", "name": "Butter", "abteilung": "Kühlregal" },
+      { "menge": 120, "einheit": "g", "name": "Reis", "abteilung": "Vorrat" },
+      { "menge": 700, "einheit": "ml", "name": "Klare Rindsuppe", "abteilung": "Vorrat" },
+      { "menge": 250, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
+      { "menge": 200, "einheit": "g", "name": "Erbsen", "abteilung": "Tiefkühl" },
+      { "menge": 10, "einheit": "g", "name": "Butter", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "Stk", "name": "Zwiebel, klein", "abteilung": "Gemüse & Obst" },
       { "menge": 10, "einheit": "g", "name": "Parmesan, gerieben", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "TL", "name": "Weizenmehl, glatt", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Salz, Pfeffer", "abteilung": "Vorrat" }
     ],
     "schritte": [
-      "Reis mit 375 ml Suppe und der ganzen Zwiebel zu einem weichen Brei kochen, Zwiebel herausnehmen und den Käse einrühren.",
+      "Karotten schälen und klein würfeln. Reis mit 500 ml Suppe, den Karotten und der ganzen Zwiebel 20 Minuten weich kochen. Erbsen die letzten 5 Minuten mitkochen, Zwiebel herausnehmen und den Käse einrühren.",
       "Fleisch sehr fein hacken.",
       "Fleisch in Butter mit der restlichen Suppe, Pfeffer und Mehl 5 Minuten dünsten.",
-      "Mit dem Reis vermischen und abschmecken."
+      "Mit dem Gemüsereis vermischen und abschmecken."
     ],
     "eigenschaften": [],
     "enthaelt": ["milch","gluten","sellerie"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Wie beschrieben.",
-      "5": "Fleisch sehr fein hacken (höchstens 4 mm), Reis breiig kochen und alles feucht halten.",
-      "4": "Mit etwas Suppe glatt pürieren."
+      "6": "Karotten und Reis sehr weich kochen, Erbsen andrücken.",
+      "5": "Fleisch sehr fein hacken (höchstens 4 mm), Reis breiig kochen, Gemüse zerdrücken und alles feucht halten.",
+      "4": "Mit etwas Suppe glatt pürieren und durch ein Sieb streichen."
     },
-    "hinweis": null,
+    "hinweis": "Resteverwertung für gekochtes Rindfleisch. Karotten und Erbsen im Reis machen daraus eine volle Mahlzeit. Der Käse kann wegbleiben.",
     "kaeseKannWegbleiben": true,
-    "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Fleischhacke mit Reis“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
+    "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Fleischhacke mit Reis“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert, um Karotten und Erbsen ergänzt; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
   },
   {
     "id": "h-gulasch",
@@ -1488,16 +1493,17 @@
   },
   {
     "id": "h-kalbsfrikassee",
-    "titel": "Eingemachtes Kalbfleisch mit Fleischnockerln",
+    "titel": "Eingemachtes Kalbfleisch mit Fleischnockerln und Gemüse",
     "mahlzeit": "Hauptgericht",
     "minuten": 90,
     "portionen": 3,
     "zutaten": [
-      { "menge": 450, "einheit": "g", "name": "Kalbfleisch (Schulter)", "abteilung": "Fleisch & Fisch" },
-      { "menge": 200, "einheit": "g", "name": "Faschiertes, gemischt", "abteilung": "Fleisch & Fisch" },
-      { "menge": 40, "einheit": "g", "name": "Butter", "abteilung": "Kühlregal" },
+      { "menge": 300, "einheit": "g", "name": "Kalbfleisch (Schulter)", "abteilung": "Fleisch & Fisch" },
+      { "menge": 150, "einheit": "g", "name": "Faschiertes, gemischt", "abteilung": "Fleisch & Fisch" },
+      { "menge": 25, "einheit": "g", "name": "Butter", "abteilung": "Kühlregal" },
       { "menge": 30, "einheit": "g", "name": "Weizenmehl, glatt", "abteilung": "Vorrat" },
-      { "menge": 50, "einheit": "g", "name": "Wurzelwerk, gemischt", "abteilung": "Gemüse & Obst" },
+      { "menge": 300, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
+      { "menge": 150, "einheit": "g", "name": "Erbsen", "abteilung": "Tiefkühl" },
       { "menge": 0.5, "einheit": "Stk", "name": "Zwiebel", "abteilung": "Gemüse & Obst" },
       { "menge": 15, "einheit": "g", "name": "Pilze, getrocknet", "abteilung": "Vorrat" },
       { "menge": 0.5, "einheit": "Stk", "name": "Semmel, altbacken", "abteilung": "Brot" },
@@ -1508,53 +1514,58 @@
       { "menge": 1, "einheit": "Prise", "name": "Salz, Pfeffer", "abteilung": "Vorrat" }
     ],
     "schritte": [
-      "Kalbfleisch würfeln, in Butter mit dem Mehl hell anschmoren, Wasser, Wurzelwerk, Zwiebel und eingeweichte Pilze dazugeben und etwa 1 Stunde weich kochen.",
+      "Kalbfleisch würfeln, in Butter mit dem Mehl hell anschmoren, Wasser, Zwiebel und eingeweichte Pilze dazugeben und etwa 40 Minuten kochen. Karotten in Scheiben schneiden, dazugeben und weitere 20 Minuten kochen, die Erbsen die letzten 5 Minuten.",
       "Semmel einweichen und ausdrücken. Mit Faschiertem, Eiklar, Salz und Pfeffer vermengen, kleine Nockerl formen und in Salzwasser 10 Minuten garziehen lassen.",
       "Sauce vom Herd nehmen und mit dem Dotter und dem Essig binden.",
       "Nockerl dazugeben und mit Kapern bestreuen."
     ],
     "eigenschaften": [],
-    "enthaelt": ["gluten","milch","ei","schwein","sellerie"],
+    "enthaelt": ["gluten","milch","ei","schwein"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Fleisch in Stücke von höchstens 1,5 cm, Nockerl halbieren. Ohne Kapern und Pilze.",
-      "5": "Fleisch und Nockerl fein hacken und mit Sauce binden. Ohne Kapern und Pilze.",
-      "4": "Fleisch und Nockerl mit Sauce glatt pürieren. Ohne Kapern und Pilze."
+      "6": "Fleisch und Karotten in Stücke von höchstens 1,5 cm, Nockerl halbieren, Erbsen andrücken. Ohne Kapern und Pilze.",
+      "5": "Fleisch und Nockerl fein hacken, Gemüse zerdrücken und mit Sauce binden. Ohne Kapern und Pilze.",
+      "4": "Fleisch und Nockerl mit Sauce glatt pürieren, Gemüse getrennt pürieren und durch ein Sieb streichen. Ohne Kapern und Pilze."
     },
-    "hinweis": null,
+    "hinweis": "Festtagsessen der alten Wiener Küche. Etwas weniger Fleisch als in der Vorlage, dafür Karotten und Erbsen in der Sauce. Dazu passt Reis.",
     "kaeseKannWegbleiben": false,
-    "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Kalbsfrikassee“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
+    "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Kalbsfrikassee“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert, mit weniger Fleisch und mehr Gemüse; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
   },
   {
     "id": "h-klopse",
-    "titel": "Gekochte Fleischknöderl (Königsberger Klopse)",
+    "titel": "Gekochte Fleischknöderl (Königsberger Klopse) mit Erdäpfeln und Karotten",
     "mahlzeit": "Hauptgericht",
-    "minuten": 30,
+    "minuten": 40,
     "portionen": 3,
     "zutaten": [
-      { "menge": 300, "einheit": "g", "name": "Faschiertes, gemischt", "abteilung": "Fleisch & Fisch" },
+      { "menge": 300, "einheit": "g", "name": "Rindsfaschiertes", "abteilung": "Fleisch & Fisch" },
       { "menge": 1, "einheit": "Stk", "name": "Ei", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "Stk", "name": "Semmel, altbacken", "abteilung": "Brot" },
-      { "menge": 1, "einheit": "TL", "name": "Butter", "abteilung": "Kühlregal" },
+      { "menge": 0.5, "einheit": "Stk", "name": "Zwiebel", "abteilung": "Gemüse & Obst" },
+      { "menge": 600, "einheit": "g", "name": "Erdäpfel, speckig", "abteilung": "Gemüse & Obst" },
+      { "menge": 450, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
+      { "menge": 1, "einheit": "EL", "name": "Petersilie, gehackt", "abteilung": "Gemüse & Obst" },
       { "menge": 1500, "einheit": "ml", "name": "Wasser", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Salz, Pfeffer", "abteilung": "Vorrat" }
     ],
     "schritte": [
       "Semmel in Wasser einweichen und gut ausdrücken.",
-      "Faschiertes mit Ei, Semmel, etwas geriebener Zwiebel, zerlassener Butter, Salz und Pfeffer vermengen.",
-      "Sechs Knöderl formen und in leicht siedendem Salzwasser 10 bis 15 Minuten offen ziehen lassen."
+      "Faschiertes mit Ei, Semmel, geriebener Zwiebel, Salz und Pfeffer vermengen.",
+      "Erdäpfel und Karotten schälen, in Stücke schneiden und in Salzwasser 20 Minuten weich kochen.",
+      "Sechs Knöderl formen und in leicht siedendem Salzwasser 10 bis 15 Minuten offen ziehen lassen.",
+      "Knöderl mit Erdäpfeln und Karotten anrichten, etwas Kochsud darübergeben und mit Petersilie bestreuen."
     ],
     "eigenschaften": [],
-    "enthaelt": ["gluten","ei","schwein","milch"],
+    "enthaelt": ["gluten","ei","milch"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Knöderl in Stücke von höchstens 1,5 cm teilen und mit Sauce servieren.",
-      "5": "Mit der Gabel fein zerdrücken und mit Sauce binden.",
-      "4": "Mit Sauce oder Kochsud glatt pürieren."
+      "6": "Knöderl, Erdäpfel und Karotten in Stücke von höchstens 1,5 cm teilen und mit Sauce servieren.",
+      "5": "Knöderl, Erdäpfel und Karotten mit der Gabel fein zerdrücken und mit Sauce binden.",
+      "4": "Knöderl mit Sauce oder Kochsud glatt pürieren, Erdäpfel und Karotten getrennt pürieren."
     },
-    "hinweis": "Die Vorlage reicht Heringssauce dazu. Milder ist eine helle Sauce aus dem Kochsud mit Erdäpfelpüree.",
+    "hinweis": "Mit magerem Rindsfaschiertem statt gemischtem, dazu Erdäpfel und Karotten. Die Vorlage reicht Heringssauce dazu; milder ist eine helle Sauce aus dem Kochsud.",
     "kaeseKannWegbleiben": false,
-    "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Klopse, Königsberger“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
+    "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Klopse, Königsberger“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert, mit Rindsfaschiertem, Erdäpfeln und Karotten; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
   },
   {
     "id": "h-rindfleisch-erdaepfel",
@@ -1591,65 +1602,68 @@
   },
   {
     "id": "h-huhn-gekocht",
-    "titel": "Gekochtes Huhn",
+    "titel": "Gekochtes Huhn mit Suppengemüse",
     "mahlzeit": "Hauptgericht",
     "minuten": 100,
     "portionen": 3,
     "zutaten": [
       { "menge": 1, "einheit": "Stk", "name": "Suppenhuhn (ca. 1,2 kg)", "abteilung": "Fleisch & Fisch" },
-      { "menge": 60, "einheit": "g", "name": "Wurzelwerk, gemischt", "abteilung": "Gemüse & Obst" },
+      { "menge": 300, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
+      { "menge": 150, "einheit": "g", "name": "Sellerie (Knolle)", "abteilung": "Gemüse & Obst" },
+      { "menge": 1, "einheit": "EL", "name": "Petersilie, gehackt", "abteilung": "Gemüse & Obst" },
       { "menge": 1500, "einheit": "ml", "name": "Wasser", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Salz", "abteilung": "Vorrat" }
     ],
     "schritte": [
-      "Wasser mit Wurzelwerk und Salz erhitzen.",
-      "Huhn hineinlegen und zugedeckt leise kochen, bis es weich ist. Ein junges Huhn braucht etwa 1 1/4 bis 1 1/2 Stunden.",
-      "Herausnehmen, Haut und Knochen entfernen und das Fleisch in Stücke teilen."
+      "Karotten und Sellerie schälen und in große Stücke schneiden. Wasser mit Salz erhitzen.",
+      "Huhn hineinlegen und zugedeckt leise kochen, bis es weich ist. Ein junges Huhn braucht etwa 1 1/4 bis 1 1/2 Stunden. Das Gemüse die letzten 30 Minuten mitkochen.",
+      "Huhn herausnehmen, Haut und Knochen entfernen und das Fleisch in Stücke teilen. Mit dem Gemüse und etwas Suppe anrichten und mit Petersilie bestreuen."
     ],
     "eigenschaften": ["laktosefrei","schonkost"],
     "enthaelt": ["sellerie"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Fleisch in Stücke von höchstens 1,5 cm schneiden und mit etwas Sauce feucht halten.",
-      "5": "Fleisch fein hacken (höchstens 4 mm) und mit Sauce binden.",
-      "4": "Fleisch mit etwas Suppe glatt pürieren."
+      "6": "Fleisch und Gemüse in Stücke von höchstens 1,5 cm schneiden und mit etwas Sauce feucht halten.",
+      "5": "Fleisch fein hacken (höchstens 4 mm), Gemüse zerdrücken und mit Sauce binden.",
+      "4": "Fleisch mit etwas Suppe glatt pürieren, Gemüse getrennt pürieren."
     },
-    "hinweis": "Die Suppe aufheben, sie ist die Grundlage für viele andere Rezepte.",
+    "hinweis": "Das Gemüse kocht mit und kommt mit auf den Teller. Die Suppe aufheben, sie ist die Grundlage für viele andere Rezepte. Dazu passen Erdäpfel, Reis oder Nudeln.",
     "kaeseKannWegbleiben": false,
-    "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Huhn, gekochtes“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
+    "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Huhn, gekochtes“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert, mit mehr Suppengemüse; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
   },
   {
     "id": "h-huhn-geschmort",
-    "titel": "Geschmortes Hendl mit Petersilie",
+    "titel": "Geschmortes Hendl mit Petersilie und Karotten",
     "mahlzeit": "Hauptgericht",
     "minuten": 80,
     "portionen": 3,
     "zutaten": [
       { "menge": 1, "einheit": "Stk", "name": "Hendl (ca. 1 kg)", "abteilung": "Fleisch & Fisch" },
-      { "menge": 50, "einheit": "g", "name": "Butter", "abteilung": "Kühlregal" },
+      { "menge": 20, "einheit": "g", "name": "Butter", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "Bund", "name": "Petersilie", "abteilung": "Gemüse & Obst" },
-      { "menge": 20, "einheit": "g", "name": "Speck", "abteilung": "Fleisch & Fisch" },
-      { "menge": 125, "einheit": "ml", "name": "Wasser", "abteilung": "Vorrat" },
+      { "menge": 450, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
+      { "menge": 1, "einheit": "Stk", "name": "Zwiebel", "abteilung": "Gemüse & Obst" },
+      { "menge": 250, "einheit": "ml", "name": "Wasser", "abteilung": "Vorrat" },
       { "menge": 2, "einheit": "TL", "name": "Speisestärke", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Salz", "abteilung": "Vorrat" }
     ],
     "schritte": [
-      "Hendl innen salzen, mit Petersilie und 10 g Butter füllen und zubinden.",
-      "In der restlichen Butter rundum anbraten, mit Speckscheiben belegen.",
+      "Hendl innen salzen, mit Petersilie füllen und zubinden.",
+      "In der Butter rundum anbraten. Karotten in dicke Scheiben und Zwiebel in Spalten schneiden und rund um das Hendl legen.",
       "Wasser nach und nach zugießen und zugedeckt 1 Stunde langsam schmoren.",
-      "Stärke mit 3 EL Wasser anrühren, den Saft damit binden und durch ein Sieb gießen."
+      "Hendl und Gemüse herausnehmen. Stärke mit 3 EL Wasser anrühren, den Saft damit binden und durch ein Sieb gießen. Hendl zerteilen und mit Gemüse und Saft servieren."
     ],
     "eigenschaften": [],
-    "enthaelt": ["milch","schwein"],
+    "enthaelt": ["milch"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Fleisch ohne Haut und Knochen in Stücke von höchstens 1,5 cm schneiden, mit Saft servieren.",
-      "5": "Fleisch ohne Haut fein hacken und mit Saft binden.",
-      "4": "Fleisch ohne Haut mit Saft glatt pürieren."
+      "6": "Fleisch ohne Haut und Knochen und die Karotten in Stücke von höchstens 1,5 cm schneiden, mit Saft servieren.",
+      "5": "Fleisch ohne Haut fein hacken, Karotten zerdrücken und mit Saft binden.",
+      "4": "Fleisch ohne Haut mit Saft glatt pürieren, Karotten getrennt pürieren."
     },
-    "hinweis": null,
+    "hinweis": "Sonntagsessen. Die Vorlage nimmt mehr Butter und belegt das Hendl mit Speck; hier schmort Gemüse mit. Wer die Haut nicht mitisst, spart viel Fett. Dazu passen Erdäpfel oder Reis.",
     "kaeseKannWegbleiben": false,
-    "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Huhn, junges, geschmort“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
+    "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Huhn, junges, geschmort“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert, mit weniger Butter, ohne Speck und mit Karotten; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
   },
   {
     "id": "h-lammreis",
@@ -1754,33 +1768,36 @@
   },
   {
     "id": "h-schellfisch",
-    "titel": "Gekochter Schellfisch mit brauner Butter",
+    "titel": "Gekochter Schellfisch mit brauner Butter, Erdäpfeln und Karotten",
     "mahlzeit": "Hauptgericht",
-    "minuten": 20,
+    "minuten": 35,
     "portionen": 3,
     "zutaten": [
       { "menge": 500, "einheit": "g", "name": "Schellfischfilet", "abteilung": "Tiefkühl" },
-      { "menge": 40, "einheit": "g", "name": "Butter", "abteilung": "Kühlregal" },
+      { "menge": 600, "einheit": "g", "name": "Erdäpfel, speckig", "abteilung": "Gemüse & Obst" },
+      { "menge": 450, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
+      { "menge": 30, "einheit": "g", "name": "Butter", "abteilung": "Kühlregal" },
+      { "menge": 1, "einheit": "EL", "name": "Petersilie, gehackt", "abteilung": "Gemüse & Obst" },
       { "menge": 2000, "einheit": "ml", "name": "Wasser", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "EL", "name": "Salz", "abteilung": "Vorrat" }
     ],
     "schritte": [
-      "Wasser mit dem Salz aufkochen.",
-      "Fisch auf Gräten prüfen, hineinlegen, einmal aufkochen und dann 8 bis 10 Minuten nur ziehen lassen.",
+      "Erdäpfel und Karotten schälen, in Stücke schneiden und in Salzwasser 20 Minuten weich kochen.",
+      "Wasser mit dem Salz aufkochen. Fisch auf Gräten prüfen, hineinlegen, einmal aufkochen und dann 8 bis 10 Minuten nur ziehen lassen.",
       "Butter in einem kleinen Topf erhitzen, bis sie hellbraun ist und nussig riecht.",
-      "Fisch abtropfen lassen und mit der braunen Butter servieren."
+      "Fisch abtropfen lassen, mit Erdäpfeln und Karotten anrichten, mit der braunen Butter beträufeln und mit Petersilie bestreuen."
     ],
     "eigenschaften": ["schonkost"],
     "enthaelt": ["fisch","milch"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Fisch zerfällt gabelweich. In Stücke von höchstens 1,5 cm teilen.",
-      "5": "Mit der Gabel fein zerdrücken und mit Butter und etwas Sud feucht halten.",
-      "4": "Mit etwas warmer Milch glatt pürieren."
+      "6": "Fisch zerfällt gabelweich. Fisch, Erdäpfel und Karotten in Stücke von höchstens 1,5 cm teilen.",
+      "5": "Fisch, Erdäpfel und Karotten mit der Gabel fein zerdrücken und mit Butter und etwas Sud feucht halten. Ohne Petersilie.",
+      "4": "Fisch mit etwas warmer Milch glatt pürieren, Erdäpfel und Karotten getrennt pürieren. Ohne Petersilie."
     },
-    "hinweis": "Die Vorlage kocht einen ganzen Fisch. Mit Filets ist es leichter, alle Gräten zu entfernen. Dazu passen Erdäpfel.",
+    "hinweis": "Die Vorlage kocht einen ganzen Fisch. Mit Filets ist es leichter, alle Gräten zu entfernen. Erdäpfel und Karotten machen daraus eine volle Mahlzeit.",
     "kaeseKannWegbleiben": false,
-    "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Schellfisch, gekocht“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
+    "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Schellfisch, gekocht“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert, um Erdäpfel und Karotten ergänzt; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
   },
   {
     "id": "h-fisch-gruen",
@@ -1856,7 +1873,7 @@
   },
   {
     "id": "h-aepfel-erdaepfel",
-    "titel": "Äpfel und Erdäpfel",
+    "titel": "Äpfel und Erdäpfel mit Spiegelei",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
     "portionen": 3,
@@ -1865,7 +1882,9 @@
       { "menge": 560, "einheit": "g", "name": "Äpfel", "abteilung": "Gemüse & Obst" },
       { "menge": 0.5, "einheit": "Stk", "name": "Zwiebel, klein", "abteilung": "Gemüse & Obst" },
       { "menge": 30, "einheit": "g", "name": "Speck", "abteilung": "Fleisch & Fisch" },
-      { "menge": 30, "einheit": "g", "name": "Zucker", "abteilung": "Vorrat" },
+      { "menge": 3, "einheit": "Stk", "name": "Eier", "abteilung": "Kühlregal" },
+      { "menge": 1, "einheit": "TL", "name": "Rapsöl", "abteilung": "Vorrat" },
+      { "menge": 10, "einheit": "g", "name": "Zucker", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "EL", "name": "Apfelessig", "abteilung": "Vorrat" },
       { "menge": 750, "einheit": "ml", "name": "Wasser", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Salz", "abteilung": "Vorrat" }
@@ -1874,51 +1893,56 @@
       "Erdäpfel schälen, würfeln und in der Hälfte des Wassers mit Salz weich kochen.",
       "Äpfel schälen, entkernen und im restlichen Wasser rasch weich kochen.",
       "Speck würfeln und auslassen, Zwiebel fein würfeln und darin goldgelb braten.",
-      "Erdäpfel und Äpfel mit Zucker, Salz und Essig vermischen und grob stampfen. Mit Speck und Zwiebel bestreuen."
+      "Erdäpfel und Äpfel mit Zucker, Salz und Essig vermischen und grob stampfen. Mit Speck und Zwiebel bestreuen.",
+      "Eier im Öl zu Spiegeleiern braten und daraufsetzen."
     ],
     "eigenschaften": ["laktosefrei"],
-    "enthaelt": ["schwein"],
+    "enthaelt": ["schwein","ei"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Fein stampfen, Speck sehr klein schneiden oder weglassen.",
-      "5": "Fein stampfen, ohne Speck.",
-      "4": "Glatt pürieren, ohne Speck und Zwiebel."
+      "6": "Fein stampfen, Speck sehr klein schneiden oder weglassen. Spiegelei ganz durchbraten und klein schneiden.",
+      "5": "Fein stampfen, ohne Speck. Statt Spiegelei weiches Rührei untermischen.",
+      "4": "Glatt pürieren, ohne Speck und Zwiebel. Statt Spiegelei weiches Rührei getrennt glatt pürieren."
     },
-    "hinweis": null,
+    "hinweis": "Das süß-pikante Gericht heißt in Deutschland „Himmel und Erde“. Das Spiegelei bringt das Eiweiß, dafür ist weniger Zucker drin als in der Vorlage.",
     "kaeseKannWegbleiben": false,
-    "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Äpfel und Kartoffeln“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
+    "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Äpfel und Kartoffeln“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert, mit weniger Zucker und Spiegelei; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
   },
   {
     "id": "h-birnen-speck",
-    "titel": "Birnen mit Speck",
+    "titel": "Birnen, Fisolen und Speck",
     "mahlzeit": "Hauptgericht",
     "minuten": 50,
     "portionen": 3,
     "zutaten": [
-      { "menge": 150, "einheit": "g", "name": "Speck, mager", "abteilung": "Fleisch & Fisch" },
-      { "menge": 750, "einheit": "g", "name": "Birnen", "abteilung": "Gemüse & Obst" },
+      { "menge": 90, "einheit": "g", "name": "Speck, mager", "abteilung": "Fleisch & Fisch" },
+      { "menge": 450, "einheit": "g", "name": "Fisolen", "abteilung": "Tiefkühl" },
+      { "menge": 600, "einheit": "g", "name": "Erdäpfel, speckig", "abteilung": "Gemüse & Obst" },
+      { "menge": 450, "einheit": "g", "name": "Birnen", "abteilung": "Gemüse & Obst" },
       { "menge": 750, "einheit": "ml", "name": "Wasser", "abteilung": "Vorrat" },
-      { "menge": 40, "einheit": "g", "name": "Zucker", "abteilung": "Vorrat" },
-      { "menge": 1.5, "einheit": "EL", "name": "Apfelessig", "abteilung": "Vorrat" },
+      { "menge": 1, "einheit": "TL", "name": "Bohnenkraut, getrocknet", "abteilung": "Vorrat" },
+      { "menge": 10, "einheit": "g", "name": "Zucker", "abteilung": "Vorrat" },
+      { "menge": 1, "einheit": "EL", "name": "Apfelessig", "abteilung": "Vorrat" },
       { "menge": 2, "einheit": "TL", "name": "Speisestärke", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Salz", "abteilung": "Vorrat" }
     ],
     "schritte": [
       "Speck im Stück im Wasser 20 Minuten kochen.",
-      "Birnen schälen, vierteln, entkernen und im Specksud weich kochen.",
-      "Mit Zucker und Essig abschmecken.",
-      "Stärke mit 3 EL Wasser anrühren, den Saft damit binden. Speck in dünne Scheiben schneiden und dazu servieren."
+      "Erdäpfel schälen und in Stücke schneiden. Mit Fisolen und Bohnenkraut in den Specksud geben und 15 Minuten kochen.",
+      "Birnen schälen, vierteln, entkernen, auf das Gemüse legen und zugedeckt 10 Minuten weich kochen.",
+      "Mit Zucker, Essig und Salz abschmecken. Stärke mit 3 EL Wasser anrühren und den Saft damit binden. Speck in dünne Scheiben schneiden und dazu servieren."
     ],
     "eigenschaften": ["laktosefrei"],
     "enthaelt": ["schwein"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Birnen sehr weich kochen und in Stücke von höchstens 1,5 cm schneiden, Speck sehr fein schneiden.",
-      "5": "Birnen zerdrücken, Speck sehr fein hacken und alles mit dem gebundenen Saft mischen."
+      "6": "Alles sehr weich kochen, Fisolen und Birnen in Stücke von höchstens 1,5 cm schneiden, Speck sehr fein schneiden.",
+      "5": "Birnen, Erdäpfel und Fisolen zerdrücken, Speck sehr fein hacken und alles mit dem gebundenen Saft mischen.",
+      "4": "Ohne Speck. Birnen, Erdäpfel und Fisolen mit dem Saft glatt pürieren und durch ein Sieb streichen."
     },
-    "hinweis": "Die Vorlage nimmt 60 g Zucker. Dazu passen Erdäpfel.",
+    "hinweis": "Süß-pikanter Eintopf aus Norddeutschland. Mit Fisolen und Erdäpfeln wird daraus eine volle Mahlzeit, dafür braucht es weniger Speck und Zucker als in der Vorlage.",
     "kaeseKannWegbleiben": false,
-    "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Birnen mit Speck“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
+    "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Birnen mit Speck“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert, um Fisolen und Erdäpfel ergänzt; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
   },
   {
     "id": "h-fisolen",
