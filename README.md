@@ -7,3 +7,12 @@ Rezepte für gut verdauliches Kochen, filterbar nach Bedürfnissen: IDDSI-Konsis
 - Einstellungen, Anpassungen, eigene Rezepte und Einkaufsliste bleiben im Browser des Geräts.
 
 Keine medizinische Beratung. Kostform und IDDSI-Stufe mit Logopädie bzw. Ärztin abstimmen.
+
+## Daten
+
+- `rezepte.json`: alle Rezepte, ein Eintrag pro Rezept mit ausgeschriebenen Feldnamen (titel, mahlzeit, zutaten, schritte, eigenschaften, enthaelt, konsistenz, quelle). Neue Rezepte und Änderungen kommen hier hinein.
+- `naehrwerte.json`: Nährwert-Richtwerte der Zutaten je 100 g. Eine Zutat gehört zum ersten Eintrag, mit dessen Name ihr Name beginnt, die Reihenfolge zählt also.
+- Die Zeichnungen stehen in `index.html` (PIC, nach Rezeptkennung).
+- Prüfen nach jeder Änderung: `node werkzeug/pruefen.js`
+
+Die Seite lädt beide Dateien beim Öffnen. Lokal ansehen daher über einen kleinen Webserver, zum Beispiel `python3 -m http.server`, nicht per Doppelklick.
