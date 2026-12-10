@@ -490,12 +490,14 @@
   },
   {
     "id": "erdaepfelgulasch",
-    "titel": "Erdäpfelgulasch ohne Wurst",
+    "titel": "Erdäpfelgulasch mit Bohnen und Räuchertofu",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
     "portionen": 3,
     "zutaten": [
-      { "menge": 800, "einheit": "g", "name": "Erdäpfel, speckig", "abteilung": "Gemüse & Obst" },
+      { "menge": 600, "einheit": "g", "name": "Erdäpfel, speckig", "abteilung": "Gemüse & Obst" },
+      { "menge": 240, "einheit": "g", "name": "Weiße Bohnen, gekocht (1 Dose)", "abteilung": "Vorrat" },
+      { "menge": 200, "einheit": "g", "name": "Räuchertofu", "abteilung": "Kühlregal" },
       { "menge": 2, "einheit": "Stk", "name": "Zwiebel", "abteilung": "Gemüse & Obst" },
       { "menge": 2, "einheit": "EL", "name": "Paprikapulver, edelsüß", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "EL", "name": "Paradeismark", "abteilung": "Vorrat" },
@@ -508,18 +510,18 @@
     "schritte": [
       "Zwiebel fein würfeln und im Öl bei mittlerer Hitze goldgelb rösten.",
       "Vom Herd ziehen, Paprikapulver und Paradeismark einrühren und sofort mit Suppe aufgießen, damit der Paprika nicht bitter wird.",
-      "Erdäpfel schälen, in 2 cm große Würfel schneiden und mit Majoran und Kümmel dazugeben.",
-      "Etwa 25 Minuten leise köcheln, bis die Erdäpfel weich sind und der Saft sämig ist. Mit einem Löffel Sauerrahm servieren."
+      "Erdäpfel schälen, in 2 cm große Würfel schneiden und mit Majoran und Kümmel dazugeben. Räuchertofu klein würfeln.",
+      "Etwa 20 Minuten leise köcheln, bis die Erdäpfel fast weich sind. Abgespülte Bohnen und Räuchertofu dazugeben und noch 5 Minuten mitkochen, bis der Saft sämig ist. Mit einem Löffel Sauerrahm servieren."
     ],
     "eigenschaften": ["vegetarisch","glutenfrei"],
-    "enthaelt": ["milch","sellerie"],
+    "enthaelt": ["milch","sellerie","soja"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Erdäpfel in Würfel von höchstens 1,5 cm schneiden und gabelweich kochen, Zwiebel sehr fein schneiden.",
-      "5": "Erdäpfel mit der Gabel fein zerdrücken und mit dem Saft binden.",
-      "4": "Mit dem Saft glatt pürieren. Nicht zu lange mixen, sonst wird es zäh, lieber durch ein Sieb streichen."
+      "6": "Erdäpfel und Räuchertofu in Würfel von höchstens 1,5 cm schneiden und gabelweich kochen, Zwiebel sehr fein schneiden, Bohnen leicht andrücken.",
+      "5": "Erdäpfel, Bohnen und Räuchertofu mit der Gabel fein zerdrücken und mit dem Saft binden.",
+      "4": "Mit dem Saft glatt pürieren und durch ein Sieb streichen (Bohnenschalen). Nicht zu lange mixen, sonst wird es zäh."
     },
-    "hinweis": null,
+    "hinweis": "Bohnen und Räuchertofu bringen das Eiweiß und den rauchigen Geschmack, den sonst die Wurst gibt. Wer keinen Tofu mag, nimmt die doppelte Menge Bohnen.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
@@ -559,35 +561,37 @@
   },
   {
     "id": "polenta",
-    "titel": "Cremige Polenta mit Paradeiser-Gemüse",
+    "titel": "Cremige Polenta mit Paradeiser-Bohnen-Gemüse",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
     "portionen": 3,
     "zutaten": [
       { "menge": 180, "einheit": "g", "name": "Polenta (Maisgrieß)", "abteilung": "Vorrat" },
-      { "menge": 800, "einheit": "ml", "name": "Klare Gemüsesuppe, glutenfrei", "abteilung": "Vorrat" },
+      { "menge": 400, "einheit": "ml", "name": "Klare Gemüsesuppe, glutenfrei", "abteilung": "Vorrat" },
+      { "menge": 400, "einheit": "ml", "name": "Milch", "abteilung": "Kühlregal" },
       { "menge": 300, "einheit": "g", "name": "Zucchini", "abteilung": "Gemüse & Obst" },
       { "menge": 200, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
       { "menge": 400, "einheit": "g", "name": "Paradeiser, stückig (Dose)", "abteilung": "Vorrat" },
+      { "menge": 240, "einheit": "g", "name": "Weiße Bohnen, gekocht (1 Dose)", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Stk", "name": "Zwiebel", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "EL", "name": "Olivenöl", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "TL", "name": "Oregano", "abteilung": "Vorrat" }
     ],
     "schritte": [
       "Zwiebel, Karotten und Zucchini klein würfeln und im Öl 5 Minuten dünsten.",
-      "Paradeiser und Oregano dazugeben und 15 Minuten leise köcheln, bis das Gemüse weich ist.",
-      "Suppe aufkochen, Polenta unter Rühren einrieseln lassen und bei kleiner Hitze 10 Minuten quellen lassen, öfter umrühren.",
+      "Paradeiser und Oregano dazugeben und 15 Minuten leise köcheln, bis das Gemüse weich ist. Abgespülte Bohnen dazugeben und 5 Minuten erwärmen.",
+      "Suppe und Milch aufkochen, Polenta unter Rühren einrieseln lassen und bei kleiner Hitze 10 Minuten quellen lassen, öfter umrühren.",
       "Polenta auf Teller geben und das Gemüse darauf verteilen."
     ],
-    "eigenschaften": ["vegan","vegetarisch","laktosefrei","glutenfrei","diabetes"],
-    "enthaelt": ["sellerie"],
+    "eigenschaften": ["vegetarisch","glutenfrei","diabetes"],
+    "enthaelt": ["milch","sellerie"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Gemüse schälen, in Stücke von höchstens 1,5 cm schneiden und gabelweich kochen. Polenta weich und cremig halten.",
-      "5": "Gemüse sehr fein hacken und in der Sauce weich kochen, Polenta mit etwas mehr Suppe cremig halten.",
-      "4": "Gemüse pürieren und durch ein Sieb streichen. Polenta mit mehr Suppe glatt und cremig rühren, sie dickt beim Abkühlen nach."
+      "6": "Gemüse schälen, in Stücke von höchstens 1,5 cm schneiden und gabelweich kochen, Bohnen leicht andrücken. Polenta weich und cremig halten.",
+      "5": "Gemüse sehr fein hacken und in der Sauce weich kochen, Bohnen zerdrücken. Polenta mit etwas mehr Suppe cremig halten.",
+      "4": "Gemüse mit den Bohnen pürieren und durch ein Sieb streichen. Polenta mit mehr Suppe glatt und cremig rühren, sie dickt beim Abkühlen nach."
     },
-    "hinweis": null,
+    "hinweis": "Milch in der Polenta und Bohnen im Gemüse bringen das Eiweiß. Mit Sojadrink statt Milch ist das Gericht vegan.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
@@ -1805,35 +1809,37 @@
   },
   {
     "id": "h-apfelreis",
-    "titel": "Apfelreis",
+    "titel": "Apfelreis mit Topfen",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
     "portionen": 3,
     "zutaten": [
-      { "menge": 190, "einheit": "g", "name": "Rundkornreis", "abteilung": "Vorrat" },
+      { "menge": 170, "einheit": "g", "name": "Rundkornreis", "abteilung": "Vorrat" },
       { "menge": 3, "einheit": "Stk", "name": "Äpfel", "abteilung": "Gemüse & Obst" },
       { "menge": 10, "einheit": "g", "name": "Butter", "abteilung": "Kühlregal" },
       { "menge": 30, "einheit": "g", "name": "Zucker", "abteilung": "Vorrat" },
-      { "menge": 750, "einheit": "ml", "name": "Wasser", "abteilung": "Vorrat" },
+      { "menge": 600, "einheit": "ml", "name": "Milch", "abteilung": "Kühlregal" },
+      { "menge": 200, "einheit": "ml", "name": "Wasser", "abteilung": "Vorrat" },
+      { "menge": 250, "einheit": "g", "name": "Magertopfen", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "Prise", "name": "Orangenschale, unbehandelt", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "Prise", "name": "Zimt, Salz", "abteilung": "Vorrat" }
     ],
     "schritte": [
       "Äpfel schälen, entkernen und in Stücke schneiden.",
       "Reis in der Butter kurz anschwitzen.",
-      "Äpfel, Wasser, die Hälfte vom Zucker, Orangenschale und Salz dazugeben und zugedeckt etwa 25 Minuten weich kochen.",
-      "Mit dem restlichen Zucker und Zimt bestreuen."
+      "Äpfel, Milch, Wasser, die Hälfte vom Zucker, Orangenschale und Salz dazugeben und zugedeckt bei kleiner Hitze etwa 30 Minuten weich kochen, öfter umrühren.",
+      "Etwas abkühlen lassen, den Topfen unterheben und mit dem restlichen Zucker und Zimt bestreuen."
     ],
     "eigenschaften": ["vegetarisch","schonkost"],
     "enthaelt": ["milch"],
     "konsistenz": {
       "7": "Wie beschrieben.",
       "6": "Reis sehr weich und feucht kochen, Äpfel zerdrücken.",
-      "4": "Mit etwas warmer Milch glatt pürieren und durch ein Sieb streichen."
+      "4": "Mit dem Topfen und etwas warmer Milch glatt pürieren und durch ein Sieb streichen."
     },
-    "hinweis": "Süßes Hauptgericht. Die Vorlage kocht die Apfelschalen aus und nimmt den Sud als Kochwasser.",
+    "hinweis": "Süße Hauptspeise: am besten nach einer Gemüsesuppe. Milch und Topfen bringen das Eiweiß; die Vorlage kocht den Reis nur in Wasser und nimmt den Sud der Apfelschalen.",
     "kaeseKannWegbleiben": false,
-    "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Apfelreis“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
+    "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Apfelreis“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert, mit Milch und Topfen ergänzt; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
   },
   {
     "id": "h-aepfel-erdaepfel",
@@ -2190,7 +2196,7 @@
   },
   {
     "id": "h-gerste-zwetschken",
-    "titel": "Rollgerste mit Dörrzwetschken",
+    "titel": "Rollgerste mit Dörrzwetschken und Topfencreme",
     "mahlzeit": "Hauptgericht",
     "minuten": 60,
     "portionen": 3,
@@ -2201,24 +2207,27 @@
       { "menge": 40, "einheit": "g", "name": "Zucker", "abteilung": "Vorrat" },
       { "menge": 750, "einheit": "ml", "name": "Wasser", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Zimt, Salz", "abteilung": "Vorrat" },
-      { "menge": 1, "einheit": "Prise", "name": "Zitronenschale, unbehandelt", "abteilung": "Gemüse & Obst" }
+      { "menge": 1, "einheit": "Prise", "name": "Zitronenschale, unbehandelt", "abteilung": "Gemüse & Obst" },
+      { "menge": 250, "einheit": "g", "name": "Magertopfen", "abteilung": "Kühlregal" },
+      { "menge": 100, "einheit": "ml", "name": "Milch", "abteilung": "Kühlregal" },
+      { "menge": 1, "einheit": "Pkg", "name": "Vanillezucker", "abteilung": "Vorrat" }
     ],
     "schritte": [
       "Rollgerste in der Butter anschwitzen, mit der Hälfte des Wassers und Salz etwa 45 Minuten weich quellen lassen.",
       "Dörrzwetschken mit dem restlichen Wasser, der Hälfte vom Zucker, Zimt und Zitronenschale 15 Minuten weich kochen.",
       "Zwetschken mit der Rollgerste vermischen.",
-      "Mit dem restlichen Zucker und Zimt bestreuen."
+      "Topfen mit Milch und Vanillezucker cremig rühren. Die Rollgerste mit dem restlichen Zucker und Zimt bestreuen und mit der Topfencreme servieren."
     ],
     "eigenschaften": ["vegetarisch"],
     "enthaelt": ["gluten","milch"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "5": "Rollgerste sehr weich kochen, Zwetschken pürieren und untermischen.",
-      "4": "Alles zusammen glatt pürieren und durch ein Sieb streichen."
+      "5": "Rollgerste sehr weich kochen, Zwetschken pürieren und untermischen. Topfencreme dazu.",
+      "4": "Alles zusammen mit der Topfencreme glatt pürieren und durch ein Sieb streichen."
     },
-    "hinweis": "Süßes Hauptgericht. Die Vorlage nimmt doppelt so viel Zucker.",
+    "hinweis": "Süße Hauptspeise: am besten nach einer Gemüsesuppe. Die Topfencreme bringt das Eiweiß. Die Vorlage nimmt doppelt so viel Zucker.",
     "kaeseKannWegbleiben": false,
-    "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Graupen mit Pflaumen“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
+    "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Graupen mit Pflaumen“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert, um eine Topfencreme ergänzt; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
   },
   {
     "id": "h-gruene-erdaepfel",
@@ -2727,35 +2736,36 @@
   },
   {
     "id": "e-kuerbisrisotto",
-    "titel": "Kürbisrisotto",
+    "titel": "Kürbisrisotto mit Erbsen",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
     "portionen": 3,
     "zutaten": [
-      { "menge": 250, "einheit": "g", "name": "Rundkornreis (Risotto)", "abteilung": "Vorrat" },
+      { "menge": 220, "einheit": "g", "name": "Rundkornreis (Risotto)", "abteilung": "Vorrat" },
       { "menge": 500, "einheit": "g", "name": "Kürbis (Hokkaido)", "abteilung": "Gemüse & Obst" },
+      { "menge": 200, "einheit": "g", "name": "Erbsen", "abteilung": "Tiefkühl" },
       { "menge": 1, "einheit": "Stk", "name": "Zwiebel", "abteilung": "Gemüse & Obst" },
       { "menge": 900, "einheit": "ml", "name": "Klare Gemüsesuppe", "abteilung": "Vorrat" },
       { "menge": 20, "einheit": "g", "name": "Butter", "abteilung": "Kühlregal" },
-      { "menge": 40, "einheit": "g", "name": "Parmesan, gerieben", "abteilung": "Kühlregal" },
+      { "menge": 60, "einheit": "g", "name": "Parmesan, gerieben", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "EL", "name": "Olivenöl", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Salz, Muskat", "abteilung": "Vorrat" }
     ],
     "schritte": [
       "Kürbis entkernen und klein würfeln, Zwiebel fein würfeln. Beides im Öl 5 Minuten dünsten.",
       "Reis dazugeben und kurz mitrühren.",
-      "Heiße Suppe schöpferweise angießen und unter Rühren etwa 20 Minuten kochen, bis der Reis weich und cremig ist.",
+      "Heiße Suppe schöpferweise angießen und unter Rühren etwa 20 Minuten kochen, bis der Reis weich und cremig ist. In den letzten 5 Minuten die Erbsen mitkochen.",
       "Butter und Parmesan einrühren und abschmecken."
     ],
     "eigenschaften": ["vegetarisch"],
     "enthaelt": ["milch","sellerie"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Kürbis schälen. Mit mehr Suppe sehr weich und cremig kochen.",
-      "5": "Kürbis schälen. Sehr weich kochen und den Kürbis zerdrücken, feucht halten.",
+      "6": "Kürbis schälen. Mit mehr Suppe sehr weich und cremig kochen, Erbsen andrücken.",
+      "5": "Kürbis schälen. Sehr weich kochen, Kürbis und Erbsen zerdrücken, feucht halten.",
       "4": "Kürbis schälen. Glatt pürieren und durch ein Sieb streichen."
     },
-    "hinweis": "Der Käse kann wegbleiben, dann etwas mehr Butter nehmen.",
+    "hinweis": "Erbsen und Parmesan bringen das Eiweiß. Der Käse kann wegbleiben, dann etwas mehr Butter nehmen und zum Schluss 150 g Topfen einrühren.",
     "kaeseKannWegbleiben": true,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
@@ -2862,14 +2872,15 @@
   },
   {
     "id": "e-gnocchi-spinat",
-    "titel": "Gnocchi mit Spinat-Rahm-Sauce",
+    "titel": "Gnocchi mit Spinat-Topfen-Sauce",
     "mahlzeit": "Hauptgericht",
     "minuten": 20,
     "portionen": 3,
     "zutaten": [
       { "menge": 600, "einheit": "g", "name": "Gnocchi", "abteilung": "Kühlregal" },
       { "menge": 450, "einheit": "g", "name": "Blattspinat", "abteilung": "Tiefkühl" },
-      { "menge": 200, "einheit": "ml", "name": "Kochobers", "abteilung": "Kühlregal" },
+      { "menge": 100, "einheit": "ml", "name": "Kochobers", "abteilung": "Kühlregal" },
+      { "menge": 250, "einheit": "g", "name": "Magertopfen", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "Stk", "name": "Zwiebel, klein", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "Stk", "name": "Knoblauchzehe", "abteilung": "Gemüse & Obst" },
       { "menge": 10, "einheit": "g", "name": "Butter", "abteilung": "Kühlregal" },
@@ -2878,7 +2889,7 @@
     "schritte": [
       "Zwiebel und Knoblauch fein würfeln und in der Butter glasig dünsten.",
       "Spinat dazugeben und auftauen lassen, Kochobers angießen und 5 Minuten köcheln.",
-      "Mit Salz und Muskat würzen.",
+      "Vom Herd nehmen, den Topfen glatt einrühren und mit Salz und Muskat würzen. Nicht mehr kochen, sonst flockt der Topfen aus.",
       "Gnocchi nach Packung in Salzwasser kochen, abgießen und mit der Sauce mischen."
     ],
     "eigenschaften": ["vegetarisch"],
@@ -2887,9 +2898,9 @@
       "7": "Wie beschrieben.",
       "6": "Gnocchi halbieren und sehr weich kochen, Spinat fein pürieren.",
       "5": "Gnocchi fein zerdrücken und mit der pürierten Sauce binden.",
-      "4": "Spinatsauce glatt pürieren. Statt Gnocchi Erdäpfelpüree nehmen, Gnocchi werden beim Pürieren zäh."
+      "4": "Spinatsauce mit dem Topfen glatt pürieren. Statt Gnocchi Erdäpfelpüree nehmen, Gnocchi werden beim Pürieren zäh."
     },
-    "hinweis": "Mehr Eiweiß: ein weiches Ei dazu oder 150 g Hüttenkäse unterrühren.",
+    "hinweis": "Topfen statt der Hälfte vom Obers: mehr Eiweiß, weniger Fett, gleich cremig. Dazu passt ein weiches Ei.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
@@ -3369,12 +3380,12 @@
       { "menge": 1, "einheit": "Stk", "name": "Paprika, rot", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "Stk", "name": "Paprika, gelb", "abteilung": "Gemüse & Obst" },
       { "menge": 400, "einheit": "g", "name": "Paradeiser, stückig (Dose)", "abteilung": "Vorrat" },
-      { "menge": 240, "einheit": "g", "name": "Weiße Bohnen, gekocht (1 Dose)", "abteilung": "Vorrat" },
+      { "menge": 480, "einheit": "g", "name": "Weiße Bohnen, gekocht (2 Dosen)", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Stk", "name": "Zwiebel", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "Stk", "name": "Knoblauchzehe", "abteilung": "Gemüse & Obst" },
       { "menge": 2, "einheit": "EL", "name": "Olivenöl", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "TL", "name": "Thymian", "abteilung": "Vorrat" },
-      { "menge": 6, "einheit": "Scheiben", "name": "Weißbrot", "abteilung": "Brot" },
+      { "menge": 3, "einheit": "Scheiben", "name": "Weißbrot", "abteilung": "Brot" },
       { "menge": 1, "einheit": "Prise", "name": "Salz", "abteilung": "Vorrat" }
     ],
     "schritte": [
@@ -3391,7 +3402,7 @@
       "5": "Fein zerdrücken und mit der Sauce binden. Ohne Brot.",
       "4": "Pürieren und durch ein Sieb streichen. Ohne Brot."
     },
-    "hinweis": "Aus Südfrankreich. Die Bohnen bringen das Eiweiß.",
+    "hinweis": "Aus Südfrankreich. Zwei Dosen Bohnen machen das Gemüse zur vollen Mahlzeit und bringen das Eiweiß.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
@@ -3991,7 +4002,7 @@
       { "menge": 1, "einheit": "TL", "name": "Oregano, getrocknet", "abteilung": "Vorrat" },
       { "menge": 350, "einheit": "ml", "name": "Klare Gemüsesuppe", "abteilung": "Vorrat" },
       { "menge": 120, "einheit": "g", "name": "Reis", "abteilung": "Vorrat" },
-      { "menge": 360, "einheit": "g", "name": "Kidneybohnen, gekocht (1½ Dosen)", "abteilung": "Vorrat" }
+      { "menge": 480, "einheit": "g", "name": "Kidneybohnen, gekocht (2 Dosen)", "abteilung": "Vorrat" }
     ],
     "schritte": [
       "Zwiebel würfeln und im Öl bei mittlerer Hitze 5 Minuten weich dünsten.",
@@ -4008,7 +4019,7 @@
       "5": "Bohnen fein zerdrücken, Reis sehr weich kochen und mit etwas Suppe feucht halten.",
       "4": "Pürieren und durch ein Sieb streichen (Bohnenschalen)."
     },
-    "hinweis": "Gemüsegericht mit viel pflanzlichem Eiweiß. Bohnen abspülen spart Salz. Dazu passt gedämpfter Brokkoli. Die Vorlage nimmt Schnellkoch-Naturreis.",
+    "hinweis": "Gemüsegericht mit viel pflanzlichem Eiweiß, hier mit etwas mehr Bohnen als in der Vorlage. Bohnen abspülen spart Salz. Dazu passt gedämpfter Brokkoli. Die Vorlage nimmt Schnellkoch-Naturreis.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "freie-quelle", "text": "Nach „Red Beans and Rice“, National Heart, Lung, and Blood Institute (NHLBI) der US-Gesundheitsbehörde NIH, herzgesunde Rezepte, gemeinfrei (Public Domain). Übersetzt, auf 3 Portionen und metrische Mengen umgerechnet und an hiesige Zutaten angepasst; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/red-beans-and-rice" }
   },
@@ -4279,18 +4290,20 @@
   },
   {
     "id": "g-schwammerl-penne",
-    "titel": "Vollkorn-Penne mit Champignons",
+    "titel": "Vollkorn-Penne mit Champignons und Erbsen",
     "mahlzeit": "Hauptgericht",
     "minuten": 30,
     "portionen": 3,
     "zutaten": [
-      { "menge": 170, "einheit": "g", "name": "Nudeln (Vollkorn-Penne)", "abteilung": "Vorrat" },
+      { "menge": 200, "einheit": "g", "name": "Nudeln (Vollkorn-Penne)", "abteilung": "Vorrat" },
       { "menge": 1.5, "einheit": "EL", "name": "Olivenöl", "abteilung": "Vorrat" },
-      { "menge": 170, "einheit": "g", "name": "Champignons", "abteilung": "Gemüse & Obst" },
+      { "menge": 300, "einheit": "g", "name": "Champignons", "abteilung": "Gemüse & Obst" },
+      { "menge": 150, "einheit": "g", "name": "Erbsen", "abteilung": "Tiefkühl" },
       { "menge": 0.5, "einheit": "Stk", "name": "Zwiebel", "abteilung": "Gemüse & Obst" },
       { "menge": 2, "einheit": "Stk", "name": "Knoblauchzehe", "abteilung": "Gemüse & Obst" },
       { "menge": 300, "einheit": "ml", "name": "Klare Gemüsesuppe", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "TL", "name": "Thymian, getrocknet", "abteilung": "Vorrat" },
+      { "menge": 200, "einheit": "g", "name": "Magertopfen", "abteilung": "Kühlregal" },
       { "menge": 20, "einheit": "g", "name": "Parmesan, gerieben", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "Prise", "name": "Salz", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Pfeffer", "abteilung": "Vorrat" }
@@ -4299,18 +4312,18 @@
       "Nudeln in reichlich Wasser knapp bissfest kochen.",
       "Champignons schneiden und im Öl 5 Minuten braten.",
       "Zwiebel in feine Streifen schneiden, Knoblauch hacken und beides 3 Minuten mitbraten.",
-      "Suppe, Salz, Pfeffer und Thymian einrühren und den Bratensatz lösen.",
-      "Nudeln abgießen, in die Sauce geben und etwa 3 Minuten köcheln, bis die Flüssigkeit aufgesogen ist. Mit Parmesan bestreuen."
+      "Suppe, Erbsen, Salz, Pfeffer und Thymian einrühren, den Bratensatz lösen und 3 Minuten köcheln.",
+      "Nudeln abgießen, in die Sauce geben und etwa 3 Minuten köcheln, bis die Flüssigkeit fast aufgesogen ist. Vom Herd nehmen, den Topfen unterrühren und mit Parmesan bestreuen."
     ],
     "eigenschaften": ["vegetarisch"],
     "enthaelt": ["gluten","milch"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Nudeln sehr weich kochen und klein schneiden, Champignons fein hacken.",
-      "5": "Nudeln und Champignons fein hacken und mit Sauce feucht halten.",
-      "4": "Champignons mit Sauce pürieren, statt Nudeln glattes Erdäpfelpüree."
+      "6": "Nudeln sehr weich kochen und klein schneiden, Champignons fein hacken, Erbsen zerdrücken.",
+      "5": "Nudeln und Champignons fein hacken, Erbsen zerdrücken und mit Sauce feucht halten.",
+      "4": "Champignons und Erbsen mit Sauce und Topfen pürieren und durch ein Sieb streichen, statt Nudeln glattes Erdäpfelpüree."
     },
-    "hinweis": "Der Käse kann wegbleiben, dann ist das Gericht vegan. Die Vorlage nimmt etwas Rotwein und Hühnersuppe, hier ohne Alkohol mit Gemüsesuppe. Wenig Eiweiß: dazu passt ein Joghurt als Nachspeise.",
+    "hinweis": "Der Käse kann wegbleiben. Erbsen und Topfen bringen das Eiweiß; den Topfen erst abseits vom Herd einrühren, sonst flockt er aus. Die Vorlage nimmt etwas Rotwein und Hühnersuppe, hier ohne Alkohol mit Gemüsesuppe.",
     "kaeseKannWegbleiben": true,
     "quelle": { "art": "freie-quelle", "text": "Nach „Mushroom Penne“, National Heart, Lung, and Blood Institute (NHLBI) der US-Gesundheitsbehörde NIH, herzgesunde Rezepte, gemeinfrei (Public Domain). Übersetzt, auf 3 Portionen und metrische Mengen umgerechnet und an hiesige Zutaten angepasst; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/mushroom-penne" }
   },
@@ -4572,17 +4585,18 @@
   },
   {
     "id": "e-wokgemuese",
-    "titel": "Wokgemüse mit Reis",
+    "titel": "Wokgemüse mit Tofu und Reis",
     "mahlzeit": "Hauptgericht",
     "minuten": 30,
     "portionen": 3,
     "zutaten": [
       { "menge": 180, "einheit": "g", "name": "Reis", "abteilung": "Vorrat" },
+      { "menge": 300, "einheit": "g", "name": "Tofu, natur", "abteilung": "Kühlregal" },
       { "menge": 250, "einheit": "g", "name": "Chinakohl", "abteilung": "Gemüse & Obst" },
       { "menge": 200, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "Stk", "name": "Paprika, rot", "abteilung": "Gemüse & Obst" },
       { "menge": 2, "einheit": "Stk", "name": "Jungzwiebel", "abteilung": "Gemüse & Obst" },
-      { "menge": 1, "einheit": "EL", "name": "Rapsöl", "abteilung": "Vorrat" },
+      { "menge": 2, "einheit": "EL", "name": "Rapsöl", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "TL", "name": "Ingwer, frisch gerieben", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "Stk", "name": "Knoblauchzehe", "abteilung": "Gemüse & Obst" },
       { "menge": 2, "einheit": "EL", "name": "Sojasauce", "abteilung": "Vorrat" },
@@ -4594,19 +4608,20 @@
     "schritte": [
       "Reis nach Packung kochen.",
       "Chinakohl in Streifen, Karotten in dünne Scheiben, Paprika in Streifen und Jungzwiebel in Ringe schneiden.",
-      "Öl in einer großen Pfanne oder im Wok stark erhitzen. Karotten und Paprika 4 Minuten unter Rühren braten, dann Chinakohl und Jungzwiebel 2 Minuten mitbraten.",
-      "Ingwer, gehackten Knoblauch und Sojasauce kurz unterrühren.",
+      "Tofu trocken tupfen, in 1,5 cm große Würfel schneiden und in der Hälfte vom Öl rundum goldbraun braten. Herausnehmen.",
+      "Restliches Öl in der Pfanne oder im Wok stark erhitzen. Karotten und Paprika 4 Minuten unter Rühren braten, dann Chinakohl und Jungzwiebel 2 Minuten mitbraten.",
+      "Ingwer, gehackten Knoblauch und Sojasauce kurz unterrühren und den Tofu wieder dazugeben.",
       "Mit Sesamöl, Kräutern, Sesam und nach Geschmack Chili abrunden und mit Reis servieren."
     ],
     "eigenschaften": ["vegan","vegetarisch","laktosefrei"],
     "enthaelt": ["soja","gluten","sesam"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Gemüse klein schneiden und mit einem Schuss Wasser zugedeckt ganz weich dünsten. Ohne Sesamkörner.",
-      "5": "Gemüse fein hacken, Reis sehr weich kochen und mit etwas Suppe feucht halten. Ohne Sesamkörner.",
-      "4": "Gemüse weich dünsten und pürieren, Reis getrennt mit Suppe glatt pürieren. Ohne Sesamkörner."
+      "6": "Gemüse klein schneiden und mit einem Schuss Wasser zugedeckt ganz weich dünsten. Tofu nicht braten, sondern in kleinen Würfeln mitdünsten. Ohne Sesamkörner.",
+      "5": "Gemüse fein hacken, Tofu fein zerdrücken, Reis sehr weich kochen und mit etwas Suppe feucht halten. Ohne Sesamkörner.",
+      "4": "Gemüse weich dünsten und mit dem Tofu pürieren, Reis getrennt mit Suppe glatt pürieren. Ohne Sesamkörner."
     },
-    "hinweis": "Viel Gemüse mit wenig Öl. Zutaten und Gewürze wie beim Vorbild. Wenig Eiweiß: wer mag, brät zum Schluss drei verquirlte Eier mit oder gibt Tofuwürfel dazu. Alles gibt es im Supermarkt, der Asia-Laden ist nicht nötig.",
+    "hinweis": "Viel Gemüse mit wenig Öl, der Tofu bringt das Eiweiß. Statt Tofu passen auch drei verquirlte Eier, die zum Schluss mitgebraten werden. Alles gibt es im Supermarkt, der Asia-Laden ist nicht nötig.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "nach-vorbild", "text": "Eigenrezept der Rezeptkiste (CC0). Grundbausteine und Nährwert-Richtung nach dem Vorbild „Wok-Gemüse“ auf gesundheit.gv.at, dem Gesundheitsportal des österreichischen Gesundheitsministeriums. Mengen, Zubereitung und Text sind neu geschrieben.", "link": "https://www.gesundheit.gv.at/leben/ernaehrung/gesunde-rezepte/huelsenfruechte/wok-gemuese.html" }
   },
@@ -4938,7 +4953,7 @@
   },
   {
     "id": "e-krautfleckerl",
-    "titel": "Krautfleckerl",
+    "titel": "Krautfleckerl mit Schnittlauchtopfen",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
     "portionen": 3,
@@ -4950,23 +4965,27 @@
       { "menge": 1, "einheit": "TL", "name": "Zucker", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "TL", "name": "Kümmel, ganz oder gemahlen", "abteilung": "Vorrat" },
       { "menge": 150, "einheit": "ml", "name": "Klare Gemüsesuppe", "abteilung": "Vorrat" },
+      { "menge": 250, "einheit": "g", "name": "Magertopfen", "abteilung": "Kühlregal" },
+      { "menge": 3, "einheit": "EL", "name": "Milch", "abteilung": "Kühlregal" },
+      { "menge": 1, "einheit": "Bund", "name": "Schnittlauch", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "Prise", "name": "Salz, Pfeffer", "abteilung": "Vorrat" }
     ],
     "schritte": [
       "Kraut in kleine Quadrate schneiden, Zwiebel fein würfeln.",
       "Zucker im Öl hell karamellisieren, Zwiebel und Kraut dazugeben und unter Rühren 10 Minuten anrösten.",
       "Kümmel, Salz, Pfeffer und Suppe dazugeben und zugedeckt 20 Minuten weich dünsten.",
-      "Fleckerl nach Packung kochen, abgießen und unter das Kraut mischen."
+      "Fleckerl nach Packung kochen, abgießen und unter das Kraut mischen.",
+      "Topfen mit Milch glatt rühren, Schnittlauch in Röllchen schneiden und unterrühren, salzen. Zu den Krautfleckerln servieren."
     ],
-    "eigenschaften": ["vegan","vegetarisch","laktosefrei"],
-    "enthaelt": ["gluten"],
+    "eigenschaften": ["vegetarisch"],
+    "enthaelt": ["gluten","milch"],
     "konsistenz": {
       "7": "Wie beschrieben.",
       "6": "Kraut sehr fein schneiden und 10 Minuten länger dünsten, Fleckerl sehr weich kochen. Kümmel gemahlen.",
-      "5": "Alles fein hacken und mit etwas Suppe feucht halten.",
-      "4": "Kraut pürieren und durch ein Sieb streichen, statt Fleckerl glattes Erdäpfelpüree."
+      "5": "Alles fein hacken und mit etwas Suppe feucht halten. Topfen ohne Schnittlauch dazu.",
+      "4": "Kraut pürieren und durch ein Sieb streichen, statt Fleckerl glattes Erdäpfelpüree. Topfen ohne Schnittlauch glatt rühren."
     },
-    "hinweis": "Wiener Klassiker. Wenig Eiweiß: dazu passt ein Joghurt oder eine Topfencreme als Nachspeise. Kraut kann blähen, Kümmel hilft.",
+    "hinweis": "Wiener Klassiker. Die Krautfleckerl bleiben, wie sie sind; der Schnittlauchtopfen dazu bringt das Eiweiß. Ohne Topfen ist das Gericht vegan. Kraut kann blähen, Kümmel hilft.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
@@ -5304,17 +5323,17 @@
     "zutaten": [
       { "menge": 150, "einheit": "g", "name": "Erdäpfel, mehlig", "abteilung": "Gemüse & Obst" },
       { "menge": 2, "einheit": "EL", "name": "Rapsöl", "abteilung": "Vorrat" },
-      { "menge": 150, "einheit": "g", "name": "Paradeiser, stückig (Dose)", "abteilung": "Vorrat" },
-      { "menge": 300, "einheit": "g", "name": "Kichererbsen, gekocht (gut 1 Dose)", "abteilung": "Vorrat" },
+      { "menge": 250, "einheit": "g", "name": "Paradeiser, stückig (Dose)", "abteilung": "Vorrat" },
+      { "menge": 480, "einheit": "g", "name": "Kichererbsen, gekocht (2 Dosen)", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "TL", "name": "Zucker", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "TL", "name": "Kreuzkümmel, gemahlen", "abteilung": "Vorrat" },
       { "menge": 0.5, "einheit": "TL", "name": "Kurkuma", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "TL", "name": "Koriander, gemahlen", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Zimt", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Chili (nach Geschmack)", "abteilung": "Vorrat" },
-      { "menge": 100, "einheit": "ml", "name": "Wasser", "abteilung": "Vorrat" },
+      { "menge": 150, "einheit": "ml", "name": "Wasser", "abteilung": "Vorrat" },
       { "menge": 2, "einheit": "EL", "name": "Koriander, frisch gehackt", "abteilung": "Gemüse & Obst" },
-      { "menge": 180, "einheit": "g", "name": "Reis (Basmati)", "abteilung": "Vorrat" },
+      { "menge": 150, "einheit": "g", "name": "Reis (Basmati)", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Salz, Pfeffer", "abteilung": "Vorrat" }
     ],
     "schritte": [
@@ -5332,7 +5351,7 @@
       "5": "Kichererbsen fein zerdrücken, die Schalen möglichst entfernen, Reis sehr weich kochen.",
       "4": "Kichererbsen mit der Sauce glatt pürieren und durch ein Sieb streichen, Reis getrennt pürieren."
     },
-    "hinweis": "Die zerdrückten Erdäpfel binden die Sauce. Das Vorbild nimmt viel mehr Öl und eine fertige Gewürzmischung. Hier ist es weniger Öl, und die Gewürze gibt es einzeln im Supermarkt. Statt Reis passt auch Fladenbrot.",
+    "hinweis": "Die zerdrückten Erdäpfel binden die Sauce, reichlich Kichererbsen bringen das Eiweiß. Das Vorbild nimmt viel mehr Öl und eine fertige Gewürzmischung. Hier ist es weniger Öl, und die Gewürze gibt es einzeln im Supermarkt. Statt Reis passt auch Fladenbrot, dazu ein Löffel Joghurt.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "nach-vorbild", "text": "Eigenrezept der Rezeptkiste (CC0). Grundrezept, Schlüsselzutaten und Gewürze nach dem Vorbild „Chana Masala“ auf gesundheit.gv.at, dem Gesundheitsportal des österreichischen Gesundheitsministeriums. Mengen für 3 Portionen, Zubereitung und Text sind neu geschrieben.", "link": "https://www.gesundheit.gv.at/leben/ernaehrung/gesunde-rezepte/huelsenfruechte/chana-masala.html" }
   },
@@ -6288,7 +6307,7 @@
   },
   {
     "id": "e-jambalaya",
-    "titel": "Gemüse-Jambalaya (kreolische Reispfanne)",
+    "titel": "Gemüse-Jambalaya mit Bohnen (kreolische Reispfanne)",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
     "portionen": 3,
@@ -6300,7 +6319,8 @@
       { "menge": 200, "einheit": "g", "name": "Melanzani", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "Stk", "name": "Paprika, grün", "abteilung": "Gemüse & Obst" },
       { "menge": 140, "einheit": "g", "name": "Mais, abgetropft", "abteilung": "Vorrat" },
-      { "menge": 100, "einheit": "g", "name": "Erbsen", "abteilung": "Tiefkühl" },
+      { "menge": 150, "einheit": "g", "name": "Erbsen", "abteilung": "Tiefkühl" },
+      { "menge": 240, "einheit": "g", "name": "Kidneybohnen, gekocht (1 Dose)", "abteilung": "Vorrat" },
       { "menge": 150, "einheit": "g", "name": "Brokkoli", "abteilung": "Gemüse & Obst" },
       { "menge": 100, "einheit": "ml", "name": "Klare Gemüsesuppe", "abteilung": "Vorrat" },
       { "menge": 250, "einheit": "g", "name": "Paradeiser", "abteilung": "Gemüse & Obst" },
@@ -6312,17 +6332,17 @@
       "Reis in Salzwasser gar kochen und abseihen.",
       "Knoblauch und Zwiebel hacken und im Öl anbraten. Gewürfelte Melanzani und Paprika, Mais, Erbsen und kleine Brokkoliröschen kurz mitdünsten.",
       "Suppe, gewürfelte Paradeiser, Paradeismark und Chili dazugeben und 15 bis 20 Minuten bei schwacher Hitze köcheln.",
-      "Den Reis untermischen, 3 Minuten ziehen lassen und mit Salz und Pfeffer abschmecken."
+      "Den Reis und die abgespülten Bohnen untermischen, 5 Minuten heiß werden lassen und mit Salz und Pfeffer abschmecken."
     ],
     "eigenschaften": ["vegan","vegetarisch","laktosefrei"],
     "enthaelt": [],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Gemüse klein würfeln und sehr weich kochen, Paprika häuten, ohne Mais.",
-      "5": "Gemüse fein zerdrücken, Reis sehr weich kochen, ohne Mais.",
+      "6": "Gemüse klein würfeln und sehr weich kochen, Paprika häuten, Bohnen andrücken, ohne Mais.",
+      "5": "Gemüse und Bohnen fein zerdrücken, Reis sehr weich kochen, ohne Mais.",
       "4": "Gemüse und Reis getrennt pürieren und durch ein Sieb streichen."
     },
-    "hinweis": "Mehr Reis als beim Vorbild, damit es eine Hauptspeise wird, und Mais aus der Dose statt Babymais. Wenig Eiweiß: dazu passt ein Joghurt als Nachspeise.",
+    "hinweis": "Mehr Reis als beim Vorbild, damit es eine Hauptspeise wird, und Mais aus der Dose statt Babymais. Rote Bohnen gehören in der kreolischen Küche oft dazu und bringen hier das Eiweiß.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "nach-vorbild", "text": "Eigenrezept der Rezeptkiste (CC0). Grundrezept, Schlüsselzutaten und Gewürze nach dem Vorbild „Gemüse-Jambalaya“ auf gesundheit.gv.at, dem Gesundheitsportal des österreichischen Gesundheitsministeriums. Mengen für 3 Portionen, Zubereitung und Text sind neu geschrieben.", "link": "https://www.gesundheit.gv.at/leben/ernaehrung/gesunde-rezepte/eintoepfe-vegetarisch/gemuese-jambalaya.html" }
   },
@@ -6339,30 +6359,32 @@
       { "menge": 2, "einheit": "EL", "name": "Paprikapulver, edelsüß", "abteilung": "Vorrat" },
       { "menge": 2, "einheit": "EL", "name": "Essig (Weißweinessig)", "abteilung": "Vorrat" },
       { "menge": 600, "einheit": "ml", "name": "Wasser", "abteilung": "Vorrat" },
-      { "menge": 450, "einheit": "g", "name": "Erdäpfel, speckig", "abteilung": "Gemüse & Obst" },
+      { "menge": 350, "einheit": "g", "name": "Erdäpfel, speckig", "abteilung": "Gemüse & Obst" },
       { "menge": 450, "einheit": "g", "name": "Weißkraut", "abteilung": "Gemüse & Obst" },
       { "menge": 120, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
       { "menge": 120, "einheit": "g", "name": "Sellerie (Knolle)", "abteilung": "Gemüse & Obst" },
+      { "menge": 480, "einheit": "g", "name": "Weiße Bohnen, gekocht (2 Dosen)", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "TL", "name": "Kümmel, ganz oder gemahlen", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "TL", "name": "Majoran, getrocknet", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "TL", "name": "Speisestärke", "abteilung": "Vorrat" },
-      { "menge": 1, "einheit": "Prise", "name": "Salz, Pfeffer", "abteilung": "Vorrat" }
+      { "menge": 1, "einheit": "Prise", "name": "Salz, Pfeffer", "abteilung": "Vorrat" },
+      { "menge": 150, "einheit": "g", "name": "Sauerrahm", "abteilung": "Kühlregal" }
     ],
     "schritte": [
       "Zwiebel und Knoblauch hacken und im Butterschmalz anschwitzen. Vom Herd ziehen, Paprikapulver einrühren und sofort mit Essig und Wasser ablöschen.",
       "Karotten und Sellerie würfeln und 5 Minuten kochen.",
       "Kraut in Streifen und Erdäpfel in Würfel schneiden, mit Kümmel und Majoran dazugeben und 20 Minuten weich kochen.",
-      "Stärke mit wenig kaltem Wasser anrühren, einrühren und kurz aufkochen. Mit Salz und Pfeffer abschmecken."
+      "Abgespülte Bohnen dazugeben und 5 Minuten mitkochen. Stärke mit wenig kaltem Wasser anrühren, einrühren und kurz aufkochen. Mit Salz und Pfeffer abschmecken und mit einem Löffel Sauerrahm servieren."
     ],
     "eigenschaften": ["vegetarisch"],
     "enthaelt": ["milch","sellerie"],
     "konsistenz": {
       "7": "Wie beschrieben.",
-      "6": "Kraut sehr fein schneiden, alles 10 Minuten länger kochen, Kümmel gemahlen.",
+      "6": "Kraut sehr fein schneiden, alles 10 Minuten länger kochen, Bohnen leicht andrücken, Kümmel gemahlen.",
       "5": "Grob zerdrücken, nur wenig Flüssigkeit im Teller.",
-      "4": "Glatt pürieren und durch ein Sieb streichen."
+      "4": "Glatt pürieren und durch ein Sieb streichen (Bohnenschalen)."
     },
-    "hinweis": "Wenig Eiweiß: dazu passt ein Löffel Sauerrahm oder ein Paar Frankfurter. Mit Öl statt Butterschmalz vegan.",
+    "hinweis": "Die Bohnen bringen das Eiweiß und machen den Eintopf zur vollen Mahlzeit. Mit Öl statt Butterschmalz und ohne Sauerrahm vegan. Kraut und Bohnen können blähen, Kümmel hilft.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "nach-vorbild", "text": "Eigenrezept der Rezeptkiste (CC0). Grundrezept, Schlüsselzutaten und Gewürze nach dem Vorbild „Ungarischer Krauteintopf“ auf gesundheit.gv.at, dem Gesundheitsportal des österreichischen Gesundheitsministeriums. Mengen für 3 Portionen, Zubereitung und Text sind neu geschrieben.", "link": "https://www.gesundheit.gv.at/leben/ernaehrung/gesunde-rezepte/eintoepfe-vegetarisch/ungarischer-krauteintopf.html" }
   },
