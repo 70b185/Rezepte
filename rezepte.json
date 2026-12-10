@@ -46,9 +46,9 @@
       { "menge": 200, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
       { "menge": 150, "einheit": "g", "name": "Erbsen", "abteilung": "Tiefkühl" },
       { "menge": 600, "einheit": "ml", "name": "Klare Hühnersuppe", "abteilung": "Vorrat" },
-      { "menge": 30, "einheit": "g", "name": "Butter", "abteilung": "Kühlregal" },
+      { "menge": 20, "einheit": "g", "name": "Butter", "abteilung": "Kühlregal" },
       { "menge": 30, "einheit": "g", "name": "Weizenmehl", "abteilung": "Vorrat" },
-      { "menge": 100, "einheit": "ml", "name": "Schlagobers", "abteilung": "Kühlregal" },
+      { "menge": 100, "einheit": "ml", "name": "Kochobers", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "TL", "name": "Zitronensaft", "abteilung": "Vorrat" },
       { "menge": 200, "einheit": "g", "name": "Reis", "abteilung": "Vorrat" }
     ],
@@ -57,7 +57,7 @@
       "Hühnerbrust in der heißen Suppe 15 Minuten leise ziehen lassen, herausnehmen und klein schneiden.",
       "Karotten in Scheiben 8 Minuten in der Suppe garen, Erbsen 3 Minuten mitgaren. Abgießen, Suppe auffangen.",
       "Butter schmelzen, Mehl darin anschwitzen, 500 ml Suppe nach und nach einrühren, 5 Minuten köcheln.",
-      "Schlagobers und Zitronensaft einrühren, Fleisch und Gemüse zurück in die Sauce geben."
+      "Kochobers und Zitronensaft einrühren, Fleisch und Gemüse zurück in die Sauce geben."
     ],
     "eigenschaften": ["diabetes","schonkost"],
     "enthaelt": ["milch","gluten","sellerie"],
@@ -93,7 +93,7 @@
       "Lachs in 3 Stücke teilen, auf Gräten prüfen, in wenig Öl bei mittlerer Hitze 4 Minuten je Seite braten.",
       "Milch und Butter erwärmen, Erdäpfel abgießen und damit zu Püree stampfen. Mit Zitrone servieren."
     ],
-    "eigenschaften": ["glutenfrei","diabetes","schonkost"],
+    "eigenschaften": ["glutenfrei","diabetes"],
     "enthaelt": ["fisch","milch"],
     "konsistenz": {
       "7": "Wie beschrieben.",
@@ -101,7 +101,7 @@
       "5": "Lachs mit der Gabel fein zerdrücken und mit etwas Püree oder heller Sauce binden. Spinat sehr fein hacken und gut abtropfen lassen.",
       "4": "Lachs mit etwas warmer Milch glatt pürieren, Spinat pürieren und wenn nötig andicken. Püree ohne Bröckerl. Getrennt anrichten."
     },
-    "hinweis": null,
+    "hinweis": "Lachs ist ein fetter Fisch mit wertvollen Omega-3-Fettsäuren. Wer Fettes schlecht verträgt, nimmt Seelachs oder Zander.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
@@ -1714,19 +1714,19 @@
     "zutaten": [
       { "menge": 300, "einheit": "g", "name": "Seelachsfilet", "abteilung": "Tiefkühl" },
       { "menge": 0.5, "einheit": "Stk", "name": "Zwiebel, klein", "abteilung": "Gemüse & Obst" },
-      { "menge": 20, "einheit": "g", "name": "Butter", "abteilung": "Kühlregal" },
+      { "menge": 10, "einheit": "g", "name": "Butter", "abteilung": "Kühlregal" },
       { "menge": 30, "einheit": "g", "name": "Weizenmehl, glatt", "abteilung": "Vorrat" },
       { "menge": 190, "einheit": "ml", "name": "Milch", "abteilung": "Kühlregal" },
       { "menge": 2, "einheit": "Stk", "name": "Eier", "abteilung": "Kühlregal" },
       { "menge": 30, "einheit": "g", "name": "Semmelbrösel", "abteilung": "Vorrat" },
-      { "menge": 3, "einheit": "EL", "name": "Rapsöl", "abteilung": "Vorrat" },
+      { "menge": 2, "einheit": "EL", "name": "Rapsöl", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Salz, Pfeffer", "abteilung": "Vorrat" }
     ],
     "schritte": [
       "Fisch in Salzwasser 8 Minuten garziehen lassen, abtropfen, auf Gräten prüfen und zerpflücken.",
       "Zwiebel fein hacken und in Butter weich dünsten, 20 g Mehl und die Milch dazugeben und zu einer dicken Sauce kochen. Vom Herd nehmen und einen Dotter einrühren.",
       "Fisch untermischen, würzen und kalt stellen.",
-      "Laibchen formen, in restlichem Mehl, verquirltem Ei und Bröseln wenden und im Öl goldgelb backen. Auf Küchenpapier abtropfen."
+      "Laibchen formen, in restlichem Mehl, verquirltem Ei und Bröseln wenden und in einer beschichteten Pfanne im Öl bei mittlerer Hitze goldgelb braten. Auf Küchenpapier abtropfen."
     ],
     "eigenschaften": [],
     "enthaelt": ["fisch","gluten","milch","ei"],
@@ -1735,7 +1735,7 @@
       "6": "Ohne Panier nur in wenig Butter hell braten. In Stücke von höchstens 1,5 cm teilen und mit Sauce servieren.",
       "5": "Die Fischmasse ohne Panier erwärmen, fein zerdrücken und mit etwas Sauce feucht halten."
     },
-    "hinweis": null,
+    "hinweis": "In der beschichteten Pfanne reicht wenig Öl. Dazu passen Erdäpfel und Salat oder gedünstetes Gemüse.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Fischkoteletten“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
   },
@@ -2358,7 +2358,7 @@
       "Erbsen 3 Minuten in wenig Salzwasser kochen.",
       "Milch und Butter erwärmen, Erdäpfel abgießen und damit zu einem glatten Püree stampfen. Mit Zitrone servieren."
     ],
-    "eigenschaften": ["schonkost"],
+    "eigenschaften": [],
     "enthaelt": ["fisch","gluten","milch"],
     "konsistenz": {
       "7": "Wie beschrieben.",
@@ -2956,7 +2956,8 @@
       { "menge": 350, "einheit": "g", "name": "Lachsfilet ohne Haut", "abteilung": "Fleisch & Fisch" },
       { "menge": 700, "einheit": "g", "name": "Erdäpfel, speckig", "abteilung": "Gemüse & Obst" },
       { "menge": 300, "einheit": "g", "name": "Blattspinat", "abteilung": "Tiefkühl" },
-      { "menge": 200, "einheit": "ml", "name": "Kochobers", "abteilung": "Kühlregal" },
+      { "menge": 100, "einheit": "ml", "name": "Kochobers", "abteilung": "Kühlregal" },
+      { "menge": 100, "einheit": "ml", "name": "Milch", "abteilung": "Kühlregal" },
       { "menge": 2, "einheit": "Stk", "name": "Eier", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "Bund", "name": "Dille", "abteilung": "Gemüse & Obst" },
       { "menge": 10, "einheit": "g", "name": "Butter", "abteilung": "Kühlregal" },
@@ -2966,7 +2967,7 @@
       "Rohr auf 180 °C Umluft vorheizen. Erdäpfel schälen, in dünne Scheiben schneiden und 8 Minuten vorkochen.",
       "Spinat auftauen und gut ausdrücken. Lachs auf Gräten prüfen und in 2 cm große Würfel schneiden.",
       "Erdäpfel, Spinat und Lachs in eine gebutterte Form schichten.",
-      "Kochobers mit Eiern, gehackter Dille, Salz und Muskat verquirlen, darübergießen und 30 Minuten backen."
+      "Kochobers und Milch mit Eiern, gehackter Dille, Salz und Muskat verquirlen, darübergießen und 30 Minuten backen."
     ],
     "eigenschaften": [],
     "enthaelt": ["fisch","milch","ei"],
@@ -3322,7 +3323,7 @@
       { "menge": 600, "einheit": "g", "name": "Erdäpfel, speckig", "abteilung": "Gemüse & Obst" },
       { "menge": 5, "einheit": "Stk", "name": "Eier", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "Stk", "name": "Zwiebel", "abteilung": "Gemüse & Obst" },
-      { "menge": 3, "einheit": "EL", "name": "Olivenöl", "abteilung": "Vorrat" },
+      { "menge": 2, "einheit": "EL", "name": "Olivenöl", "abteilung": "Vorrat" },
       { "menge": 450, "einheit": "g", "name": "Paradeiser", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "EL", "name": "Olivenöl", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "TL", "name": "Apfelessig", "abteilung": "Vorrat" },
@@ -4128,7 +4129,7 @@
       "Fisch in 3 Stücke teilen, auflegen und zugedeckt bei kleiner Hitze etwa 5 Minuten garen, bis er sich leicht zerteilen lässt.",
       "Fisch mit Gemüse und Sud in tiefen Tellern servieren."
     ],
-    "eigenschaften": ["schonkost"],
+    "eigenschaften": [],
     "enthaelt": ["fisch","milch"],
     "konsistenz": {
       "7": "Wie beschrieben.",
@@ -4136,7 +4137,7 @@
       "5": "Fisch und Gemüse fein zerdrücken und mit Sud feucht halten.",
       "4": "Fisch und Gemüse getrennt mit etwas Sud glatt pürieren."
     },
-    "hinweis": "Mild, fettarm und leicht verdaulich. Statt Kabeljau geht auch Seelachs.",
+    "hinweis": "Mild und fettarm. Lauch kann blähen; wer ihn nicht verträgt, nimmt mehr Karotten oder Zucchini. Statt Kabeljau geht auch Seelachs.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "freie-quelle", "text": "Nach „Braised Cod With Leeks“, National Heart, Lung, and Blood Institute (NHLBI) der US-Gesundheitsbehörde NIH, herzgesunde Rezepte, gemeinfrei (Public Domain). Übersetzt, auf 3 Portionen und metrische Mengen umgerechnet und an hiesige Zutaten angepasst; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/braised-cod-leeks" }
   },
@@ -4290,7 +4291,7 @@
       "Huhn herausnehmen. Sauce am Herd aufkochen, Kräuter und Zitronensaft einrühren.",
       "Stärke mit Sauerrahm glatt rühren, einrühren, einmal aufkochen und vom Herd nehmen. Abschmecken und über das Huhn geben."
     ],
-    "eigenschaften": ["schonkost"],
+    "eigenschaften": [],
     "enthaelt": ["sellerie","milch"],
     "konsistenz": {
       "7": "Wie beschrieben.",
@@ -4298,7 +4299,7 @@
       "5": "Fleisch fein hacken, Gemüse zerdrücken und mit der Sauce binden.",
       "4": "Fleisch und Gemüse mit Sauce glatt pürieren und durch ein Sieb streichen."
     },
-    "hinweis": "Helles Schmorgericht mit viel Gemüse und wenig Fett. Ohne Rohr geht es auch zugedeckt am Herd bei kleiner Hitze.",
+    "hinweis": "Helles Schmorgericht mit viel Gemüse und wenig Fett. Ohne Rohr geht es auch zugedeckt am Herd bei kleiner Hitze. Lauch, Zwiebel und Champignons verträgt nicht jede Person gut.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "freie-quelle", "text": "Nach „Chicken and Mushroom Fricassee“, National Heart, Lung, and Blood Institute (NHLBI) der US-Gesundheitsbehörde NIH, herzgesunde Rezepte, gemeinfrei (Public Domain). Übersetzt, auf 3 Portionen und metrische Mengen umgerechnet und an hiesige Zutaten angepasst; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/chicken-and-mushroom-fricassee" }
   },
@@ -4584,7 +4585,7 @@
       "Mit zwei Löffeln 9 Häufchen auf das Blech setzen und flach drücken.",
       "15 bis 20 Minuten goldgelb backen. Joghurt mit Schnittlauch, Zitronensaft und Salz verrühren und dazu servieren."
     ],
-    "eigenschaften": ["vegetarisch","schonkost"],
+    "eigenschaften": ["vegetarisch"],
     "enthaelt": ["milch","ei","gluten"],
     "konsistenz": {
       "7": "Wie beschrieben.",
@@ -4592,7 +4593,7 @@
       "5": "Laibchen fein zerdrücken und mit Joghurtsauce binden.",
       "4": "Die Masse sehr glatt mixen, durch ein Sieb streichen und in einer Form zugedeckt stocken lassen. Mit Sauce servieren."
     },
-    "hinweis": "Viel Eiweiß ohne Fleisch und ohne Käse, mit wenig Fett, weil im Rohr gebacken. Geht auch mit Kichererbsen. Dazu passt Salat oder gedünstetes Gemüse.",
+    "hinweis": "Viel Eiweiß ohne Fleisch und ohne Käse, mit wenig Fett, weil im Rohr gebacken. Geht auch mit Kichererbsen. Dazu passt Salat oder gedünstetes Gemüse. Bohnen können blähen.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "nach-vorbild", "text": "Eigenrezept der Rezeptkiste (CC0). Grundbausteine und Nährwert-Richtung nach dem Vorbild „Minifladen“ auf gesundheit.gv.at, dem Gesundheitsportal des österreichischen Gesundheitsministeriums. Mengen, Zubereitung und Text sind neu geschrieben.", "link": "https://www.gesundheit.gv.at/leben/ernaehrung/gesunde-rezepte/huelsenfruechte/minifladen.html" }
   },
@@ -4713,7 +4714,7 @@
       "Mit Suppe ablöschen, vom Herd nehmen, restlichen Joghurt und geschnittenes Basilikum einrühren, salzen und pfeffern.",
       "Mit Reis und Salat servieren."
     ],
-    "eigenschaften": ["schonkost"],
+    "eigenschaften": [],
     "enthaelt": ["milch"],
     "konsistenz": {
       "7": "Wie beschrieben.",
@@ -4721,7 +4722,7 @@
       "5": "Fleisch fein hacken und mit Sauce binden, Reis sehr weich. Statt Salat weich gedünstete Zucchini oder Karotten.",
       "4": "Fleisch mit Sauce glatt pürieren, Reis und gedünstetes Gemüse getrennt pürieren."
     },
-    "hinweis": "Mager und eiweißreich. Der Joghurt darf nicht mehr kochen, sonst flockt er aus.",
+    "hinweis": "Mager und eiweißreich. Der Joghurt darf nicht mehr kochen, sonst flockt er aus. Wer Rohkost und Paprika schlecht verträgt, isst dazu gedünstete Karotten oder Zucchini.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "nach-vorbild", "text": "Eigenrezept der Rezeptkiste (CC0). Grundrezept, Schlüsselzutaten und Gewürze nach dem Vorbild „Putengeschnetzeltes mit Reis“ auf gesundheit.gv.at, dem Gesundheitsportal des österreichischen Gesundheitsministeriums. Mengen für 3 Portionen, Zubereitung und Text sind neu geschrieben.", "link": "https://www.gesundheit.gv.at/leben/ernaehrung/gesunde-rezepte/fleisch-gefluegel/putengeschnetzeltes-reis.html" }
   },
@@ -5113,7 +5114,7 @@
       "Paprikapulver und Paradeismark kurz einrühren und sofort mit der Suppe aufgießen.",
       "Reis, Paprikawürfel, Erbsen, Majoran, Salz und Pfeffer dazugeben, einmal aufkochen und zugedeckt bei kleinster Hitze 20 Minuten ausdünsten lassen."
     ],
-    "eigenschaften": ["laktosefrei","schonkost"],
+    "eigenschaften": ["laktosefrei"],
     "enthaelt": [],
     "konsistenz": {
       "7": "Wie beschrieben.",
@@ -5121,7 +5122,7 @@
       "5": "Fleisch fein hacken, Reis mit mehr Suppe sehr weich kochen.",
       "4": "Fleisch mit Suppe pürieren, Reis und Gemüse getrennt pürieren und durch ein Sieb streichen."
     },
-    "hinweis": "Alles aus einem Topf, mit reichlich Paprika und Erbsen. Mit Schweinefleisch ist es das klassische Reisfleisch, mit Huhn magerer.",
+    "hinweis": "Alles aus einem Topf, mit reichlich Paprika und Erbsen. Mit Schweinefleisch ist es das klassische Reisfleisch, mit Huhn magerer. Paprika verträgt nicht jede Person gut; gehäutet ist er bekömmlicher.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
@@ -6794,7 +6795,7 @@
       "Fisch salzen, pfeffern und mit Zitronensaft beträufeln. Im Öl auf jeder Seite 3 Minuten braten.",
       "Fisch auf dem Püree anrichten."
     ],
-    "eigenschaften": ["schonkost"],
+    "eigenschaften": [],
     "enthaelt": ["fisch","milch"],
     "konsistenz": {
       "7": "Wie beschrieben.",
@@ -7756,14 +7757,14 @@
     "zutaten": [
       { "menge": 750, "einheit": "ml", "name": "Klare Gemüsesuppe", "abteilung": "Vorrat" },
       { "menge": 200, "einheit": "g", "name": "Hühnerbrust", "abteilung": "Fleisch & Fisch" },
-      { "menge": 120, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
-      { "menge": 150, "einheit": "g", "name": "Lauch", "abteilung": "Gemüse & Obst" },
+      { "menge": 200, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
+      { "menge": 100, "einheit": "g", "name": "Zucchini", "abteilung": "Gemüse & Obst" },
       { "menge": 150, "einheit": "g", "name": "Erbsen", "abteilung": "Tiefkühl" },
       { "menge": 150, "einheit": "g", "name": "Suppennudeln", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "EL", "name": "Schnittlauch, geschnitten", "abteilung": "Gemüse & Obst" }
     ],
     "schritte": [
-      "Suppe aufkochen. Hühnerbrust in kleine Stücke, Karotten und Lauch in dünne Ringe schneiden und dazugeben.",
+      "Suppe aufkochen. Hühnerbrust in kleine Stücke, Karotten in dünne Scheiben und Zucchini in kleine Würfel schneiden und dazugeben.",
       "10 Minuten leise köcheln.",
       "Erbsen und Nudeln dazugeben und kochen, bis die Nudeln gar sind.",
       "Mit Schnittlauch bestreuen."
@@ -7777,7 +7778,7 @@
       "4": "Weniger Flüssigkeit nehmen, sehr fein pürieren und durch ein Sieb streichen, bis die Suppe auf dem Löffel die Form hält.",
       "3": "Fein pürieren, durch ein Sieb streichen und mit Flüssigkeit verdünnen, bis die Suppe langsam vom Löffel fließt."
     },
-    "hinweis": "Sättigender Eintopf in 25 Minuten.",
+    "hinweis": "Sättigender Eintopf in 25 Minuten. Das Vorbild nimmt Lauch; mit Karotten und Zucchini ist der Topf bekömmlicher.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "nach-vorbild", "text": "Eigenrezept der Rezeptkiste (CC0). Grundrezept, Schlüsselzutaten und Gewürze nach dem Vorbild „Suppentopf mit Huhn“ auf gesundheit.gv.at, dem Gesundheitsportal des österreichischen Gesundheitsministeriums. Mengen für 3 Portionen, Zubereitung und Text sind neu geschrieben.", "link": "https://www.gesundheit.gv.at/leben/ernaehrung/gesunde-rezepte/suppen/huhn-suppentopf.html" }
   },
@@ -8054,8 +8055,7 @@
     "zutaten": [
       { "menge": 450, "einheit": "g", "name": "Seelachsfilet", "abteilung": "Fleisch & Fisch" },
       { "menge": 300, "einheit": "g", "name": "Karotten", "abteilung": "Gemüse & Obst" },
-      { "menge": 200, "einheit": "g", "name": "Zucchini", "abteilung": "Gemüse & Obst" },
-      { "menge": 150, "einheit": "g", "name": "Lauch", "abteilung": "Gemüse & Obst" },
+      { "menge": 350, "einheit": "g", "name": "Zucchini", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "Stk", "name": "Zitrone", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "EL", "name": "Olivenöl", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "EL", "name": "Dille, gehackt", "abteilung": "Gemüse & Obst" },
@@ -8064,7 +8064,7 @@
     ],
     "schritte": [
       "Backrohr auf 200 °C vorheizen. Reis nach Packung kochen.",
-      "Karotten und Zucchini in feine Stifte, Lauch in dünne Ringe schneiden.",
+      "Karotten und Zucchini in feine Stifte schneiden.",
       "Drei große Bögen Backpapier auflegen. Gemüse darauf verteilen, salzen, den Fisch daraufsetzen und mit Salz, Pfeffer, Dille, Öl und je einer Zitronenscheibe belegen.",
       "Das Papier zu Packerln falten und die Ränder gut eindrehen.",
       "Auf einem Blech 20 Minuten garen und im Packerl mit dem Reis servieren."
@@ -8853,7 +8853,6 @@
       { "menge": 500, "einheit": "g", "name": "Weißkraut", "abteilung": "Gemüse & Obst" },
       { "menge": 400, "einheit": "g", "name": "Erdäpfel, speckig", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "Stk", "name": "Zwiebel", "abteilung": "Gemüse & Obst" },
-      { "menge": 1, "einheit": "EL", "name": "Rapsöl", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "EL", "name": "Paprikapulver, edelsüß", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "EL", "name": "Paradeismark", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "TL", "name": "Kümmel, gemahlen", "abteilung": "Vorrat" },
@@ -8863,7 +8862,7 @@
     ],
     "schritte": [
       "Zwiebel hacken, Kraut in feine Streifen schneiden, Erdäpfel schälen und klein würfeln.",
-      "Faschiertes im Öl krümelig anbraten, Zwiebel kurz mitrösten.",
+      "Faschiertes ohne zusätzliches Fett in einer beschichteten Pfanne krümelig anbraten, Zwiebel kurz mitrösten.",
       "Paradeismark einrühren, vom Herd ziehen, Paprikapulver dazugeben und mit der Suppe aufgießen.",
       "Kraut, Erdäpfel und Kümmel dazugeben und zugedeckt 25 Minuten weich dünsten.",
       "Mit Salz und Pfeffer abschmecken und mit einem Löffel Sauerrahm servieren."
@@ -8903,7 +8902,7 @@
       "Fein pürieren, Sauerrahm einrühren und mit Salz, Pfeffer und Muskat abschmecken.",
       "Mit Schnittlauch bestreuen."
     ],
-    "eigenschaften": ["vegetarisch","schonkost"],
+    "eigenschaften": ["vegetarisch"],
     "enthaelt": ["milch"],
     "konsistenz": {
       "7": "Wie beschrieben.",
