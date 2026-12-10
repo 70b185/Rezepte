@@ -66,19 +66,21 @@ function menge(a,e){
   return !m?'':a.f===1?'gleich viel':'ca. '+zahl(m[0],m[1]);
 }
 /* Ersetzt eine Rezeptzutat [Menge, Einheit, Name, Abteilung], wenn für sie eine Alternative gewählt ist.
-   Die getauschte Zeile merkt sich hinten das Original: [.., Name, Menge, Einheit]. */
+   Die getauschte Zeile merkt sich hinten das Original und die Nummer der Alternative: [.., Name, Menge, Einheit, Nummer]. */
 function tausch(z,wahl){
   const i=wahl[z[2]];if(i==null)return z;
   const r=regel(z[2]),a=r&&r.alt[i];if(!a||!z[0])return z;
   const m=um(a,z[0],z[1]);if(!m)return z;
-  return [m[0],m[1],a.z||a.n,a.d||z[3],z[2],z[0],z[1]];
+  return [m[0],m[1],a.z||a.n,a.d||z[3],z[2],z[0],z[1],i];
 }
-/* Knopf und Fenster für eine Zeile der Einkaufsliste. e = {n: Name, u: Einheit, q: Menge; nach einem Tausch
-   o/ou/oq = Original}, k = Schlüssel der Zeile, wahl = gewählte Alternativen (Name -> Nummer) oder null, wenn hier nichts wählbar ist. */
-function html(e,k,i,wahl){
+/* Knopf und Fenster für eine Zutatenzeile. e = {n: Name, u: Einheit, q: Menge; nach einem Tausch o/ou/oq = Original
+   und oi = Nummer der gewählten Alternative}. id = eindeutige Kennung des Fensters, wo = 'liste' oder 'rezept',
+   waehlbar = false, wenn hier nichts getauscht werden kann (eigene Einträge). */
+const FUSS={liste:'„Nehmen“ ersetzt die Zutat in allen Rezepten unter „Gekocht wird“. Die Nährwerte rechnen mit. ',rezept:'„Nehmen“ ersetzt die Zutat in diesem Rezept. Nährwerte und Einkaufsliste rechnen mit. '};
+function html(e,id,wo,waehlbar){
   const on=e.o||e.n,r=regel(on);if(!r)return '';
-  const o=offen.has(on),id='alt'+i,g=wahl?wahl[on]:null,eo=e.o?{n:on,u:e.ou,q:e.oq}:e;
-  return `<button class="altb" type="button" data-alt="${esc(on)}" aria-expanded="${o}" aria-controls="${id}">${e.o?'Getauscht':'Alternativen'}</button><div class="altp" id="${id}"${o?'':' hidden'}><p class="alth">Statt ${esc(on)} geht auch:</p>${r.alt.map((a,j)=>{const m=menge(a,eo),geht=wahl&&(!eo.q||um(a,eo.q,eo.u));return `<div class="alta${g===j?' on':''}"><div class="altn"><b>${esc(a.n)}</b>${m?`<span>${esc(m)}</span>`:''}</div><p>${esc(a.wie)}</p><p class="altc"><b>Was sich ändert:</b> ${esc(a.neu)}</p><p class="altq">Quelle: ${a.q.map(q=>Q[q][1]?`<a href="${esc(Q[q][1])}"${Q[q][1][0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(Q[q][0])}</a>`:esc(Q[q][0])).join(' · ')}</p>${geht?(g===j?`<p class="altw"><b>✓ Gewählt</b><button class="btn small" type="button" data-altz="${esc(on)}">Zurück zu ${esc(on)}</button></p>`:`<p class="altw"><button class="btn small main" type="button" data-altn="${j}" data-alto="${esc(on)}">Nehmen</button></p>`):''}</div>`}).join('')}<p class="altf">${wahl?'„Nehmen“ ersetzt die Zutat auf der Liste und in allen Rezepten unter „Gekocht wird“. Die Nährwerte rechnen mit. ':''}Mengen sind Richtwerte. Bei Allergien und Unverträglichkeiten immer die Zutatenliste auf der Packung lesen.</p></div>`;
+  const ok=wo+'|'+on,o=offen.has(ok),g=e.o?e.oi:null,eo=e.o?{n:on,u:e.ou,q:e.oq}:e;
+  return `<button class="altb" type="button" data-alt="${esc(ok)}" aria-expanded="${o}" aria-controls="${id}"${e.o?` aria-label="Getauscht, Alternativen zu ${esc(on)}"`:` aria-label="Alternativen zu ${esc(on)}"`}>${e.o?'Getauscht':'Alternativen'}</button><div class="altp" id="${id}"${o?'':' hidden'}><p class="alth">Statt ${esc(on)} geht auch:</p>${r.alt.map((a,j)=>{const m=menge(a,eo),geht=waehlbar&&(!eo.q||um(a,eo.q,eo.u));return `<div class="alta${g===j?' on':''}"><div class="altn"><b>${esc(a.n)}</b>${m?`<span>${esc(m)}</span>`:''}</div><p>${esc(a.wie)}</p><p class="altc"><b>Was sich ändert:</b> ${esc(a.neu)}</p><p class="altq">Quelle: ${a.q.map(q=>Q[q][1]?`<a href="${esc(Q[q][1])}"${Q[q][1][0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(Q[q][0])}</a>`:esc(Q[q][0])).join(' · ')}</p>${geht?(g===j?`<p class="altw"><b>✓ Gewählt</b><button class="btn small" type="button" data-altz="${esc(on)}">Zurück zu ${esc(on)}</button></p>`:`<p class="altw"><button class="btn small main" type="button" data-altn="${j}" data-alto="${esc(on)}">Nehmen</button></p>`):''}</div>`}).join('')}<p class="altf">${waehlbar?FUSS[wo]:''}Mengen sind Richtwerte. Bei Allergien und Unverträglichkeiten immer die Zutatenliste auf der Packung lesen.</p></div>`;
 }
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-alt]');if(!b)return;
@@ -98,6 +100,9 @@ st.textContent=`.itw{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--
 .altw{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s2)!important}
 .altw b{color:var(--ok)}
 .gkn{flex:1 1 100%;font-size:14px;color:var(--mut)}
+.zt li.za{grid-template-columns:5.5em minmax(0,1fr) auto;align-items:center}
+.zt li.za .altb{margin:-4px 0}
+.zt li.za .altp{grid-column:1/-1;margin:0}
 .altp{flex:1 1 100%;margin:var(--s1) 0 var(--s3);padding:var(--s3) var(--s4);background:var(--card);border:1.5px solid var(--line);border-left:4px solid var(--car);border-radius:var(--r);font-size:15px}
 .altp p{margin:var(--s1) 0 0}
 .alth{font:600 17px/1.2 var(--hf);margin:0!important}
