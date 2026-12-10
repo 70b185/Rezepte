@@ -2048,7 +2048,7 @@
   {
     "id": "h-fisolensalat",
     "titel": "Fisolensalat",
-    "mahlzeit": "Abendessen",
+    "mahlzeit": "Beilage",
     "minuten": 30,
     "portionen": 3,
     "zutaten": [
@@ -2071,7 +2071,7 @@
       "7": "Wie beschrieben.",
       "6": "Fisolen sehr weich kochen und in Stücke von höchstens 1,5 cm schneiden. Ohne rohe Zwiebel."
     },
-    "hinweis": "Beilage oder leichtes Abendessen mit Brot und Ei.",
+    "hinweis": "Beilage, zum Beispiel zu Fisch, Faschiertem oder Eiergerichten. Mit Brot und Ei wird daraus ein leichtes Abendessen.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Bohnensalat“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
   },
@@ -2112,7 +2112,7 @@
   {
     "id": "h-braterdaepfel",
     "titel": "Braterdäpfel",
-    "mahlzeit": "Abendessen",
+    "mahlzeit": "Beilage",
     "minuten": 40,
     "portionen": 3,
     "zutaten": [
@@ -2131,14 +2131,14 @@
       "7": "Wie beschrieben.",
       "6.5": "Nur hellgelb braten, ohne harte Kruste."
     },
-    "hinweis": "Die Vorlage brät in Speck oder Schmalz. Dazu passt Ei oder Salat.",
+    "hinweis": "Beilage, zum Beispiel zu Spiegelei, Fisch oder Gemüse mit Salat. Die Vorlage brät in Speck oder Schmalz.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Bratkartoffeln“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
   },
   {
     "id": "h-suppenerdaepfel",
     "titel": "Suppenerdäpfel",
-    "mahlzeit": "Hauptgericht",
+    "mahlzeit": "Beilage",
     "minuten": 35,
     "portionen": 3,
     "zutaten": [
@@ -2168,7 +2168,7 @@
   {
     "id": "h-erbsenpueree",
     "titel": "Erbsenpüree aus gelben Erbsen",
-    "mahlzeit": "Hauptgericht",
+    "mahlzeit": "Beilage",
     "minuten": 70,
     "portionen": 3,
     "zutaten": [
@@ -2190,7 +2190,7 @@
       "5": "Fein pürieren, Zwiebel nur weich dünsten und unterrühren.",
       "4": "Sehr fein pürieren und durch ein Sieb streichen, ohne Zwiebel."
     },
-    "hinweis": "Eiweißreich. Die Vorlage kocht in Schinken- oder Specksuppe und nimmt Schmalz.",
+    "hinweis": "Eiweißreiche Beilage, zum Beispiel zu Sauerkraut, Gemüse oder Fleisch. Die Vorlage kocht in Schinken- oder Specksuppe und nimmt Schmalz.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Erbsen, dicke“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
   },
@@ -2232,7 +2232,7 @@
   {
     "id": "h-gruene-erdaepfel",
     "titel": "Erdäpfel in Kräutersauce",
-    "mahlzeit": "Hauptgericht",
+    "mahlzeit": "Beilage",
     "minuten": 45,
     "portionen": 3,
     "zutaten": [
@@ -2262,7 +2262,7 @@
       "5": "Erdäpfel zerdrücken und mit der Sauce binden, Kräuter sehr fein hacken.",
       "4": "Erdäpfel mit der Sauce glatt pürieren, ohne Kräuter."
     },
-    "hinweis": "Dazu passt ein weiches Ei.",
+    "hinweis": "Beilage, zum Beispiel zu Fisch oder gekochtem Rindfleisch. Mit einem weichen Ei wird daraus eine kleine Hauptspeise.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "freie-quelle", "text": "Nach Hedwig Heyl, Volks-Kochbuch (1905), „Grüne Kartoffeln“, gemeinfrei (Project Gutenberg Nr. 13921). Auf 3 Portionen umgerechnet, österreichisch benannt und behutsam modernisiert; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.gutenberg.org/ebooks/13921" }
   },
@@ -2332,7 +2332,7 @@
   {
     "id": "e-pueree",
     "titel": "Erdäpfelpüree",
-    "mahlzeit": "Hauptgericht",
+    "mahlzeit": "Beilage",
     "minuten": 30,
     "portionen": 3,
     "zutaten": [
@@ -2355,7 +2355,7 @@
       "5": "Wie beschrieben.",
       "4": "Durch die Presse drücken, nicht mixen (wird sonst zäh). Mit mehr warmer Milch ganz glatt rühren, ohne Klümpchen."
     },
-    "hinweis": "Grundrezept und Beilage. Als Hauptgericht mit Ei, Fisch oder Gemüse. Mehr Eiweiß: 100 g Magertopfen unterrühren.",
+    "hinweis": "Grundrezept und Beilage, zum Beispiel zu Fisch, Faschiertem, Ei oder Gemüse. Mehr Eiweiß: 100 g Magertopfen unterrühren.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
