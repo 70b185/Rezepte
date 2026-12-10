@@ -322,7 +322,6 @@ textarea{min-height:120px;resize:vertical}
 </div></footer>
 <div class="toast" id="toast" hidden></div>
 
-<script src="rezepte-mehr.js"></script>
 <script src="wissen-daten.js"></script>
 <script src="wissen.js"></script>
 <script>
@@ -346,157 +345,20 @@ const KL={'Hauptgericht':'Hauptspeise'},kl=k=>KL[k]||k;
 const CATS=['Frühstück','Suppe','Hauptgericht','Abendessen','Jause','Nachspeise'];
 const G='Gemüse & Obst',F='Fleisch & Fisch',K='Kühlregal',V='Vorrat',T='Tiefkühl',B='Brot';
 const SRC='Eigenrezept der Rezeptkiste, Schema v1 (CC0)';
-const R=[
-{id:'moehrensuppe',t:'Karotten-Erdäpfel-Suppe mit Ingwer',k:'Suppe',min:35,z:[[500,'g','Karotten',G],[250,'g','Erdäpfel, mehlig',G],[1,'Stk','Zwiebel',G],[10,'g','Ingwer, frisch',G],[800,'ml','Klare Gemüsesuppe, glutenfrei',V],[100,'ml','Kokosmilch',V],[1,'EL','Rapsöl',V],[1,'Prise','Salz, Muskat',V]],
-s:['Karotten, Erdäpfel und Zwiebel schälen und klein würfeln, Ingwer reiben.','Zwiebel im Öl glasig dünsten, Karotten, Erdäpfel und Ingwer kurz mitdünsten.','Suppe angießen und 20 Minuten weich kochen.','Kokosmilch dazugeben, sehr fein pürieren, mit Salz und Muskat abschmecken.'],
-d:['vegan','vegetarisch','laktosefrei','glutenfrei','diabetes','schonkost'],a:['sellerie'],
-l:{7:'Wie beschrieben.',4:'Etwas weniger Suppe nehmen, sehr fein pürieren und durch ein Sieb streichen. Wenn nötig mit Püreeflocken andicken, bis sie auf dem Löffel die Form hält.',3:'Fein pürieren, durch ein Sieb streichen und so viel Suppe zugeben, dass sie langsam vom Löffel fließt.'}},
-{id:'frikassee',t:'Hühnergeschnetzeltes mit Reis',k:'Hauptgericht',min:45,z:[[400,'g','Hühnerbrustfilet',F],[200,'g','Karotten',G],[150,'g','Erbsen',T],[600,'ml','Klare Hühnersuppe',V],[30,'g','Butter',K],[30,'g','Weizenmehl',V],[100,'ml','Schlagobers',K],[1,'TL','Zitronensaft',V],[200,'g','Reis',V]],
-s:['Reis nach Packung garen.','Hühnerbrust in der heißen Suppe 15 Minuten leise ziehen lassen, herausnehmen und klein schneiden.','Karotten in Scheiben 8 Minuten in der Suppe garen, Erbsen 3 Minuten mitgaren. Abgießen, Suppe auffangen.','Butter schmelzen, Mehl darin anschwitzen, 500 ml Suppe nach und nach einrühren, 5 Minuten köcheln.','Schlagobers und Zitronensaft einrühren, Fleisch und Gemüse zurück in die Sauce geben.'],
-d:['diabetes','schonkost'],a:['milch','gluten','sellerie'],
-l:{7:'Wie beschrieben.',6:'Fleisch und Karotten in Stücke von höchstens 1,5 cm schneiden, Karotten gabelweich garen. Reis durch Erdäpfelpüree ersetzen.',5:'Fleisch und Karotten sehr fein hacken (höchstens 4 mm) und gut mit Sauce binden, Erbsen zerdrücken. Erdäpfelpüree statt Reis.',4:'Eine Portion mit reichlich Sauce fein pürieren, Erbsen durch ein Sieb streichen (Schalen). Erdäpfelpüree statt Reis, Bestandteile getrennt anrichten.'}},
-{id:'lachs',t:'Lachs mit Erdäpfelpüree und Spinat',k:'Hauptgericht',min:35,z:[[360,'g','Lachsfilet ohne Haut',F],[700,'g','Erdäpfel, mehlig',G],[300,'g','Blattspinat',T],[150,'ml','Milch',K],[20,'g','Butter',K],[0.5,'Stk','Zitrone',G],[1,'EL','Rapsöl',V],[1,'Prise','Salz, Muskat',V]],
-s:['Erdäpfel schälen und in Salzwasser 20 Minuten weich kochen.','Spinat in einem Topf bei mittlerer Hitze auftauen und garen, mit Salz und Muskat würzen.','Lachs in 3 Stücke teilen, auf Gräten prüfen, in wenig Öl bei mittlerer Hitze 4 Minuten je Seite braten.','Milch und Butter erwärmen, Erdäpfel abgießen und damit zu Püree stampfen. Mit Zitrone servieren.'],
-d:['glutenfrei','diabetes','schonkost'],a:['fisch','milch'],
-l:{7:'Wie beschrieben.',6:'Lachs ist gabelweich; Gräten sicher entfernen, in Stücke von höchstens 1,5 cm teilen. Spinat fein hacken.',5:'Lachs mit der Gabel fein zerdrücken und mit etwas Püree oder heller Sauce binden. Spinat sehr fein hacken und gut abtropfen lassen.',4:'Lachs mit etwas warmer Milch glatt pürieren, Spinat pürieren und wenn nötig andicken. Püree ohne Bröckerl. Getrennt anrichten.'}},
-{id:'griessbrei',t:'Grießkoch mit Apfelmus',k:'Frühstück',min:15,z:[[750,'ml','Milch',K],[75,'g','Weichweizengrieß',V],[1,'EL','Zucker',V],[1,'Prise','Salz',V],[300,'g','Apfelmus ohne Zucker',V],[1,'Prise','Zimt',V]],
-s:['Milch mit Salz und Zucker aufkochen.','Grieß unter Rühren einrieseln lassen und bei kleiner Hitze 5 Minuten quellen lassen, dabei rühren.','Mit Apfelmus und Zimt servieren.'],
-d:['vegetarisch','schonkost'],a:['milch','gluten'],
-l:{7:'Wie beschrieben.',6:'Wie beschrieben.',5:'Wie beschrieben, Brei weich halten.',4:'Mit dem Schneerute glatt rühren, keine Bröckerl. Dickt beim Abkühlen nach: vor dem Servieren mit dem Löffelkipptest prüfen, wenn nötig etwas warme Milch einrühren.'},
-note:'Bei Diabetes: Zucker weglassen, Apfelmus ohne Zucker nehmen und die Kohlenhydrate einplanen.'},
-{id:'haferbrei',t:'Haferbrei mit Banane',k:'Frühstück',min:10,z:[[120,'g','Haferflocken, zart',V],[600,'ml','Milch',K],[1,'Stk','Banane, reif',G],[1,'Prise','Zimt, Salz',V]],
-s:['Haferflocken mit Milch und Salz aufkochen und 5 Minuten bei kleiner Hitze quellen lassen.','Banane zerdrücken und unterrühren, mit Zimt bestreuen.'],
-d:['vegetarisch','diabetes','schonkost'],a:['gluten','milch'],
-l:{7:'Wie beschrieben.',5:'Haferflocken weich kochen, Banane fein zerdrücken, Brei feucht halten.',4:'Fertigen Brei fein pürieren und wenn nötig mit warmer Milch glatt rühren.'},
-note:'Laktosefrei mit laktosefreier Milch, glutenfrei nur mit glutenfreien Haferflocken.'},
-{id:'dal',t:'Rote-Linsen-Dal mit Reis',k:'Hauptgericht',min:35,z:[[200,'g','Rote Linsen',V],[200,'g','Karotten',G],[1,'Stk','Zwiebel',G],[400,'g','Paradeiser, stückig (Dose)',V],[200,'ml','Kokosmilch',V],[500,'ml','Klare Gemüsesuppe, glutenfrei',V],[1,'TL','Kurkuma',V],[1,'TL','Kreuzkümmel, gemahlen',V],[1,'EL','Rapsöl',V],[150,'g','Reis',V]],
-s:['Reis nach Packung garen.','Zwiebel und Karotten fein würfeln und im Öl andünsten, Gewürze kurz mitrösten.','Linsen abspülen und mit Paradeiser und Suppe dazugeben, 15 Minuten köcheln, bis die Linsen zerfallen.','Kokosmilch einrühren und mild abschmecken.'],
-d:['vegan','vegetarisch','laktosefrei','glutenfrei','diabetes'],a:['sellerie'],
-l:{7:'Wie beschrieben.',6:'Dal sämig kochen, Reis durch Erdäpfelpüree ersetzen.',5:'Dal sehr sämig kochen und grob pürieren, ohne Reis.',4:'Dal fein pürieren und durch ein Sieb streichen, ohne Reis.'},
-note:'Linsen können anfangs blähen. Bei empfindlichem Bauch kleinere Portion.'},
-{id:'ruehrei',t:'Weiche Eierspeis mit Paradeiser',k:'Abendessen',min:15,z:[[6,'Stk','Eier',K],[90,'ml','Milch',K],[2,'Stk','Paradeiser',G],[10,'g','Butter',K],[1,'Bund','Schnittlauch',G],[3,'Scheiben','Vollkornbrot',B]],
-s:['Eier mit Milch und einer Prise Salz verquirlen.','Butter bei kleiner Hitze schmelzen, Eier hineingeben und langsam stocken lassen, dabei vom Rand zur Mitte schieben. Noch feucht vom Herd nehmen.','Paradeiser in Spalten schneiden, Schnittlauch fein schneiden und darüberstreuen. Mit Brot servieren.'],
-d:['vegetarisch','diabetes'],a:['ei','milch','gluten'],
-l:{7:'Wie beschrieben.',6:'Eierspeis weich und feucht lassen. Paradeiser häuten, Kerne entfernen, klein schneiden. Brot weglassen.',5:'Eierspeis fein zerkleinern und mit etwas Milch feucht halten, ohne Brot und Paradeiser.',4:'Eierspeis mit warmer Milch glatt pürieren, ohne Brot, Paradeiser und Schnittlauch.'},
-note:'Ohne Brot glutenfrei.'},
-{id:'pute',t:'Truthahngeschnetzeltes mit Zucchini und Nudeln',k:'Hauptgericht',min:30,z:[[400,'g','Truthahnbrust',F],[300,'g','Zucchini',G],[200,'ml','Kochobers',K],[200,'ml','Klare Gemüsesuppe',V],[1,'TL','Paprikapulver, edelsüß',V],[1,'TL','Speisestärke',V],[1,'EL','Rapsöl',V],[250,'g','Nudeln ohne Ei',V]],
-s:['Nudeln nach Packung weich kochen.','Truthahn in schmale Streifen schneiden und im Öl rundum anbraten, herausnehmen.','Zucchini schälen, würfeln und 3 Minuten dünsten. Suppe und Schlagobers angießen, Paprika einrühren.','Stärke mit wenig Wasser anrühren und die Sauce damit binden. Fleisch zurückgeben und 3 Minuten ziehen lassen.'],
-d:['diabetes','schonkost'],a:['gluten','milch','sellerie'],
-l:{7:'Wie beschrieben.',6:'Fleisch in Stücke von höchstens 1,5 cm schneiden und zart garen. Nudeln sehr weich kochen und klein schneiden.',5:'Fleisch fein hacken (höchstens 4 mm) und mit Sauce binden. Nudeln sehr weich kochen und fein hacken.',4:'Fleisch mit Sauce glatt pürieren. Nudeln mit Sauce getrennt pürieren oder Erdäpfelpüree nehmen.'}},
-{id:'hackbaellchen',t:'Faschierte Bällchen in Paradeissauce mit Püree',k:'Hauptgericht',min:45,z:[[400,'g','Rindsfaschiertes',F],[1,'Stk','Ei',K],[30,'g','Semmelbrösel',V],[1,'Stk','Zwiebel, klein',G],[500,'g','Passierte Paradeiser',V],[1,'TL','Oregano',V],[700,'g','Erdäpfel, mehlig',G],[150,'ml','Milch',K],[20,'g','Butter',K]],
-s:['Erdäpfel schälen und 20 Minuten weich kochen.','Zwiebel sehr fein reiben. Faschiertes mit Ei, Semmelbrösel, Zwiebel und Salz verkneten, walnussgroße Bällchen formen.','Passierte Paradeiser mit Oregano aufkochen, Bällchen hineinlegen und zugedeckt 15 Minuten leise garen.','Erdäpfel mit warmer Milch und Butter zu Püree stampfen.'],
-d:['diabetes'],a:['ei','gluten','milch'],
-l:{7:'Wie beschrieben.',6:'Bällchen in der Sauce weich garen und in Stücke von höchstens 1,5 cm teilen.',5:'Bällchen mit der Gabel fein zerdrücken und mit reichlich Sauce binden.',4:'Bällchen mit Sauce glatt pürieren. Püree ohne Bröckerl.'}},
-{id:'quarkcreme',t:'Topfencreme mit Beeren',k:'Nachspeise',min:10,z:[[500,'g','Magertopfen',K],[150,'g','Naturjoghurt',K],[250,'g','Himbeeren',T],[2,'EL','Milch',K]],
-s:['Beeren auftauen lassen.','Topfen, Joghurt und Milch glatt rühren.','Beeren darübergeben. Wer mag, süßt mit etwas Honig (nicht bei Diabetes).'],
-d:['vegetarisch','glutenfrei','diabetes'],a:['milch'],
-l:{7:'Wie beschrieben.',6:'Wie beschrieben.',5:'Beeren fein zerdrücken und unterrühren.',4:'Beeren pürieren und durch ein feines Sieb streichen (Kerne), mit dem glatten Topfen verrühren.'}},
-{id:'gratin',t:'Erdäpfel-Karfiol-Gratin',k:'Hauptgericht',min:55,z:[[700,'g','Erdäpfel, speckig',G],[500,'g','Karfiol',G],[200,'ml','Milch',K],[100,'ml','Schlagobers',K],[1,'Stk','Ei',K],[80,'g','Käse, gerieben',K],[1,'Prise','Salz, Muskat',V]],
-s:['Ofen auf 180 °C Umluft vorheizen.','Erdäpfel schälen und in dünne Scheiben schneiden, Karfiol in kleine Röschen teilen und 5 Minuten vorgaren.','Alles in eine Form schichten. Milch, Schlagobers, Ei, Salz und Muskat verquirlen und darübergießen.','Mit Käse bestreuen und 35 Minuten backen, bis die Erdäpfel weich sind.'],
-d:['vegetarisch','glutenfrei','diabetes'],a:['milch','ei'],
-l:{7:'Wie beschrieben.',6:'Kruste weglassen, Gemüse in Stücke von höchstens 1,5 cm schneiden.',5:'Ohne Kruste mit der Gabel fein zerdrücken und mit etwas Milch feucht halten.',4:'Ohne Kruste mit warmer Milch glatt pürieren.'}},
-{id:'huehnersuppe',t:'Hühnersuppe mit Gemüse',k:'Suppe',min:70,z:[[500,'g','Hühnerkeulen',F],[1,'Bund','Wurzelwerk',G],[1200,'ml','Wasser',V],[80,'g','Suppennudeln',V],[1,'Bund','Petersilie',G],[1,'Prise','Salz',V]],
-s:['Hühnerkeulen mit Wasser und Salz aufkochen, Schaum abschöpfen, 40 Minuten leise köcheln.','Wurzelwerk putzen, klein würfeln und 15 Minuten mitkochen.','Fleisch herausnehmen, von Haut und Knochen lösen, klein schneiden und zurückgeben.','Nudeln in der Suppe weich kochen, mit Petersilie bestreuen.'],
-d:['laktosefrei','diabetes','schonkost'],a:['sellerie','gluten','ei'],
-l:{7:'Wie beschrieben. Achtung: Suppe mit Einlage ist eine gemischte Konsistenz (dünn und fest) und bei Schluckstörungen ungeeignet.',4:'Fleisch und Gemüse ohne Nudeln mit wenig Suppe glatt pürieren, durch ein Sieb streichen, wenn nötig mit Püreeflocken andicken.',3:'Fleisch und Gemüse ohne Nudeln mit Suppe sehr fein pürieren und durch ein Sieb streichen, bis sie langsam vom Löffel fließt.'}},
-/* ---- Rezepte, Lieferung 2 (Dezember 2026). Felder: k Mahlzeit, d geeignet für, a enthält, l IDDSI-Stufen ---- */
-{id:'kuerbissuppe',t:'Kürbiscremesuppe',k:'Suppe',min:35,z:[[700,'g','Kürbis (Hokkaido)',G],[200,'g','Erdäpfel, mehlig',G],[1,'Stk','Zwiebel',G],[700,'ml','Klare Gemüsesuppe, glutenfrei',V],[100,'ml','Schlagobers',K],[1,'EL','Rapsöl',V],[1,'EL','Kürbiskernöl',V],[1,'Prise','Salz, Muskat',V]],
-s:['Kürbis waschen, entkernen und würfeln (Hokkaido muss nicht geschält werden). Erdäpfel und Zwiebel schälen und würfeln.','Zwiebel im Rapsöl glasig dünsten, Kürbis und Erdäpfel kurz mitdünsten.','Suppe angießen und 20 Minuten weich kochen.','Schlagobers dazugeben, sehr fein pürieren und abschmecken. Mit ein paar Tropfen Kürbiskernöl servieren.'],
-d:['vegetarisch','glutenfrei','diabetes','schonkost'],a:['milch','sellerie'],
-l:{7:'Wie beschrieben.',4:'Kürbis vorher schälen. Weniger Suppe nehmen, sehr fein pürieren und durch ein Sieb streichen, bis sie auf dem Löffel die Form hält.',3:'Kürbis vorher schälen. Fein pürieren, durch ein Sieb streichen und mit Suppe verdünnen, bis sie langsam vom Löffel fließt.'}},
-{id:'zucchinisuppe',t:'Zucchinicremesuppe mit Dille',k:'Suppe',min:30,z:[[600,'g','Zucchini',G],[250,'g','Erdäpfel, mehlig',G],[1,'Stk','Zwiebel',G],[700,'ml','Klare Gemüsesuppe, glutenfrei',V],[100,'g','Sauerrahm',K],[1,'EL','Rapsöl',V],[1,'Bund','Dille',G],[1,'Prise','Salz',V]],
-s:['Zucchini, geschälte Erdäpfel und Zwiebel würfeln.','Zwiebel im Öl glasig dünsten, Gemüse dazugeben, Suppe angießen und 15 Minuten weich kochen.','Fein pürieren, Sauerrahm einrühren (nicht mehr kochen) und mit Salz und gehackter Dille abschmecken.'],
-d:['vegetarisch','glutenfrei','diabetes','schonkost'],a:['milch','sellerie'],
-l:{7:'Wie beschrieben.',4:'Zucchini schälen. Weniger Suppe nehmen, sehr fein pürieren und durch ein Sieb streichen, Dille weglassen.',3:'Zucchini schälen. Fein pürieren, durch ein Sieb streichen, mit Suppe verdünnen, bis sie langsam vom Löffel fließt. Dille weglassen.'}},
-{id:'erbsensuppe',t:'Erbsencremesuppe',k:'Suppe',min:25,z:[[500,'g','Erbsen',T],[200,'g','Erdäpfel, mehlig',G],[1,'Stk','Zwiebel',G],[700,'ml','Klare Gemüsesuppe, glutenfrei',V],[50,'ml','Schlagobers',K],[1,'EL','Rapsöl',V],[1,'Prise','Salz',V]],
-s:['Erdäpfel und Zwiebel schälen und klein würfeln, im Öl andünsten.','Suppe angießen und 10 Minuten kochen, Erbsen dazugeben und weitere 5 Minuten kochen.','Schlagobers dazugeben, sehr fein pürieren und durch ein Sieb streichen, damit keine Schalen bleiben.'],
-d:['vegetarisch','glutenfrei','diabetes'],a:['milch','sellerie'],
-l:{7:'Wie beschrieben.',4:'Weniger Suppe nehmen, sehr fein pürieren und unbedingt durch ein feines Sieb streichen (Erbsenschalen).',3:'Fein pürieren, durch ein feines Sieb streichen und mit Suppe verdünnen, bis sie langsam vom Löffel fließt.'},
-note:'Erbsen können blähen. Bei empfindlichem Bauch kleinere Portion.'},
-{id:'erdaepfelgulasch',t:'Erdäpfelgulasch ohne Wurst',k:'Hauptgericht',min:45,z:[[800,'g','Erdäpfel, speckig',G],[2,'Stk','Zwiebel',G],[2,'EL','Paprikapulver, edelsüß',V],[1,'EL','Paradeismark',V],[600,'ml','Klare Gemüsesuppe, glutenfrei',V],[1,'TL','Majoran',V],[1,'TL','Kümmel, gemahlen',V],[2,'EL','Rapsöl',V],[100,'g','Sauerrahm',K]],
-s:['Zwiebel fein würfeln und im Öl bei mittlerer Hitze goldgelb rösten.','Vom Herd ziehen, Paprikapulver und Paradeismark einrühren und sofort mit Suppe aufgießen, damit der Paprika nicht bitter wird.','Erdäpfel schälen, in 2 cm große Würfel schneiden und mit Majoran und Kümmel dazugeben.','Etwa 25 Minuten leise köcheln, bis die Erdäpfel weich sind und der Saft sämig ist. Mit einem Löffel Sauerrahm servieren.'],
-d:['vegetarisch','glutenfrei'],a:['milch','sellerie'],
-l:{7:'Wie beschrieben.',6:'Erdäpfel in Würfel von höchstens 1,5 cm schneiden und gabelweich kochen, Zwiebel sehr fein schneiden.',5:'Erdäpfel mit der Gabel fein zerdrücken und mit dem Saft binden.',4:'Mit dem Saft glatt pürieren. Nicht zu lange mixen, sonst wird es zäh, lieber durch ein Sieb streichen.'}},
-{id:'fisch',t:'Gedünsteter Kabeljau mit Karotten und Petersilerdäpfeln',k:'Hauptgericht',min:35,z:[[400,'g','Kabeljaufilet ohne Haut',F],[400,'g','Karotten',G],[600,'g','Erdäpfel, speckig',G],[100,'ml','Klare Gemüsesuppe, glutenfrei',V],[20,'g','Butter',K],[1,'Bund','Petersilie',G],[0.5,'Stk','Zitrone',G],[1,'Prise','Salz',V]],
-s:['Erdäpfel schälen, vierteln und in Salzwasser 20 Minuten weich kochen.','Karotten schälen, in dünne Scheiben schneiden und mit der Suppe zugedeckt 10 Minuten dünsten.','Fisch auf Gräten prüfen, salzen, auf die Karotten legen und zugedeckt 8 Minuten mitdünsten.','Erdäpfel abgießen und in Butter und gehackter Petersilie schwenken. Fisch mit Zitrone beträufeln.'],
-d:['glutenfrei','diabetes','schonkost'],a:['fisch','milch','sellerie'],
-l:{7:'Wie beschrieben.',6:'Fisch zerfällt gabelweich; Gräten sicher entfernen. Karotten und Erdäpfel in Stücke von höchstens 1,5 cm, gabelweich. Petersilie sehr fein hacken.',5:'Fisch und Karotten mit der Gabel fein zerdrücken und mit Dünstsaft binden, Erdäpfel als Püree. Ohne Petersilie.',4:'Fisch mit etwas Dünstsaft glatt pürieren, Karotten pürieren, Erdäpfel als glattes Püree. Getrennt anrichten.'}},
-{id:'polenta',t:'Cremige Polenta mit Paradeiser-Gemüse',k:'Hauptgericht',min:35,z:[[180,'g','Polenta (Maisgrieß)',V],[800,'ml','Klare Gemüsesuppe, glutenfrei',V],[300,'g','Zucchini',G],[200,'g','Karotten',G],[400,'g','Paradeiser, stückig (Dose)',V],[1,'Stk','Zwiebel',G],[1,'EL','Olivenöl',V],[1,'TL','Oregano',V]],
-s:['Zwiebel, Karotten und Zucchini klein würfeln und im Öl 5 Minuten dünsten.','Paradeiser und Oregano dazugeben und 15 Minuten leise köcheln, bis das Gemüse weich ist.','Suppe aufkochen, Polenta unter Rühren einrieseln lassen und bei kleiner Hitze 10 Minuten quellen lassen, öfter umrühren.','Polenta auf Teller geben und das Gemüse darauf verteilen.'],
-d:['vegan','vegetarisch','laktosefrei','glutenfrei','diabetes'],a:['sellerie'],
-l:{7:'Wie beschrieben.',6:'Gemüse schälen, in Stücke von höchstens 1,5 cm schneiden und gabelweich kochen. Polenta weich und cremig halten.',5:'Gemüse sehr fein hacken und in der Sauce weich kochen, Polenta mit etwas mehr Suppe cremig halten.',4:'Gemüse pürieren und durch ein Sieb streichen. Polenta mit mehr Suppe glatt und cremig rühren, sie dickt beim Abkühlen nach.'}},
-{id:'cremespinat',t:'Cremespinat mit Ei und Erdäpfeln',k:'Hauptgericht',min:35,z:[[600,'g','Blattspinat',T],[700,'g','Erdäpfel, speckig',G],[3,'Stk','Eier',K],[100,'ml','Milch',K],[15,'g','Butter',K],[15,'g','Weizenmehl, glatt',V],[1,'EL','Rapsöl',V],[1,'Prise','Salz, Muskat',V]],
-s:['Erdäpfel schälen und in Salzwasser 20 Minuten weich kochen.','Spinat auftauen, gut ausdrücken und fein hacken oder pürieren.','Butter schmelzen, Mehl kurz anschwitzen, Milch einrühren und aufkochen. Spinat dazugeben, 5 Minuten köcheln und mit Salz und Muskat würzen.','Eier im Öl als Spiegeleier braten und mit Spinat und Erdäpfeln servieren.'],
-d:['vegetarisch','diabetes'],a:['ei','milch','gluten'],
-l:{7:'Wie beschrieben.',6:'Statt Spiegelei eine weiche, feuchte Eierspeis machen. Erdäpfel in Stücke von höchstens 1,5 cm, gabelweich. Spinat fein pürieren.',5:'Eierspeis fein zerkleinern, Erdäpfel zerdrücken, Spinat fein pürieren.',4:'Spinat glatt pürieren, Eierspeis mit warmer Milch glatt pürieren, Erdäpfel als glattes Püree. Getrennt anrichten.'}},
-{id:'schinkenfleckerl',t:'Schinkenfleckerl',k:'Hauptgericht',min:50,z:[[250,'g','Nudeln (Fleckerl)',V],[200,'g','Schinken, gekocht (Schwein)',F],[1,'Stk','Zwiebel',G],[150,'g','Sauerrahm',K],[2,'Stk','Eier',K],[10,'g','Butter',K],[1,'Prise','Salz, Muskat',V]],
-s:['Rohr auf 180 °C Umluft vorheizen. Fleckerl in Salzwasser weich kochen und abgießen.','Zwiebel fein würfeln und in Butter glasig dünsten, Schinken klein würfeln.','Sauerrahm mit Eiern, Salz und Muskat verrühren, mit Fleckerln, Zwiebel und Schinken mischen.','In eine gebutterte Form füllen und 25 Minuten backen.'],
-d:[],a:['schwein','ei','milch','gluten'],
-l:{7:'Wie beschrieben.',6:'Mit Folie zugedeckt backen, damit keine Kruste entsteht. Schinken sehr fein schneiden, Fleckerl sehr weich kochen.',5:'Ohne Kruste backen, dann fein hacken (höchstens 4 mm) und mit etwas Sauerrahm feucht halten.'}},
-{id:'hirsebrei',t:'Hirsebrei mit Birne',k:'Frühstück',min:25,z:[[120,'g','Hirse',V],[600,'ml','Milch',K],[2,'Stk','Birnen, reif',G],[1,'Prise','Zimt, Salz',V]],
-s:['Hirse in einem Sieb heiß abspülen.','Mit Milch und Salz aufkochen und bei kleiner Hitze 15 Minuten quellen lassen, öfter umrühren.','Birnen schälen, entkernen, klein würfeln und die letzten 5 Minuten mitkochen. Mit Zimt bestreuen.'],
-d:['vegetarisch','glutenfrei','schonkost'],a:['milch'],
-l:{7:'Wie beschrieben.',5:'Hirse sehr weich kochen, Birne fein zerdrücken, Brei feucht halten.',4:'Fertigen Brei fein pürieren und wenn nötig mit warmer Milch glatt rühren.'}},
-{id:'milchreis',t:'Milchreis mit Apfelkompott',k:'Nachspeise',min:40,z:[[150,'g','Rundkornreis',V],[750,'ml','Milch',K],[1,'EL','Zucker',V],[2,'Stk','Äpfel',G],[1,'Prise','Zimt, Salz',V]],
-s:['Milch mit Salz und Zucker aufkochen, Reis einrühren und bei kleinster Hitze 30 Minuten quellen lassen, öfter umrühren.','Äpfel schälen, entkernen, klein würfeln und mit 4 EL Wasser und Zimt zugedeckt 8 Minuten weich dünsten.','Milchreis mit dem Kompott servieren.'],
-d:['vegetarisch','glutenfrei','schonkost'],a:['milch'],
-l:{7:'Wie beschrieben.',6:'Reis sehr weich und cremig kochen, Äpfel weich dünsten und zerdrücken.',4:'Milchreis mit warmer Milch glatt pürieren und durch ein Sieb streichen, Kompott pürieren.'},
-note:'Bei Diabetes: Zucker weglassen und die Kohlenhydrate einplanen.'},
-{id:'pudding',t:'Vanillepudding mit Himbeersauce',k:'Nachspeise',min:15,z:[[600,'ml','Milch',K],[45,'g','Speisestärke',V],[2,'EL','Zucker',V],[1,'Pkg','Vanillezucker',V],[200,'g','Himbeeren',T]],
-s:['Stärke mit Zucker, Vanillezucker und 6 EL kalter Milch glatt rühren.','Restliche Milch aufkochen, die Stärkemischung einrühren und unter Rühren 1 Minute kochen.','In Schälchen füllen und abkühlen lassen.','Himbeeren auftauen, pürieren, durch ein Sieb streichen und über den Pudding geben.'],
-d:['vegetarisch','glutenfrei','schonkost'],a:['milch'],
-l:{7:'Wie beschrieben.',6:'Wie beschrieben.',5:'Wie beschrieben.',4:'Haut vom Pudding abnehmen und glatt rühren. Himbeersauce durch ein feines Sieb streichen (Kerne).'}},
-{id:'palatschinken',t:'Palatschinken mit Marillenmarmelade',k:'Nachspeise',min:30,z:[[150,'g','Weizenmehl, glatt',V],[300,'ml','Milch',K],[2,'Stk','Eier',K],[1,'EL','Rapsöl',V],[150,'g','Marillenmarmelade',V],[1,'Prise','Salz',V]],
-s:['Mehl, Milch, Eier und Salz zu einem glatten, dünnen Teig verrühren und 10 Minuten rasten lassen.','In einer beschichteten Pfanne mit wenig Öl nacheinander 6 dünne Palatschinken backen, nur hell bräunen.','Mit Marmelade bestreichen und einrollen.'],
-d:['vegetarisch'],a:['ei','milch','gluten'],
-l:{7:'Wie beschrieben.',6:'Hell und weich backen, ohne knusprigen Rand. Gut mit Marmelade bestreichen und in Stücke von höchstens 1,5 cm schneiden.'},
-note:'Bei Diabetes: Marmelade ohne Zuckerzusatz oder Topfenfülle nehmen.'},
-{id:'topfenaufstrich',t:'Topfenaufstrich mit Schnittlauch',k:'Jause',min:10,z:[[250,'g','Magertopfen',K],[100,'g','Sauerrahm',K],[1,'Bund','Schnittlauch',G],[1,'Prise','Salz',V],[6,'Scheiben','Vollkornbrot',B]],
-s:['Topfen und Sauerrahm glatt rühren und salzen.','Schnittlauch fein schneiden und unterrühren.','Auf Brot streichen.'],
-d:['vegetarisch','diabetes'],a:['milch','gluten'],
-l:{7:'Wie beschrieben.',5:'Ohne Brot servieren, Schnittlauch sehr fein schneiden.',4:'Glatt rühren, ohne Schnittlauch und ohne Brot.'},
-note:'Ohne Brot glutenfrei.'},
-{id:'erdaepfelkas',t:'Erdäpfelkas',k:'Jause',min:30,z:[[400,'g','Erdäpfel, mehlig',G],[150,'g','Sauerrahm',K],[1,'Stk','Zwiebel, klein',G],[1,'Bund','Schnittlauch',G],[1,'Prise','Salz, Kümmel',V],[6,'Scheiben','Vollkornbrot',B]],
-s:['Erdäpfel in der Schale weich kochen, schälen und noch warm durch die Presse drücken.','Zwiebel sehr fein würfeln, Schnittlauch fein schneiden.','Alles mit Sauerrahm, Salz und Kümmel verrühren und auf Brot streichen.'],
-d:['vegetarisch'],a:['milch','gluten'],
-l:{7:'Wie beschrieben.',5:'Ohne Brot und ohne rohe Zwiebel, mit etwas mehr Sauerrahm feucht halten.',4:'Ohne Brot, Zwiebel und Schnittlauch. Mit Sauerrahm glatt rühren.'},
-note:'Ohne Brot glutenfrei.'},
-/* ---- Rezepte nach freien Vorlagen (Wikibooks, CC BY-SA 4.0). q Quelle, u Link zur Vorlage ---- */
-{id:'wb-shepherdspie',t:'Faschiertes mit Erdäpfelhaube (Shepherd\'s Pie)',k:'Hauptgericht',min:75,z:[[400,'g','Rindsfaschiertes',F],[1,'Stk','Zwiebel',G],[30,'g','Butter',K],[1,'TL','Kräuter, getrocknet',V],[1,'EL','Weizenmehl, glatt',V],[300,'ml','Klare Rindsuppe',V],[700,'g','Erdäpfel, mehlig',G],[100,'ml','Milch',K],[150,'g','Erbsen',T],[1,'Prise','Salz, Pfeffer',V]],
-s:['Rohr auf 200 °C vorheizen. Erdäpfel schälen, würfeln und in Salzwasser 20 Minuten weich kochen.','Faschiertes in einer Pfanne ohne Fett krümelig anbraten. Zwiebel fein würfeln, in 10 g Butter glasig dünsten und mit den Kräutern zum Fleisch geben.','Mehl darüberstreuen, 3 Minuten mitrösten, mit Suppe aufgießen und 30 Minuten leise köcheln, bis die Sauce das Fleisch gerade bedeckt.','Erdäpfel abgießen, glatt stampfen und mit der restlichen Butter, Salz und Milch zu einem sehr weichen Püree rühren.','Fleisch in eine Form füllen, Püree darauf verstreichen und 30 Minuten backen, bis die Haube goldbraun ist. Erbsen 3 Minuten kochen und dazu servieren.'],
-d:[],a:['milch','gluten','sellerie'],
-l:{7:'Wie beschrieben.',6:'Mit Folie zugedeckt backen, damit keine Kruste entsteht. Erbsen sehr weich kochen und zerdrücken.',5:'Ohne Kruste backen. Faschiertes fein zerdrücken und mit Sauce binden, Erbsen zerdrücken.',4:'Faschiertes mit Sauce glatt pürieren, Püree glatt rühren, Erbsen pürieren und durch ein Sieb streichen. Getrennt anrichten.'},
-note:'Die Vorlage nimmt meist Lammfaschiertes.',
-q:'Nach Wikibooks Cookbook „Shepherd\'s Pie I“, CC BY-SA 4.0. Übersetzt, Mengen für 3 Portionen und Konsistenzstufen von der Rezeptkiste.',u:'https://en.wikibooks.org/wiki/Cookbook:Shepherd\'s_Pie'},
-{id:'wb-aelplermagronen',t:'Älplermagronen',k:'Hauptgericht',min:35,z:[[300,'g','Erdäpfel, speckig',G],[200,'g','Nudeln (Hörnchen)',V],[2,'Stk','Zwiebel',G],[20,'g','Butter',K],[150,'ml','Milch',K],[150,'g','Käse, gerieben (Bergkäse)',K],[1,'Prise','Salz, Muskat',V]],
-s:['Erdäpfel schälen, in 1,5 cm große Würfel schneiden und in Salzwasser 10 Minuten kochen. Nudeln dazugeben und mitkochen, bis beides weich ist, dann abgießen.','Zwiebel in Ringe schneiden und in Butter goldgelb rösten.','Milch erhitzen und ein Drittel vom Käse darin schmelzen.','Nudeln und Erdäpfel mit dem restlichen Käse mischen und würzen, die Käsesauce darübergießen, Zwiebel darauf verteilen und zugedeckt erhitzen, bis der Käse geschmolzen ist.'],
-d:['vegetarisch'],a:['milch','gluten'],
-l:{7:'Wie beschrieben.',6:'Zwiebel fein würfeln und nur weich dünsten, Nudeln und Erdäpfel sehr weich kochen.',5:'Ohne Röstzwiebel. Nudeln und Erdäpfel fein hacken oder zerdrücken und mit Käsesauce feucht halten.'},
-q:'Nach Wikibooks Kochbuch „Älplermagronen“ (stammt aus Wikipedia, Hauptautor Choel), CC BY-SA 4.0. Mengen für 3 Portionen und Konsistenzstufen von der Rezeptkiste.',u:'https://de.wikibooks.org/wiki/Kochbuch/_Druckversion'},
-{id:'wb-erdnusshuhn',t:'Huhn in Erdnusssauce (Afrikanisches Huhn)',k:'Hauptgericht',min:45,z:[[450,'g','Hühnerbrustfilet',F],[1,'Stk','Zwiebel',G],[1,'Stk','Paprika, rot',G],[2,'Stk','Paradeiser',G],[1,'EL','Currypulver, mild',V],[60,'g','Erdnussmus',V],[150,'ml','Wasser',V],[1,'EL','Rapsöl',V],[200,'g','Reis',V],[1,'Prise','Salz',V]],
-s:['Reis nach Packung garen. Zwiebel in Scheiben, Paprika in Streifen schneiden, Paradeiser würfeln.','Huhn in Stücke schneiden, im Öl rundum anbraten und herausnehmen.','Curry und Salz im Bratensatz kurz anrösten, Zwiebel, Paprika und Paradeiser dazugeben und zugedeckt 5 Minuten dünsten.','Huhn zurückgeben und 10 Minuten zugedeckt garziehen lassen, dann auf eine Platte heben.','Erdnussmus und Wasser in das Gemüse rühren, aufkochen und über das Huhn geben.'],
-d:['laktosefrei','glutenfrei','diabetes'],a:['erdnuss'],
-l:{7:'Wie beschrieben.',6:'Huhn in Stücke von höchstens 1,5 cm schneiden und zart garen, Paprika und Paradeiser häuten und weich dünsten. Erdäpfelpüree statt Reis.',5:'Huhn und Gemüse fein hacken (höchstens 4 mm) und mit der Sauce binden. Erdäpfelpüree statt Reis.',4:'Huhn mit Sauce und Gemüse glatt pürieren und durch ein Sieb streichen. Erdäpfelpüree statt Reis.'},
-note:'Enthält Erdnüsse.',
-q:'Nach Wikibooks Kochbuch „Afrikanisches Huhn“ (erfasst von Cadfaell), CC BY-SA 4.0. Mengen für 3 Portionen und Konsistenzstufen von der Rezeptkiste.',u:'https://de.wikibooks.org/wiki/Kochbuch/_Druckversion'},
-{id:'wb-reisbrei',t:'Weicher Reisbrei mit Muskat',k:'Frühstück',min:35,z:[[120,'g','Rundkornreis',V],[700,'ml','Wasser',V],[150,'ml','Milch',K],[1,'EL','Honig',V],[1,'Prise','Salz, Muskat',V]],
-s:['Reis waschen und mit dem Wasser und einer Prise Salz aufkochen.','Etwa 20 Minuten kochen, bis der Reis das Wasser aufgenommen hat und sehr weich ist. Wenn nötig noch etwas Wasser zugeben.','Den Reis mit dem Kochlöffel am Topfrand zerschlagen, bis ein glatter Brei entsteht.','Muskat dazugeben, 5 Minuten weiterkochen und mit Honig süßen. Mit Milch servieren.'],
-d:['vegetarisch','glutenfrei','schonkost'],a:['milch'],
-l:{7:'Wie beschrieben.',5:'Reis sehr weich kochen und gut zerschlagen, Milch unterrühren statt dazugießen.',4:'Brei mit der Milch glatt pürieren und durch ein Sieb streichen.'},
-note:'Tipp aus der Vorlage: Reis über Nacht einweichen, dann wird der Brei glatter.',
-q:'Nach Wikibooks Cookbook „Rice Water Porridge“, CC BY-SA 4.0. Übersetzt, Mengen für 3 Portionen und Konsistenzstufen von der Rezeptkiste.',u:'https://en.wikibooks.org/wiki/Cookbook:Rice_Water_Porridge'},
-{id:'wb-apfelpfannkuchen',t:'Apfelpalatschinken, dick gebacken',k:'Nachspeise',min:25,z:[[2,'Stk','Äpfel',G],[200,'g','Weizenmehl, glatt',V],[1,'TL','Backpulver',V],[3,'Stk','Eier',K],[300,'ml','Milch',K],[20,'g','Butter',K],[1,'EL','Staubzucker',V],[1,'Prise','Salz',V]],
-s:['Äpfel schälen, entkernen und in dünne Scheiben schneiden.','Mehl, Backpulver und Salz mischen. Eier mit Milch verquirlen und unter das Mehl rühren.','Butter in einer Pfanne erhitzen, einen Schöpfer Teig hineingeben, Apfelscheiben darauflegen und auf beiden Seiten goldgelb backen.','Mit Staubzucker bestreuen.'],
-d:['vegetarisch'],a:['ei','milch','gluten'],
-l:{7:'Wie beschrieben.',6:'Äpfel sehr dünn schneiden, bei kleiner Hitze hell und weich backen. In Stücke von höchstens 1,5 cm schneiden und mit Apfelmus feucht servieren.'},
-q:'Nach Wikibooks Kochbuch „Apfelpfannkuchen I“, CC BY-SA 4.0. Mengen für 3 Portionen und Konsistenzstufen von der Rezeptkiste.',u:'https://de.wikibooks.org/wiki/Kochbuch/_Druckversion'},
-/* Weitere Rezepte stehen in rezepte-mehr.js */
-...(window.REZEPTE_MEHR||[])
-];
+/* Alle Rezepte stehen in rezepte.json, die Nährwerttabelle in naehrwerte.json. daten() lädt beide beim Start
+   und übersetzt die ausgeschriebenen Feldnamen in die kurzen, mit denen die Seite rechnet. */
+const R=[];
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 /* Nährwerte je 100 g: kcal, Eiweiß, Fett, Zucker; Gramm je Stück/Bund/Scheibe. Gerundete Richtwerte nach USDA FoodData Central (gemeinfrei). */
-const NUT=[...(window.NUT_MEHR||[]),['klare rindsuppe',4,.5,.2,.2],['kräuter',0,0,0,0],['honig',300,.3,0,80],['backpulver',0,0,0,0],['staubzucker',400,0,0,100],['paprika, rot',30,1,.3,4.2,150],['currypulver',0,0,0,0],['erdnussmus',600,25,50,6],['sauerrahm',160,3,15,3.5],['kürbiskernöl',900,0,100,0],['kürbis',26,1,.1,2.8],['paradeismark',80,4,.5,12],['majoran',0,0,0,0],['kümmel',0,0,0,0],['dille',0,0,0,0,20],['kabeljau',82,18,.7,0],['polenta',350,8,1.5,1],['olivenöl',900,0,100,0],['rundkornreis',350,7,.6,.1],['äpfel',52,.3,.2,10,150],['vanillezucker',400,0,0,100],['hirse',360,11,4,1],['birnen',55,.4,.1,10,160],['marillenmarmelade',250,.4,.1,60],['schinken',110,19,3.5,1],['karotten',36,.8,.2,4.7,80],['erdäpfel',77,2,.1,.8],['zwiebel, klein',40,1.1,.1,4.2,50],['zwiebel',40,1.1,.1,4.2,80],['ingwer',80,1.8,.8,1.7],['klare gemüsesuppe',3,.1,.1,.3],['klare hühnersuppe',4,.5,.2,.2],['kokosmilch',190,2,19,2],['rapsöl',900,0,100,0],['hühnerbrust',110,23,1.5,0],['hühnerkeulen',130,14,8,0],['erbsen',80,5.4,.4,5.7],['butter',740,.7,82,.6],['weizenmehl',340,10,1,.5],['kochobers',160,3,15,3.5],['schlagobers',290,2.4,30,3],['zitronensaft',25,.4,.2,2.5],['zitrone',30,.7,.3,2.5,100],['reis',350,7,.6,.1],['lachs',200,20,13,0],['blattspinat',23,2.9,.4,.4],['milch',64,3.3,3.5,4.8],['weichweizengrieß',330,10,1,.5],['zucker',400,0,0,100],['apfelmus',50,.2,.1,11],['haferflocken',370,13,7,1],['banane',90,1.1,.3,12,120],['rote linsen',340,25,1.5,2],['paradeiser, stückig',21,1.1,.2,3.5],['passierte paradeiser',30,1.4,.2,4.5],['paradeiser',18,.9,.2,2.6,100],['eier',143,12.5,10,.4,60],['ei',143,12.5,10,.4,60],['schnittlauch',30,3,.7,1.8,30],['vollkornbrot',220,7,1.5,3,50],['truthahnbrust',105,24,1,0],['zucchini',17,1.2,.3,2.5],['speisestärke',350,.3,.1,0],['nudeln',350,12,1.5,3],['suppennudeln',350,12,1.5,3],['rindsfaschiertes',220,20,15,0],['semmelbrösel',360,12,2,5],['magertopfen',67,12,.3,4],['naturjoghurt',62,3.5,3.5,4.5],['himbeeren',43,1.2,.3,4.5],['karfiol',25,2,.3,2.4],['käse',380,27,29,.1],['wurzelwerk',30,1,.2,4,400],['petersilie',36,3,.8,.9,30],['wasser',0,0,0,0],['salz',0,0,0,0],['zimt',0,0,0,0],['kurkuma',0,0,0,0],['kreuzkümmel',0,0,0,0],['paprikapulver',0,0,0,0],['oregano',0,0,0,0]];
+const NUT=[];
+async function daten(){
+  const hol=async f=>{const a=await fetch(f,{cache:'no-cache'});if(!a.ok)throw new Error(f+' '+a.status);return a.json()};
+  const [dr,dn]=await Promise.all([hol('rezepte.json'),hol('naehrwerte.json')]);
+  NUT.push(...dn.naehrwerte.map(n=>{const e=[n.name,n.kcal,n.eiweiss,n.fett,n.zucker];if(n.grammJeStueck!=null)e.push(n.grammJeStueck);return e}));
+  R.push(...dr.rezepte.map(x=>{const r={id:x.id,t:x.titel,k:x.mahlzeit,min:x.minuten,z:x.zutaten.map(z=>[z.menge,z.einheit,z.name,z.abteilung]),s:x.schritte,d:x.eigenschaften||[],a:x.enthaelt||[],l:x.konsistenz};
+    if(x.hinweis)r.note=x.hinweis;if(x.kaeseKannWegbleiben)r.ko=1;if(x.quelle&&x.quelle.text){r.q=x.quelle.text;r.u=x.quelle.link}return r}));
+}
 const UNIT={g:1,ml:1,kg:1000,l:1000,EL:10,TL:4,Prise:0,Dose:400,Pkg:10};
 /* Grenzen nach EU-Verordnung 1924/2006 (Anhang), bezogen auf das Rohgewicht der Zutaten; für Suppen gelten die halben Werte für Flüssiges.
    Energie nach dem Viertel-Ansatz der DGE: Hauptmahlzeit 25 %, Zwischenmahlzeit 12,5 % des Tagesbedarfs; ohne gewählten Bedarf 2.000 kcal. */
@@ -1296,7 +1158,7 @@ document.addEventListener('change',e=>{
 $('#q').addEventListener('input',cards);$('#nwq').addEventListener('input',nwl);$('#have').addEventListener('input',cards);
 $('#nf').addEventListener('submit',e=>{e.preventDefault();const r=readForm();if(!Object.keys(r.l).length){toast('Mindestens eine IDDSI-Stufe wählen');return}S.own.push(r);save('rk-eigene',S.own);own();cards();e.target.reset();form();toast('Rezept gespeichert')});
 addEventListener('hashchange',route);
-form();own();all();route();
+daten().then(()=>{form();own();all();route()}).catch(e=>{$('#cards').innerHTML='<p>Die Rezepte konnten nicht geladen werden. Bitte die Seite über die Webadresse öffnen und neu laden.</p>';console.error(e)});
 /* Ansicht hell/dunkel und Filterkarte auf/zu, beides nur Darstellung */
 {const root=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)'),SUN='M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z',MOON='M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z';
 const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches,paint=()=>{const d=isDark();$('#themei').setAttribute('d',d?SUN:MOON);$('#themet').textContent=d?'Hell':'Dunkel'};
