@@ -114,6 +114,7 @@
     "zutaten": [
       { "menge": 750, "einheit": "ml", "name": "Milch", "abteilung": "Kühlregal" },
       { "menge": 75, "einheit": "g", "name": "Weichweizengrieß", "abteilung": "Vorrat" },
+      { "menge": 200, "einheit": "g", "name": "Magertopfen", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "EL", "name": "Zucker", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Salz", "abteilung": "Vorrat" },
       { "menge": 300, "einheit": "g", "name": "Apfelmus ohne Zucker", "abteilung": "Vorrat" },
@@ -121,7 +122,7 @@
     ],
     "schritte": [
       "Milch mit Salz und Zucker aufkochen.",
-      "Grieß unter Rühren einrieseln lassen und bei kleiner Hitze 5 Minuten quellen lassen, dabei rühren.",
+      "Grieß unter Rühren einrieseln lassen und bei kleiner Hitze 5 Minuten quellen lassen, dabei rühren. Vom Herd nehmen und den Topfen glatt unterrühren.",
       "Mit Apfelmus und Zimt servieren."
     ],
     "eigenschaften": ["vegetarisch","schonkost"],
@@ -132,7 +133,7 @@
       "5": "Wie beschrieben, Brei weich halten.",
       "4": "Mit dem Schneerute glatt rühren, keine Bröckerl. Dickt beim Abkühlen nach: vor dem Servieren mit dem Löffelkipptest prüfen, wenn nötig etwas warme Milch einrühren."
     },
-    "hinweis": "Bei Diabetes: Zucker weglassen, Apfelmus ohne Zucker nehmen und die Kohlenhydrate einplanen.",
+    "hinweis": "Der Topfen macht das Koch cremig und bringt Eiweiß. Bei Diabetes: Zucker weglassen, Apfelmus ohne Zucker nehmen und die Kohlenhydrate einplanen.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
@@ -145,12 +146,13 @@
     "zutaten": [
       { "menge": 120, "einheit": "g", "name": "Haferflocken, zart", "abteilung": "Vorrat" },
       { "menge": 600, "einheit": "ml", "name": "Milch", "abteilung": "Kühlregal" },
+      { "menge": 150, "einheit": "g", "name": "Magertopfen", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "Stk", "name": "Banane, reif", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "Prise", "name": "Zimt, Salz", "abteilung": "Vorrat" }
     ],
     "schritte": [
       "Haferflocken mit Milch und Salz aufkochen und 5 Minuten bei kleiner Hitze quellen lassen.",
-      "Banane zerdrücken und unterrühren, mit Zimt bestreuen."
+      "Vom Herd nehmen, Topfen und zerdrückte Banane unterrühren und mit Zimt bestreuen."
     ],
     "eigenschaften": ["vegetarisch","diabetes","schonkost"],
     "enthaelt": ["gluten","milch"],
@@ -159,7 +161,7 @@
       "5": "Haferflocken weich kochen, Banane fein zerdrücken, Brei feucht halten.",
       "4": "Fertigen Brei fein pürieren und wenn nötig mit warmer Milch glatt rühren."
     },
-    "hinweis": "Laktosefrei mit laktosefreier Milch, glutenfrei nur mit glutenfreien Haferflocken.",
+    "hinweis": "Mit Topfen für mehr Eiweiß. Laktosefrei mit laktosefreier Milch, glutenfrei nur mit glutenfreien Haferflocken.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
@@ -674,13 +676,14 @@
     "zutaten": [
       { "menge": 120, "einheit": "g", "name": "Hirse", "abteilung": "Vorrat" },
       { "menge": 600, "einheit": "ml", "name": "Milch", "abteilung": "Kühlregal" },
+      { "menge": 200, "einheit": "g", "name": "Magertopfen", "abteilung": "Kühlregal" },
       { "menge": 2, "einheit": "Stk", "name": "Birnen, reif", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "Prise", "name": "Zimt, Salz", "abteilung": "Vorrat" }
     ],
     "schritte": [
       "Hirse in einem Sieb heiß abspülen.",
       "Mit Milch und Salz aufkochen und bei kleiner Hitze 15 Minuten quellen lassen, öfter umrühren.",
-      "Birnen schälen, entkernen, klein würfeln und die letzten 5 Minuten mitkochen. Mit Zimt bestreuen."
+      "Birnen schälen, entkernen, klein würfeln und die letzten 5 Minuten mitkochen. Vom Herd nehmen, den Topfen unterrühren und mit Zimt bestreuen."
     ],
     "eigenschaften": ["vegetarisch","glutenfrei","schonkost"],
     "enthaelt": ["milch"],
@@ -689,7 +692,7 @@
       "5": "Hirse sehr weich kochen, Birne fein zerdrücken, Brei feucht halten.",
       "4": "Fertigen Brei fein pürieren und wenn nötig mit warmer Milch glatt rühren."
     },
-    "hinweis": null,
+    "hinweis": "Mit Topfen für mehr Eiweiß.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
@@ -950,22 +953,23 @@
   },
   {
     "id": "wb-reisbrei",
-    "titel": "Weicher Reisbrei mit Muskat",
+    "titel": "Weicher Milchreisbrei mit Muskat",
     "mahlzeit": "Frühstück",
     "minuten": 35,
     "portionen": 3,
     "zutaten": [
       { "menge": 120, "einheit": "g", "name": "Rundkornreis", "abteilung": "Vorrat" },
-      { "menge": 700, "einheit": "ml", "name": "Wasser", "abteilung": "Vorrat" },
-      { "menge": 150, "einheit": "ml", "name": "Milch", "abteilung": "Kühlregal" },
+      { "menge": 350, "einheit": "ml", "name": "Wasser", "abteilung": "Vorrat" },
+      { "menge": 500, "einheit": "ml", "name": "Milch", "abteilung": "Kühlregal" },
+      { "menge": 200, "einheit": "g", "name": "Magertopfen", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "EL", "name": "Honig", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Salz, Muskat", "abteilung": "Vorrat" }
     ],
     "schritte": [
       "Reis waschen und mit dem Wasser und einer Prise Salz aufkochen.",
-      "Etwa 20 Minuten kochen, bis der Reis das Wasser aufgenommen hat und sehr weich ist. Wenn nötig noch etwas Wasser zugeben.",
+      "Nach 10 Minuten 400 ml Milch dazugeben und weitere 15 Minuten bei kleiner Hitze kochen, bis der Reis sehr weich ist. Öfter umrühren.",
       "Den Reis mit dem Kochlöffel am Topfrand zerschlagen, bis ein glatter Brei entsteht.",
-      "Muskat dazugeben, 5 Minuten weiterkochen und mit Honig süßen. Mit Milch servieren."
+      "Muskat dazugeben, vom Herd nehmen, den Topfen unterrühren und mit Honig süßen. Mit der restlichen Milch servieren."
     ],
     "eigenschaften": ["vegetarisch","glutenfrei","schonkost"],
     "enthaelt": ["milch"],
@@ -974,9 +978,9 @@
       "5": "Reis sehr weich kochen und gut zerschlagen, Milch unterrühren statt dazugießen.",
       "4": "Brei mit der Milch glatt pürieren und durch ein Sieb streichen."
     },
-    "hinweis": "Tipp aus der Vorlage: Reis über Nacht einweichen, dann wird der Brei glatter.",
+    "hinweis": "Die Vorlage kocht den Reis nur in Wasser; mit Milch und Topfen wird daraus ein vollwertiges Frühstück. Tipp aus der Vorlage: Reis über Nacht einweichen, dann wird der Brei glatter.",
     "kaeseKannWegbleiben": false,
-    "quelle": { "art": "freie-quelle", "text": "Nach Wikibooks Cookbook „Rice Water Porridge“, CC BY-SA 4.0. Übersetzt, Mengen für 3 Portionen und Konsistenzstufen von der Rezeptkiste.", "link": "https://en.wikibooks.org/wiki/Cookbook:Rice_Water_Porridge" }
+    "quelle": { "art": "freie-quelle", "text": "Nach Wikibooks Cookbook „Rice Water Porridge“, CC BY-SA 4.0. Übersetzt, Mengen für 3 Portionen und Konsistenzstufen von der Rezeptkiste. Mit Milch und Topfen ergänzt.", "link": "https://en.wikibooks.org/wiki/Cookbook:Rice_Water_Porridge" }
   },
   {
     "id": "wb-apfelpfannkuchen",
@@ -3458,6 +3462,7 @@
       { "menge": 120, "einheit": "g", "name": "Haferflocken, zart", "abteilung": "Vorrat" },
       { "menge": 300, "einheit": "ml", "name": "Milch", "abteilung": "Kühlregal" },
       { "menge": 200, "einheit": "g", "name": "Naturjoghurt", "abteilung": "Kühlregal" },
+      { "menge": 200, "einheit": "g", "name": "Magertopfen", "abteilung": "Kühlregal" },
       { "menge": 2, "einheit": "Stk", "name": "Äpfel", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "EL", "name": "Zitronensaft", "abteilung": "Vorrat" },
       { "menge": 30, "einheit": "g", "name": "Rosinen", "abteilung": "Vorrat" }
@@ -3465,7 +3470,7 @@
     "schritte": [
       "Haferflocken mit Milch und Rosinen verrühren und über Nacht im Kühlschrank quellen lassen.",
       "Am Morgen die Äpfel samt Schale fein reiben und mit Zitronensaft mischen.",
-      "Äpfel und Joghurt unter die Haferflocken rühren."
+      "Äpfel, Joghurt und Topfen unter die Haferflocken rühren."
     ],
     "eigenschaften": ["vegetarisch"],
     "enthaelt": ["gluten","milch"],
@@ -3474,7 +3479,7 @@
       "5": "Ohne Rosinen. Äpfel schälen und sehr fein reiben, Müsli feucht halten.",
       "4": "Ohne Rosinen. Äpfel schälen, alles glatt pürieren."
     },
-    "hinweis": "Am Vorabend ansetzen. Aus der Schweiz.",
+    "hinweis": "Mit Topfen für mehr Eiweiß. Am Vorabend ansetzen. Aus der Schweiz.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
@@ -3547,8 +3552,8 @@
     "minuten": 10,
     "portionen": 3,
     "zutaten": [
-      { "menge": 2, "einheit": "Stk", "name": "Avocado, reif", "abteilung": "Gemüse & Obst" },
-      { "menge": 150, "einheit": "g", "name": "Magertopfen", "abteilung": "Kühlregal" },
+      { "menge": 1.5, "einheit": "Stk", "name": "Avocado, reif", "abteilung": "Gemüse & Obst" },
+      { "menge": 300, "einheit": "g", "name": "Magertopfen", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "EL", "name": "Zitronensaft", "abteilung": "Vorrat" },
       { "menge": 6, "einheit": "Scheiben", "name": "Toastbrot", "abteilung": "Brot" },
       { "menge": 1, "einheit": "Prise", "name": "Salz, Pfeffer", "abteilung": "Vorrat" }
@@ -4072,7 +4077,7 @@
     "minuten": 15,
     "portionen": 3,
     "zutaten": [
-      { "menge": 240, "einheit": "g", "name": "Kichererbsen, gekocht (1 Dose)", "abteilung": "Vorrat" },
+      { "menge": 480, "einheit": "g", "name": "Kichererbsen, gekocht (2 Dosen)", "abteilung": "Vorrat" },
       { "menge": 300, "einheit": "g", "name": "Kirschparadeiser", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "EL", "name": "Olivenöl", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "TL", "name": "Essig (Balsamico)", "abteilung": "Vorrat" },
@@ -4095,7 +4100,7 @@
       "5": "Kichererbsen fein zerdrücken, Paradeiser häuten, entkernen und fein hacken. Ohne Salatblatt und Brot.",
       "4": "Kichererbsen mit gehäuteten Paradeisern und dem Öl glatt pürieren und durch ein Sieb streichen."
     },
-    "hinweis": "Ohne Kochen fertig. Ohne Brot glutenfrei.",
+    "hinweis": "Mit zwei Dosen Kichererbsen ein sättigendes Abendessen. Ohne Kochen fertig. Ohne Brot glutenfrei.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "freie-quelle", "text": "Nach „Tuscan Beans With Tomatoes and Oregano“, National Heart, Lung, and Blood Institute (NHLBI) der US-Gesundheitsbehörde NIH, herzgesunde Rezepte, gemeinfrei (Public Domain). Übersetzt, auf 3 Portionen und metrische Mengen umgerechnet und an hiesige Zutaten angepasst; Konsistenzstufen von der Rezeptkiste.", "link": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/tuscan-beans-tomatoes-and-oregano" }
   },
@@ -4987,14 +4992,15 @@
     "minuten": 10,
     "portionen": 3,
     "zutaten": [
-      { "menge": 75, "einheit": "g", "name": "Haferflocken", "abteilung": "Vorrat" },
-      { "menge": 375, "einheit": "ml", "name": "Milch", "abteilung": "Kühlregal" },
+      { "menge": 100, "einheit": "g", "name": "Haferflocken", "abteilung": "Vorrat" },
+      { "menge": 450, "einheit": "ml", "name": "Milch", "abteilung": "Kühlregal" },
+      { "menge": 150, "einheit": "g", "name": "Magertopfen", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "EL", "name": "Honig", "abteilung": "Vorrat" },
       { "menge": 3, "einheit": "Stk", "name": "Mandarinen", "abteilung": "Gemüse & Obst" }
     ],
     "schritte": [
       "Haferflocken mit der Milch aufkochen und unter Rühren 2 Minuten köcheln.",
-      "Mit Honig süßen.",
+      "Vom Herd nehmen, den Topfen unterrühren und mit Honig süßen.",
       "Mandarinen schälen, in Stücke schneiden und unterheben. In drei Schalen servieren."
     ],
     "eigenschaften": ["vegetarisch","schonkost"],
@@ -5005,7 +5011,7 @@
       "5": "Brei 5 Minuten länger kochen. Mandarinen häuten und fein zerdrücken.",
       "4": "Brei glatt pürieren. Statt Mandarinenstücken etwas Mandarinensaft oder Apfelmus einrühren."
     },
-    "hinweis": "Kleine Portion für den Morgen. Das Vorbild nimmt Magermilch.",
+    "hinweis": "Mit Topfen für mehr Eiweiß. Das Vorbild nimmt Magermilch und ist eine kleinere Portion.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "nach-vorbild", "text": "Eigenrezept der Rezeptkiste (CC0). Grundrezept, Schlüsselzutaten und Gewürze nach dem Vorbild „Haferbrei mit Mandarinen“ auf gesundheit.gv.at, dem Gesundheitsportal des österreichischen Gesundheitsministeriums. Mengen für 3 Portionen, Zubereitung und Text sind neu geschrieben.", "link": "https://www.gesundheit.gv.at/leben/ernaehrung/gesunde-rezepte/smoothies-fruehstueck/haferbrei-mandarinen.html" }
   },
@@ -5278,7 +5284,7 @@
     "zutaten": [
       { "menge": 150, "einheit": "g", "name": "Haferflocken", "abteilung": "Vorrat" },
       { "menge": 300, "einheit": "ml", "name": "Milch", "abteilung": "Kühlregal" },
-      { "menge": 200, "einheit": "g", "name": "Naturjoghurt", "abteilung": "Kühlregal" },
+      { "menge": 300, "einheit": "g", "name": "Naturjoghurt", "abteilung": "Kühlregal" },
       { "menge": 2, "einheit": "Stk", "name": "Äpfel", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "EL", "name": "Honig", "abteilung": "Vorrat" },
       { "menge": 30, "einheit": "g", "name": "Walnüsse, gehackt", "abteilung": "Vorrat" },
@@ -7412,7 +7418,7 @@
   },
   {
     "id": "e-kuerbispuffer",
-    "titel": "Kürbis-Erdäpfel-Puffer mit Joghurtsauce",
+    "titel": "Kürbis-Erdäpfel-Puffer mit Topfen-Joghurt-Sauce",
     "mahlzeit": "Abendessen",
     "minuten": 35,
     "portionen": 3,
@@ -7423,6 +7429,7 @@
       { "menge": 60, "einheit": "g", "name": "Weizenmehl oder Dinkelmehl, glatt", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "EL", "name": "Olivenöl", "abteilung": "Vorrat" },
       { "menge": 150, "einheit": "g", "name": "Magerjoghurt", "abteilung": "Kühlregal" },
+      { "menge": 150, "einheit": "g", "name": "Magertopfen", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "EL", "name": "Kräuter, frisch gehackt", "abteilung": "Gemüse & Obst" },
       { "menge": 1, "einheit": "Prise", "name": "Salz, Pfeffer, Muskat", "abteilung": "Vorrat" }
     ],
@@ -7430,7 +7437,7 @@
       "Erdäpfel schälen und mit dem Kürbis grob reiben. In einem Tuch gut ausdrücken.",
       "Mit Eiern und Mehl vermischen und mit Salz, Pfeffer und Muskat würzen.",
       "Öl in einer beschichteten Pfanne erhitzen. Kleine Puffer hineinsetzen, flach drücken und auf jeder Seite 4 Minuten goldbraun braten.",
-      "Joghurt mit den Kräutern und etwas Salz verrühren und zu den Puffern servieren."
+      "Joghurt und Topfen mit den Kräutern und etwas Salz glatt rühren und zu den Puffern servieren."
     ],
     "eigenschaften": ["vegetarisch"],
     "enthaelt": ["ei","gluten","milch"],
@@ -9120,6 +9127,7 @@
     "zutaten": [
       { "menge": 100, "einheit": "g", "name": "Polenta (Maisgrieß)", "abteilung": "Vorrat" },
       { "menge": 600, "einheit": "ml", "name": "Milch", "abteilung": "Kühlregal" },
+      { "menge": 150, "einheit": "g", "name": "Magertopfen", "abteilung": "Kühlregal" },
       { "menge": 1, "einheit": "EL", "name": "Honig", "abteilung": "Vorrat" },
       { "menge": 300, "einheit": "g", "name": "Zwetschken", "abteilung": "Gemüse & Obst" },
       { "menge": 100, "einheit": "ml", "name": "Wasser", "abteilung": "Vorrat" },
@@ -9130,7 +9138,7 @@
     "schritte": [
       "Zwetschken entkernen, vierteln und mit Wasser, Zucker und Zimt 8 Minuten weich köcheln.",
       "Milch mit Salz aufkochen, Polenta unter Rühren einrieseln lassen.",
-      "Bei kleinster Hitze 8 Minuten quellen lassen, öfter umrühren. Mit Honig süßen.",
+      "Bei kleinster Hitze 8 Minuten quellen lassen, öfter umrühren. Vom Herd nehmen, den Topfen unterrühren und mit Honig süßen.",
       "Den Brei in Schalen füllen und das Kompott darübergeben."
     ],
     "eigenschaften": ["vegetarisch","schonkost"],
@@ -9141,7 +9149,7 @@
       "5": "Kompott pürieren.",
       "4": "Brei glatt rühren, Kompott pürieren und durch ein Sieb streichen."
     },
-    "hinweis": "Glutenfreie Abwechslung zum Grießkoch.",
+    "hinweis": "Mit Topfen für mehr Eiweiß. Glutenfreie Abwechslung zum Grießkoch.",
     "kaeseKannWegbleiben": false,
     "quelle": { "art": "eigen", "text": null, "link": null }
   },
@@ -9178,19 +9186,20 @@
   },
   {
     "id": "e-apfelmus-joghurt",
-    "titel": "Apfelmus-Joghurt mit Haferflocken und Zimt",
+    "titel": "Apfelmus-Topfen-Joghurt mit Haferflocken und Zimt",
     "mahlzeit": "Frühstück",
     "minuten": 5,
     "portionen": 3,
     "zutaten": [
-      { "menge": 450, "einheit": "g", "name": "Naturjoghurt", "abteilung": "Kühlregal" },
+      { "menge": 300, "einheit": "g", "name": "Naturjoghurt", "abteilung": "Kühlregal" },
+      { "menge": 250, "einheit": "g", "name": "Magertopfen", "abteilung": "Kühlregal" },
       { "menge": 300, "einheit": "g", "name": "Apfelmus", "abteilung": "Vorrat" },
       { "menge": 75, "einheit": "g", "name": "Haferflocken, zart", "abteilung": "Vorrat" },
       { "menge": 30, "einheit": "g", "name": "Mandeln, gerieben", "abteilung": "Vorrat" },
       { "menge": 1, "einheit": "Prise", "name": "Zimt", "abteilung": "Vorrat" }
     ],
     "schritte": [
-      "Joghurt in drei Schalen füllen.",
+      "Joghurt und Topfen glatt verrühren und in drei Schalen füllen.",
       "Apfelmus darauf verteilen und leicht einrühren, sodass Schlieren bleiben.",
       "Mit Haferflocken, Mandeln und Zimt bestreuen."
     ],
