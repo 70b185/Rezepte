@@ -4,7 +4,7 @@
 const fs=require('fs'),path=require('path'),dir=path.join(__dirname,'..');
 const lies=f=>JSON.parse(fs.readFileSync(path.join(dir,f),'utf8'));
 const R=lies('rezepte.json').rezepte,N=lies('naehrwerte.json').naehrwerte;
-const MAHL=['Frühstück','Suppe','Hauptgericht','Abendessen','Jause','Nachspeise'];
+const MAHL=['Frühstück','Suppe','Hauptgericht','Beilage','Abendessen','Jause','Nachspeise'];
 const ABT=['Gemüse & Obst','Fleisch & Fisch','Kühlregal','Vorrat','Tiefkühl','Brot'];
 const STUFEN=['7','6.5','6','5','4','3'],ART=['eigen','freie-quelle','nach-vorbild'];
 const FEST=['g','ml','kg','l','EL','TL','Prise','Dose','Pkg'];
