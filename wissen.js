@@ -43,9 +43,10 @@ function inhalt(el){
   list();
 }
 const TELLER=`<svg viewBox="0 0 320 320" role="img" aria-label="Teller: die Hälfte Gemüse und Obst, ein Viertel Getreide und Erdäpfel, ein Viertel Eiweiß"><circle cx="160" cy="160" r="156" fill="#fff" stroke="#d9cfc6" stroke-width="3"/><path d="M160 160V22A138 138 0 0 0 160 298Z" fill="#7fb069"/><path d="M160 160V22A138 138 0 0 1 298 160Z" fill="#e6b655"/><path d="M160 160H298A138 138 0 0 1 160 298Z" fill="#d9825f"/><path d="M160 22V298M160 160H298" stroke="#fff" stroke-width="5"/><g font-family="Nunito,Segoe UI,sans-serif" font-weight="700" fill="#1f1a17" text-anchor="middle"><text x="92" y="150" font-size="27">Gemüse</text><text x="92" y="178" font-size="27">und Obst</text><text x="92" y="202" font-size="17" font-weight="600">die Hälfte</text><text x="222" y="98" font-size="21">Getreide,</text><text x="222" y="120" font-size="21">Erdäpfel</text><text x="222" y="139" font-size="15" font-weight="600">ein Viertel</text><text x="220" y="214" font-size="21">Eiweiß</text><text x="220" y="233" font-size="15" font-weight="600">ein Viertel</text></g></svg>`;
+const TORTE=`<svg viewBox="0 0 320 320" role="img" aria-label="Tortendiagramm: Von der Energie eines Tages kommen rund 55 Prozent aus Kohlenhydraten, höchstens 30 Prozent aus Fett und rund 15 Prozent aus Eiweiß"><circle cx="160" cy="160" r="156" fill="#fff" stroke="#d9cfc6" stroke-width="3"/><path d="M160 160V22A138 138 0 1 1 117.4 291.2Z" fill="#e6b655"/><path d="M160 160L117.4 291.2A138 138 0 0 1 48.4 78.9Z" fill="#9dbfd0"/><path d="M160 160L48.4 78.9A138 138 0 0 1 160 22Z" fill="#d9825f"/><path d="M160 22V160L117.4 291.2M160 160L48.4 78.9" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><g font-family="Nunito,Segoe UI,sans-serif" font-weight="700" fill="#1f1a17" text-anchor="middle"><text x="230" y="160" font-size="25">Kohlen-</text><text x="230" y="187" font-size="25">hydrate</text><text x="230" y="211" font-size="17" font-weight="600">rund 55 %</text><text x="88" y="186" font-size="24">Fett</text><text x="88" y="208" font-size="16" font-weight="600">höchstens 30 %</text><text x="120" y="76" font-size="19">Eiweiß</text><text x="122" y="95" font-size="14" font-weight="600">rund 15 %</text></g></svg>`;
 const TIPPS=`<div class="sect"><h2>Ernährungstipps</h2></div>
 <p style="max-width:760px">Das Wichtigste über gesundes Essen in Kürze, und wie man daraus ein gutes Gericht für drei Personen zusammenstellt. Die Tipps folgen den Österreichischen Ernährungsempfehlungen und sind für die Alltagsküche einer Wohngruppe geschrieben.</p>
-<nav class="chips tnav" aria-label="Abschnitte"><a class="chip" href="#t-teller">Der Teller</a><a class="chip" href="#t-woche">Tag und Woche</a><a class="chip" href="#t-naehr">Nährstoffe</a><a class="chip" href="#t-gericht">Gericht bauen</a><a class="chip" href="#t-verd">Gut verdaulich</a><a class="chip" href="#t-wenig">Wenn jemand wenig isst</a><a class="chip" href="#t-schluck">Breikost</a><a class="chip" href="#t-alltag">Häufige Themen</a><a class="chip" href="#t-kueche">Küchenpraxis</a></nav>
+<nav class="chips tnav" aria-label="Abschnitte"><a class="chip" href="#t-teller">Der Teller</a><a class="chip" href="#t-woche">Tag und Woche</a><a class="chip" href="#t-energie">Energie-Aufteilung</a><a class="chip" href="#t-naehr">Nährstoffe</a><a class="chip" href="#t-gericht">Gericht bauen</a><a class="chip" href="#t-verd">Gut verdaulich</a><a class="chip" href="#t-wenig">Wenn jemand wenig isst</a><a class="chip" href="#t-schluck">Breikost</a><a class="chip" href="#t-alltag">Häufige Themen</a><a class="chip" href="#t-kueche">Küchenpraxis</a></nav>
 <div class="tips">
 
 <section class="tip" id="t-teller"><h3>Der gesunde Teller</h3><div class="tcols"><div class="teller">${TELLER}</div><div>
@@ -70,6 +71,22 @@ const TIPPS=`<div class="sect"><h2>Ernährungstipps</h2></div>
 <tr><th>Süßes, Salziges, Limonaden</th><td>selten</td><td>eine kleine Handvoll</td></tr>
 </tbody></table></div>
 <p class="src">Nach den Österreichischen Ernährungsempfehlungen (2024) für Erwachsene mit Mischkost. Wer ohne Fleisch und Fisch isst, nimmt eine Portion Getreide und eine Portion Milchprodukte mehr, Hülsenfrüchte mindestens 4-mal und bis zu 4 Eier in der Woche. Die Mengen sind Richtwerte. Wer klein ist, sich wenig bewegt oder älter ist, braucht kleinere Portionen.</p></section>
+
+<section class="tip" id="t-energie"><h3>Woraus die Energie des Tages kommen soll</h3><div class="tcols"><div class="teller">${TORTE}</div><div>
+<p>Kohlenhydrate, Fett und Eiweiß liefern die Energie. Über den ganzen Tag gerechnet gilt für Erwachsene als gute Aufteilung:</p>
+<ul><li><b>Kohlenhydrate: mindestens die Hälfte der Energie.</b> Am besten aus Vollkorn, Erdäpfeln, Hülsenfrüchten, Gemüse und Obst. Zucker soll davon nur ein kleiner Teil sein.</li>
+<li><b>Fett: höchstens 30 Prozent.</b> Vor allem aus Ölen, Nüssen und Fisch. Fett aus Wurst, Butter, Schlagobers und Backwaren (gesättigte Fette) höchstens ein Drittel davon.</li>
+<li><b>Eiweiß: der Rest, etwa 10 bis 20 Prozent.</b> Empfohlen sind 0,8 g je kg Körpergewicht am Tag, ab 65 Jahren 1,0 g.</li></ul>
+<p>Das Diagramm zeigt die <b>Energie</b>, nicht die Menge am Teller. Gemüse füllt den halben Teller, liefert aber wenig Energie. Deshalb passen beide Bilder zusammen.</p></div></div>
+<div class="nwwrap"><table class="nw tw"><thead><tr><th>Bei 2.000 kcal am Tag</th><th>Anteil</th><th>Das sind etwa</th></tr></thead><tbody>
+<tr><th>Kohlenhydrate</th><td>rund 55&nbsp;%</td><td>275 g</td></tr>
+<tr><th>davon freier Zucker</th><td>unter 10&nbsp;%</td><td>bis 50&nbsp;g</td></tr>
+<tr><th>Fett</th><td>höchstens 30&nbsp;%</td><td>65 g</td></tr>
+<tr><th>davon gesättigte Fette</th><td>höchstens 10&nbsp;%</td><td>22 g</td></tr>
+<tr><th>Eiweiß</th><td>rund 15&nbsp;%</td><td>75 g</td></tr>
+<tr><th>Ballaststoffe</th><td>kaum Energie</td><td>30&nbsp;g oder mehr</td></tr>
+</tbody></table></div>
+<p class="src">Nach den Referenzwerten für die Nährstoffzufuhr von DGE und ÖGE (2024), nachzulesen im Gesundheitsportal gesundheit.gv.at unter <a href="https://www.gesundheit.gv.at/leben/ernaehrung/info/kohlenhydrate.html" target="_blank" rel="noopener">Kohlenhydrate</a>, <a href="https://www.gesundheit.gv.at/leben/ernaehrung/info/fette.html" target="_blank" rel="noopener">Fette</a> und <a href="https://www.gesundheit.gv.at/leben/ernaehrung/info/eiweiss.html" target="_blank" rel="noopener">Protein</a>. Für Eiweiß gibt es dort keinen Prozentwert, nur Gramm je kg Körpergewicht. Die 15 Prozent im Diagramm sind der Rest, der bei 55 Prozent Kohlenhydraten und 30 Prozent Fett übrig bleibt. Die Gramm sind selbst gerechnet (1 g Kohlenhydrate oder Eiweiß liefert 4 kcal, 1 g Fett 9 kcal). 2.000 kcal sind nur ein Rechenbeispiel. Es muss nicht jeder Tag genau stimmen.</p></section>
 
 <section class="tip" id="t-naehr"><h3>Die Nährstoffe kurz erklärt</h3>
 <div class="ngrid">
@@ -156,7 +173,7 @@ const CSS=`.isbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280p
 .tips{display:grid;gap:16px;max-width:980px}
 .tip{border:1.5px solid var(--line);border-radius:18px;background:var(--card);padding:clamp(16px,3vw,26px);scroll-margin-top:12px}
 .tip h3{font-size:24px;margin-bottom:10px}.tip ul,.tip ol{margin:8px 0;padding-left:1.2em}.tip li{margin:6px 0}.tip p{margin:8px 0}
-.tcols{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:center}
+.tcols{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:center}.tcols+.nwwrap{margin-top:16px}
 .teller svg{display:block;width:100%;height:auto}
 .ngrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
 .ngrid>div{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
