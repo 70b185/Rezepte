@@ -12,6 +12,10 @@ const Q={
   vzs:['Verbraucherzentrale: Alternative Süßmacher','https://www.verbraucherzentrale.de/wissen/lebensmittel/schlankheitsmittel-und-diaeten/kokosblueten-birkenzucker-stevia-co-alternative-suessmacher-im-trend-13370'],
   vzh:['Verbraucherzentrale Hamburg: Statt Zucker natürlich süßen?','https://www.vzhh.de/themen/lebensmittel-ernaehrung/zucker/statt-zucker-natuerlich-suessen-kokosbluete-birke-stevia-roter-banane-agave-co'],
   vzst:['Verbraucherzentrale: Stevia','https://www.verbraucherzentrale.de/wissen/lebensmittel/gesund-ernaehren/stevia-zuckerfreie-suesse-mit-fraglichem-natuerlichem-image-51999'],
+  gf:['gesundheit.gv.at: Zöliakie','https://www.gesundheit.gv.at/krankheiten/allergie/nahrungsmittelallergie/zoeliakie.html'],
+  lak:['gesundheit.gv.at: Laktoseintoleranz','https://www.gesundheit.gv.at/krankheiten/stoffwechsel/nahrungsmittelunvertraeglichkeit/laktoseintoleranz.html'],
+  hf:['Verbraucherzentrale: Linsen, Bohnen, Erbsen','https://www.verbraucherzentrale.de/wissen/lebensmittel/gesund-ernaehren/linsen-bohnen-erbsen-alles-zu-pflanzlichen-proteinen-in-huelsenfruechten-12759'],
+  nuss:['Apotheken Umschau: Nussallergie','https://www.apotheken-umschau.de/krankheiten-symptome/allergien/nussallergien-ursachen-symptome-und-tipps-fuer-den-alltag-1033605.html'],
   ages:['AGES: Pflanzliche Milchalternativen','https://www.ages.at/mensch/ernaehrung-lebensmittel/lebensmittelinformationen/pflanzliche-milchalternativen'],
   nw:['Nährwerttabelle der Rezeptkiste','#naehrwerte'],
   kp:['Küchenpraxis, eigene Einschätzung','']
@@ -59,6 +63,69 @@ const R=[
  {re:/^semmelbrösel/i,alt:[
   {n:'Polenta (Maisgrieß), fein',z:'Polenta (Maisgrieß)',f:1,wie:'Zum Panieren und Überbacken. Wird schön knusprig.',neu:'Glutenfrei möglich, wenn „glutenfrei“ auf der Packung steht.',q:['kp']},
   {n:'Haferflocken, zart',f:1,wie:'Zum Binden von Laibchen und Füllungen statt Brösel.',neu:'Mehr Ballaststoffe. Enthält weiterhin Gluten, außer die Flocken sind als glutenfrei gekennzeichnet.',q:['vz','kp']}]},
+ /* Fleisch und Fisch */
+ {re:/^(rindsfaschiertes|faschiertes)/i,alt:[
+  {n:'Truthahnfaschiertes',f:1,wie:'Wie gewohnt anbraten. Bleibt etwas trockener, daher nicht zu lange braten und gut würzen.',neu:'Viel weniger Fett (3 statt 15 g je 100 g) und weniger Energie, gleich viel Eiweiß. Ohne Schwein und ohne Rind.',q:['nw','kp']},
+  {n:'Linsen, gekocht (aus der Dose)',z:'Linsen, gekocht',d:'Vorrat',f:1,wie:'Für Saucen, Aufläufe und Laibchen. Linsen aus der Dose abgießen und abspülen, erst am Schluss dazugeben. Für Laibchen grob zerdrücken.',neu:'Ohne Fleisch: vegetarisch oder vegan möglich. Mehr Ballaststoffe, kaum Fett, aber deutlich weniger Eiweiß (8 statt 20 g je 100 g). Mit Reis, Nudeln oder Brot zusammen wird das Eiweiß besser verwertet. Kann blähen.',q:['hf','nw']},
+  {n:'Sojagranulat, trocken',z:'Sojagranulat',d:'Vorrat',f:.3,wie:'Etwa ein Drittel der Menge reicht, weil es beim Einweichen aufgeht. Zehn Minuten in heißer Gemüsesuppe quellen lassen, ausdrücken und kräftig anbraten.',neu:'Ohne Fleisch: vegetarisch oder vegan möglich. Kaum Fett, Eiweiß fast wie beim Faschierten. Dafür kommt das Allergen Soja dazu.',q:['nw','kp']}]},
+ {re:/^hühnerbrust/i,alt:[
+  {n:'Truthahnbrust',f:1,wie:'Genauso zubereiten, gleiche Garzeit.',neu:'Nährwerte praktisch gleich.',q:['nw']},
+  {n:'Tofu, natur',d:'Kühlregal',f:1,wie:'In Würfel schneiden, abtupfen und kräftig anbraten oder marinieren. Nimmt den Geschmack der Sauce an.',neu:'Ohne Fleisch: vegetarisch oder vegan möglich. Weniger Eiweiß (14 statt 23 g je 100 g), etwas mehr Fett. Dafür kommt das Allergen Soja dazu.',q:['nw','kp']},
+  {n:'Kichererbsen, gekocht (aus der Dose)',z:'Kichererbsen, gekocht',d:'Vorrat',f:1,wie:'Für Currys, Eintöpfe und Pfannengerichte. Abgießen, abspülen und nur kurz mitkochen.',neu:'Ohne Fleisch: vegetarisch oder vegan möglich. Mehr Ballaststoffe, aber viel weniger Eiweiß (7 statt 23 g je 100 g). Kann blähen.',q:['hf','nw']}]},
+ {re:/^speck/i,alt:[
+  {n:'Räuchertofu',d:'Kühlregal',f:1,wie:'Klein würfeln und knusprig braten. Bringt den rauchigen Geschmack mit.',neu:'Ohne Fleisch: vegetarisch möglich. Viel weniger Fett (9 statt 40 g je 100 g). Dafür kommt das Allergen Soja dazu.',q:['nw','kp']},
+  {n:'Schinken, gekocht',d:'Kühlregal',f:1,wie:'In Streifen schneiden und nur kurz mitbraten.',neu:'Viel weniger Fett (3,5 statt 40 g je 100 g) und mehr Eiweiß. Bleibt Schweinefleisch.',q:['nw']}]},
+ {re:/^schinken/i,alt:[
+  {n:'Truthahnschinken',f:1,wie:'Genauso verwenden.',neu:'Ohne Schwein. Nährwerte ähnlich.',q:['nw','kp']},
+  {n:'Räuchertofu',f:1,wie:'In feine Streifen oder Würfel schneiden und kurz anbraten.',neu:'Ohne Fleisch: vegetarisch möglich. Etwas mehr Fett, ähnlich viel Eiweiß. Dafür kommt das Allergen Soja dazu.',q:['nw','kp']}]},
+ {re:/^lachsfilet/i,alt:[
+  {n:'Forellenfilet',f:1,wie:'Gleich zubereiten, die Filets sind dünner und schneller gar.',neu:'Weniger Fett (4 statt 13 g je 100 g), gleich viel Eiweiß. Das Allergen Fisch bleibt.',q:['nw']},
+  {n:'Seelachsfilet',f:1,wie:'Mager und mild, zerfällt leicht: vorsichtig wenden oder im Rohr garen.',neu:'Kaum Fett und deutlich weniger Energie, fast gleich viel Eiweiß. Das Allergen Fisch bleibt.',q:['nw']}]},
+ /* Käse und Milchprodukte */
+ {re:/^parmesan/i,alt:[
+  {n:'Bergkäse, gerieben',z:'Käse, gerieben (Bergkäse)',f:1,wie:'Schmilzt besser und schmeckt milder.',neu:'Nährwerte ähnlich. Beide sind Hartkäse und damit fast laktosefrei, das Allergen Milch bleibt.',q:['lak','nw']},
+  {n:'Hefeflocken',d:'Vorrat',f:.5,wie:'Zum Drüberstreuen und für Saucen, die halbe Menge reicht. Schmeckt würzig, schmilzt aber nicht.',neu:'Ohne Käse und ohne Milch: laktosefrei und vegan möglich. Viel weniger Fett.',q:['nw','kp']}]},
+ {re:/^käse/i,alt:[
+  {n:'Mozzarella, gerieben',z:'Mozzarella',f:1,wie:'Zum Überbacken. Schmeckt milder und zieht Fäden.',neu:'Weniger Fett (19 statt 29 g je 100 g). Das Allergen Milch bleibt.',q:['nw']},
+  {n:'Hefeflocken',d:'Vorrat',f:.5,wie:'Zum Drüberstreuen und für Saucen, die halbe Menge reicht. Schmeckt würzig, schmilzt aber nicht.',neu:'Ohne Käse und ohne Milch: laktosefrei und vegan möglich. Viel weniger Fett.',q:['nw','kp']}]},
+ {re:/^schafkäse/i,alt:[
+  {n:'Mozzarella',f:1,wie:'Milder und weniger salzig. Gut abtropfen lassen.',neu:'Nährwerte ähnlich. Das Allergen Milch bleibt.',q:['nw']},
+  {n:'Tofu, natur',f:1,wie:'Würfeln und mit Zitronensaft, Olivenöl, Salz und Oregano marinieren.',neu:'Ohne Käse und ohne Milch: laktosefrei und vegan möglich. Viel weniger Fett. Dafür kommt das Allergen Soja dazu.',q:['lak','nw']}]},
+ {re:/^frischkäse/i,alt:[
+  {n:'Topfen (20 % Fett)',f:1,wie:'Für Aufstriche und Füllungen. Mit einem Schuss Milch glatt rühren.',neu:'Viel weniger Fett (5 statt 24 g je 100 g) und fast doppelt so viel Eiweiß. Das Allergen Milch bleibt.',q:['nw']},
+  {n:'Magertopfen',f:1,wie:'Für Aufstriche. Mit etwas Milch oder Joghurt cremig rühren.',neu:'Fast kein Fett und doppelt so viel Eiweiß. Das Allergen Milch bleibt.',q:['nw']}]},
+ {re:/^kochobers/i,alt:[
+  {n:'Hafer- oder Soja-Kochcreme',z:'Pflanzliche Kochcreme',d:'Vorrat',f:1,wie:'Für Saucen und Suppen genauso verwenden.',neu:'Ohne Milch: laktosefrei und vegan möglich. Je nach Sorte kommt Gluten (Hafer) oder Soja dazu.',q:['lak','kp']},
+  {n:'Milch',f:1,wie:'Für leichtere Saucen und Suppen. Mit 1 TL Speisestärke je 200 ml binden, sonst bleibt es dünn.',neu:'Viel weniger Fett (3,5 statt 15 g je 100 g). Das Allergen Milch bleibt.',q:['nw','kp']}]},
+ {re:/^kokosmilch/i,alt:[
+  {n:'Kochobers (15 % Fett)',z:'Kochobers',d:'Kühlregal',f:1,wie:'Für Currys und Suppen. Der Kokosgeschmack fehlt.',neu:'Etwas weniger Fett. Nicht mehr vegan, das Allergen Milch kommt dazu.',q:['nw']},
+  {n:'Hafer- oder Soja-Kochcreme',z:'Pflanzliche Kochcreme',f:1,wie:'Für Currys und Suppen. Der Kokosgeschmack fehlt.',neu:'Bleibt vegan. Etwas weniger Fett. Je nach Sorte kommt Gluten (Hafer) oder Soja dazu.',q:['nw','kp']}]},
+ {re:/^buttermilch/i,alt:[
+  {n:'Milch mit Zitronensaft',z:'Milch',f:1,wie:'Je 250 ml Milch 1 EL Zitronensaft einrühren und zehn Minuten stehen lassen. Für Teige und Palatschinken.',neu:'Etwas mehr Fett. Das Allergen Milch bleibt.',q:['nw','kp']}]},
+ /* Getreide und Beilagen */
+ {re:/^reis($|,| \()/i,alt:[
+  {n:'Vollkornreis (Naturreis)',z:'Vollkornreis',f:1,wie:'Braucht mit 35 bis 40 Minuten etwa doppelt so lang und etwas mehr Wasser. Bleibt körniger.',neu:'Mehr Ballaststoffe, sättigt länger. Energie gleich. Bei Kau- und Schluckbeschwerden sehr weich kochen.',q:['nw','kp']},
+  {n:'Hirse',f:1,wie:'Heiß abspülen und in der doppelten Menge Wasser 15 Minuten köcheln, dann quellen lassen.',neu:'Bleibt glutenfrei. Etwas mehr Eiweiß und Fett.',q:['nw','kp']}]},
+ {re:/^nudeln/i,alt:[
+  {n:'Vollkornnudeln',z:'Nudeln (Vollkorn)',f:1,wie:'Ein bis zwei Minuten länger kochen. Schmecken kräftiger.',neu:'Mehr Ballaststoffe, sättigt länger. Enthält weiterhin Gluten.',q:['kp']},
+  {n:'Glutenfreie Nudeln (Mais, Reis)',z:'Glutenfreie Nudeln',f:1,wie:'Nach Packung kochen und öfter probieren, sie werden schnell zu weich.',neu:'Glutenfrei möglich, wenn auch alle anderen Zutaten glutenfrei sind. Weniger Eiweiß.',q:['gf','nw']},
+  {n:'Linsennudeln',f:1,wie:'Kürzere Kochzeit, nach Packung. Schmecken leicht nussig.',neu:'Doppelt so viel Eiweiß (25 statt 12 g je 100 g) und mehr Ballaststoffe. Glutenfrei möglich, wenn es auf der Packung steht.',q:['hf','nw']}]},
+ {re:/^(couscous|bulgur)/i,alt:[
+  {n:'Hirse',f:1,wie:'Heiß abspülen und in der doppelten Menge Wasser 15 Minuten köcheln, dann quellen lassen.',neu:'Glutenfrei möglich: Couscous und Bulgur sind aus Weizen, Hirse nicht.',q:['gf','nw']},
+  {n:'Quinoa',f:1,wie:'Gut abspülen und in der doppelten Menge Wasser 15 Minuten köcheln.',neu:'Glutenfrei möglich. Etwas mehr Eiweiß und Fett.',q:['gf','nw']}]},
+ {re:/^(weichweizen|hartweizen)grieß/i,alt:[
+  {n:'Polenta (Maisgrieß), fein',z:'Polenta (Maisgrieß)',f:1,wie:'Für Brei, Nockerl und Aufläufe. Wird etwas körniger und gelb.',neu:'Glutenfrei möglich: Grieß ist aus Weizen, Maisgrieß nicht.',q:['gf','nw']}]},
+ {re:/^speisestärke/i,alt:[
+  {n:'Weizenmehl, glatt',f:2,wie:'Zum Binden die doppelte Menge nehmen und einige Minuten mitkochen, damit es nicht nach Mehl schmeckt.',neu:'Nicht mehr glutenfrei: das Allergen Gluten kommt dazu.',q:['gf','kp']}]},
+ /* Würze, Nüsse, Saures */
+ {re:/^sojasauce/i,alt:[
+  {n:'Tamari (glutenfreie Sojasauce)',f:1,wie:'Genauso verwenden. Schmeckt etwas kräftiger.',neu:'Glutenfrei möglich: normale Sojasauce enthält meist Weizen. Auf der Flasche muss „glutenfrei“ stehen. Das Allergen Soja bleibt.',q:['gf','kp']}]},
+ {re:/^(walnüsse|haselnüsse|mandeln)/i,alt:[
+  {n:'Sonnenblumenkerne',f:1,wie:'Gehackt oder gerieben wie Nüsse verwenden. Ohne Fett kurz anrösten bringt mehr Geschmack.',neu:'Ohne Nüsse möglich. Bei Allergie auf den Hinweis „kann Spuren von Nüssen enthalten“ achten. Fett und Energie etwas niedriger.',q:['nuss','nw']},
+  {n:'Kürbiskerne',f:1,wie:'Gehackt wie Nüsse verwenden, färben Teige leicht grün.',neu:'Ohne Nüsse möglich. Bei Allergie auf den Spurenhinweis achten. Mehr Eiweiß, etwas weniger Fett.',q:['nuss','nw']},
+  {n:'Haferflocken, zart',f:1,wie:'Zum Backen statt geriebener Nüsse. Der Teig wird weniger saftig.',neu:'Ohne Nüsse möglich. Viel weniger Fett und Energie. Dafür kommt Gluten (Hafer) dazu.',q:['nuss','nw']}]},
+ {re:/^(zitronensaft|limettensaft)/i,alt:[
+  {n:'Apfelessig',d:'Vorrat',f:.5,wie:'Zum Säuern von Salaten, Suppen und Saucen reicht die halbe Menge. Für Süßspeisen nicht geeignet.',neu:'Nährwerte praktisch gleich.',q:['kp']}]},
  {re:/^(olivenöl|sonnenblumenöl)/i,alt:[OEL]},
  {re:/^rapsöl/i,alt:[{n:'Olivenöl',d:'Vorrat',f:1,wie:'Für Salate und zum sanften Anbraten. Schmeckt kräftiger.',neu:'Fett und Energie bleiben gleich.',q:['nw','kp']}]}
 ];
