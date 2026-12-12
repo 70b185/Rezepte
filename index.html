@@ -83,6 +83,8 @@ textarea{min-height:120px;resize:vertical}
 .side label{display:grid;gap:6px;font-weight:700}
 .side label.ck{display:flex;align-items:flex-start;line-height:1.35}
 .side small{color:var(--mut);font-weight:400}
+.hadd{display:grid;gap:var(--s2);min-width:0}.hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2)}.hadd .have{margin:0}
+.chip.del::after{content:"×";font-size:19px;line-height:1;margin-left:2px}.chip.clr{border-style:dashed;color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--s4)}
 .rc{display:grid;gap:var(--s2);align-content:start;text-align:left;padding:0 var(--s4) var(--s4);border:1.5px solid var(--line);border-radius:var(--R);background:var(--card);cursor:pointer;overflow:hidden;transition:border-color .15s,transform .15s,box-shadow .15s}
@@ -292,7 +294,7 @@ textarea{min-height:120px;resize:vertical}
     <div class="rgrid">
       <aside class="side">
         <label for="q">Suchen<input id="q" type="search" placeholder="z. B. Suppe, Karotten" autocomplete="off"></label>
-        <label for="have">Was ist da? <small>Zutaten mit Komma trennen</small><input id="have" placeholder="Erdäpfel, Karotten, Eier" autocomplete="off"></label>
+        <form class="hadd" id="hadd" autocomplete="off"><label for="have">Was ist da? <small>Zutat eintippen, dann „Hinzufügen“</small></label><div class="hrow"><input id="have" type="text" maxlength="80" enterkeyhint="done" autocapitalize="sentences" placeholder="z. B. Erdäpfel"><button class="btn main" type="submit">Hinzufügen</button></div><div class="chips" id="havel" hidden></div><p class="have" id="havei" hidden></p></form>
         <div><div style="font-weight:600;margin-bottom:6px">Mahlzeit <span class="have" style="font-weight:400">(mehrere möglich)</span></div><div class="chips" id="cats"></div></div>
         <label class="ck" style="font-weight:500"><input type="checkbox" id="showall"> Auch Rezepte zeigen, die nicht für alle passen</label>
         <div class="magrow" id="magrow" hidden><label class="ck" style="font-weight:500"><input type="checkbox" id="onlymag"> <span id="magt"></span></label><button class="btn small main" type="button" id="magshop">Alle auf die Einkaufsliste</button><button class="btn small" type="button" data-magshare>Weiterleiten</button><button class="btn small" type="button" id="magprintb">Drucken</button><button class="btn small" type="button" id="magclear">Liste leeren</button></div>
@@ -511,7 +513,7 @@ const SHARE={'Frühstück':.25,'Abendessen':.25,'Hauptgericht':.25,'Suppe':.125,
 /* Portionsgröße nach Bewegung: Faktor auf Mengen und Nährwerte. Mittel = Standardportion (PAL 1,6, 2.100 kcal); Klein und Groß entsprechen den Stufen 1.700 und 2.500 kcal */
 const PGR={k:[.8,'Klein','wenig Bewegung, viel Sitzen oder Liegen','kleine'],m:[1,'Mittel','etwas Bewegung im Alltag','mittlere'],g:[1.2,'Groß','viel Bewegung, körperliche Arbeit oder Sport','große']};
 const pgf=()=>PGR[S.pg][0],pgHtml=()=>`<div class="pgrow" role="group" aria-label="Portionsgröße"><span>Portionsgröße</span>${Object.entries(PGR).map(([k,v])=>`<button class="pick" type="button" data-pg="${k}" aria-pressed="${S.pg===k}">${v[1]}</button>`).join('')}<small>${PGR[S.pg][1]}: ${PGR[S.pg][2]}${S.pg==='m'?'':', '+(pgf()<1?'ein Fünftel weniger':'ein Fünftel mehr')+' als die Standardportion'}</small></div>`;
-const S={pg:(v=>'kmg'.includes(v)&&v.length===1?v:'m')(load('rk-groesse','m')),f:load('rk-filter',{lv:[],d:[],a:[],n:[],need:0}),own:load('rk-eigene',[]),shop:load('rk-einkauf',[{id:'moehrensuppe',p:3},{id:'lachs',p:3}]),got:load('rk-hab',[]),extra:load('rk-extra',[]),swap:load('rk-tausch',{}),cats:[],sel:null,showall:false,adj:load('rk-anpass',{}),edit:false,alla:false,mag:load('rk-mag',[]),onlymag:false,deck:[]};
+const S={pg:(v=>'kmg'.includes(v)&&v.length===1?v:'m')(load('rk-groesse','m')),f:load('rk-filter',{lv:[],d:[],a:[],n:[],need:0}),own:load('rk-eigene',[]),shop:load('rk-einkauf',[{id:'moehrensuppe',p:3},{id:'lachs',p:3}]),got:load('rk-hab',[]),have:(v=>Array.isArray(v)?v.filter(x=>typeof x==='string'):[])(load('rk-da',[])),extra:load('rk-extra',[]),swap:load('rk-tausch',{}),cats:[],sel:null,showall:false,adj:load('rk-anpass',{}),edit:false,alla:false,mag:load('rk-mag',[]),onlymag:false,deck:[]};
 /* Tausch aus der ersten Fassung (Zutat -> Nummer, für alle geplanten Rezepte) auf „je Rezept“ umstellen */
 if(Object.values(S.swap).some(v=>typeof v!=='object')){const o=S.swap;S.swap={};for(const x of S.shop)S.swap[x.id]={...o}}
 /* gespeicherte Filter aus älteren Versionen bereinigen */
@@ -1209,7 +1211,7 @@ document.addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG'|
 function zeichnung(r){if(PIC[r.id])return picCache[r.id]||(picCache[r.id]=PIC[r.id]());try{return picCache[r.id]||(picCache[r.id]=art2(r))}catch(e){try{return art(r)}catch(e2){return''}}}
 function cards(){
   $('#cats').innerHTML=['',...CATS].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c?S.cats.includes(c):!S.cats.length}">${c?kl(c):'Alle'}</button>`).join('');
-  const q=norm($('#q').value).trim(),have=$('#have').value.split(',').map(norm).map(s=>s.trim()).filter(Boolean)
+  const q=norm($('#q').value).trim(),have=[...new Set([...S.have,...$('#have').value.split(/[,;\n]/)].map(norm).map(s=>s.trim()).filter(Boolean))]
   if(!Array.isArray(S.mag))S.mag=[];if(!S.mag.length)S.onlymag=false;
   let list=recipes().filter(r=>(!S.onlymag||S.mag.includes(r.id))&&(!S.cats.length||S.cats.includes(r.k))&&(!q||syn(r.t+' '+r.k+' '+kl(r.k)+' '+r.z.map(z=>z[2]).join(' ')).includes(q)));
   const info=list.map(r=>({r,bad:why(r),m:have.length?matches(r,have):null}));
@@ -1222,6 +1224,9 @@ function cards(){
   $('#cards').innerHTML=ok.map(card).join('')||'<div class="empty">Kein Rezept passt zu allen gewählten Filtern. Einen Filter abwählen oder links den Haken setzen, dann stehen unten die Rezepte mit Grund.</div>';
   $('#others').innerHTML=no.length?(S.showall?`<h3 class="sub">Passt nicht zu allen Filtern (${no.length})</h3><div class="cards">${no.map(card).join('')}</div>`:`<p class="have" style="margin-top:16px">${no.length} weitere Rezepte passen nicht zu allen Filtern. Haken links setzen, um sie mit Grund zu sehen.</p>`):'';
 }
+/* „Was ist da?“: gemerkte Zutaten als Knöpfe, ein Tipp entfernt sie wieder */
+function haveList(){const n=S.have.length;$('#havel').hidden=!n;$('#havel').innerHTML=S.have.map((h,i)=>`<button class="chip del" type="button" data-hdel="${i}" aria-label="${esc(h)} entfernen">${esc(h)}</button>`).join('')+(n>1?'<button class="chip clr" type="button" data-hdel="alle">Alle entfernen</button>':'');$('#havei').hidden=!n;$('#havei').textContent=n?'Die Rezepte sind jetzt danach gereiht, was da ist. Antippen entfernt eine Zutat.':''}
+function haveAdd(){const neu=$('#have').value.split(/[,;\n]/).map(s=>s.replace(/\s+/g,' ').trim()).filter(Boolean);if(!neu.length){$('#have').focus();toast('Bitte zuerst eine Zutat eintippen');return}let k=0;for(const h of neu)if(!S.have.some(x=>norm(x).trim()===norm(h).trim())){S.have.push(h);k++}save('rk-da',S.have);$('#have').value='';haveList();cards();toast(k?(k>1?k+' Zutaten hinzugefügt':'Hinzugefügt'):'Steht schon da');$('#have').focus()}
 function detail(go){
   const r=S.sel&&(S.edit?(x=>x&&eff(x,true))([...R,...S.own].find(x=>x.id===S.sel)):byId(S.sel));if(!r){$('#detail').innerHTML='';return}
   const p=S.portions||3,g=pgf(),f=p/3*g,n0=nut(r),n={...n0,k:n0.k*g,p:n0.p*g,f:n0.f*g,c:n0.c*g,z:n0.z*g,w:n0.w*g},ant=anteil(n0)||{},lvs=S.f.lv.length?[...S.f.lv].sort((a,b)=>b-a):levels(r),need=+S.f.need,tg=target(r),fac=need?Math.round(tg/n.k*10)/10:0,tags=[...r.d.filter(d=>DTAG[d]).map(d=>DTAG[d]),...(r.d.includes('laktosefrei')||r.a.includes('milch')?[]:['Laktosefrei']),...(r.a.includes('gluten')?[]:['Glutenfrei']),...(added(r)?[]:['Ohne Zuckerzusatz'])];
@@ -1403,6 +1408,7 @@ function all(){fbar();cards();shop();save('rk-filter',S.f)}
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,[data-k]');if(!t)return;
   if(t.id==='swgo'){swOpen();return}
+  if(t.dataset.hdel!==undefined){if(t.dataset.hdel==='alle')S.have=[];else S.have.splice(+t.dataset.hdel,1);save('rk-da',S.have);haveList();cards();return}
   if(t.hasAttribute('data-swsay')){swSay();return}
   if(t.hasAttribute('data-magshare')){magShare(t.closest('#sw')?SW.ids.filter(id=>S.mag.includes(id)):S.mag);return}
   if(t.id==='magprintb'){magPrint();return}
@@ -1450,6 +1456,7 @@ document.addEventListener('change',e=>{
   if(t.id==='onlymag'){S.onlymag=t.checked;cards();return}
 });
 $('#q').addEventListener('input',cards);$('#nwq').addEventListener('input',nwl);$('#have').addEventListener('input',cards);
+$('#hadd').addEventListener('submit',e=>{e.preventDefault();haveAdd()});haveList();
 $('#xadd').addEventListener('submit',e=>{e.preventDefault();const n=$('#xn').value.trim(),q=$('#xq').value.trim();if(!n){$('#xn').focus();return}const x=S.extra.find(x=>x.n.toLowerCase()===n.toLowerCase());if(x){if(q)x.q=q;toast('Steht schon auf der Liste')}else{S.extra.push({n,q});toast('Hinzugefügt')}$('#xn').value='';$('#xq').value='';shop();$('#xn').focus()});
 $('#nf').addEventListener('submit',e=>{e.preventDefault();const r=readForm();if(!Object.keys(r.l).length){toast('Mindestens eine IDDSI-Stufe wählen');return}S.own.push(r);save('rk-eigene',S.own);own();cards();e.target.reset();form();toast('Rezept gespeichert')});
 addEventListener('hashchange',()=>{magHash();route()});
