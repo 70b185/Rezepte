@@ -2,7 +2,7 @@
 
 Rezepte für gut verdauliches Kochen, filterbar nach Bedürfnissen: IDDSI-Konsistenz (z. B. Breikost), Kostform (z. B. Diabetes), Allergene und Nährwerte. Mehrere Filter lassen sich kombinieren, Rezepte einzeln anpassen, Nährwerte rechnen mit.
 
-- Nur frei nutzbare Rezepte oder Eigenrezepte nach festem Schema, mit Quelle bei jedem Rezept. Die Vorschaubilder sind eigens für die Rezeptkiste erstellte Illustrationen.
+- Nur frei nutzbare Rezepte oder Eigenrezepte nach festem Schema, mit Quelle bei jedem Rezept. Die Vorschaubilder sind eigens für die Rezeptkiste erstellte Illustrationen. Alle Quellen und Regeln stehen auf der Seite im Reiter „Quellen“.
 - Nährwerte: ca.-Werte nach USDA FoodData Central (gemeinfrei), gerundet.
 - Einstellungen, Anpassungen, eigene Rezepte und Einkaufsliste bleiben im Browser des Geräts.
 - „Mit Karten auswählen“ zeigt die aktuelle Auswahl als Kartenstapel: nach rechts wischen heißt „Mag ich“, nach links „Mag ich nicht“. Geht auch mit den großen Knöpfen oder den Pfeiltasten, auf Wunsch nur mit Bildern ohne Schrift. Die „Mag ich“-Liste bleibt ebenfalls im Browser. Über „Weiterleiten“ entsteht ein Link, der die Liste auf einem anderen Gerät öffnet; „Drucken“ gibt sie mit Bildern aus. Im Modus nur mit Bildern zeigen kleine Zeichnungen die Hauptzutaten, der Lautsprecher-Knopf liest das Gericht vor.
