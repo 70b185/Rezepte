@@ -137,6 +137,7 @@ textarea{min-height:120px;resize:vertical}
 .nut div{background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r);padding:var(--s2) var(--s3)}
 .nut b{display:block;font:600 21px/1.2 var(--hf);white-space:nowrap}
 .nut span{font-size:14px;color:var(--mut)}
+.nut .pz{display:inline-block;vertical-align:.15em;margin-left:2px;padding:3px 8px;border-radius:999px;background:var(--car2);color:var(--ink);font:700 14px/1.2 var(--bf);font-variant-numeric:tabular-nums}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:2px var(--s3)}
 /* Einkauf */
 .shop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--s6);align-items:start}
@@ -491,6 +492,10 @@ const lvFor=(r,st)=>levels(r).find(l=>l<=st);
 const nut=r=>{const t={k:0,p:0,f:0,z:0,c:0,w:0,miss:[]};for(const[q,u,name]of r.z){const n=name.toLowerCase(),e=NUT.find(x=>n.startsWith(x[0]));if(!e){t.miss.push(name);t.w+=q*(UNIT[u]??0);continue}const g=q*(UNIT[u]??e[5]??0);t.k+=g*e[1]/100;t.p+=g*e[2]/100;t.f+=g*e[3]/100;t.z+=g*e[4]/100;t.w+=g;t.c+=g*Math.max(e[4],(e[1]-4*e[2]-9*e[3])/4)/100}for(const k of'kpfzcw')t[k]/=3;return t};
 const why=r=>{const w=[],f=S.f,n=nut(r);for(const l of f.lv)if(lvFor(r,l)==null)w.push('nicht als IDDSI '+lvt(l));for(const d of f.d)if(!DK[d].at(-1)(r,n))w.push('nicht '+DK[d][0].toLowerCase());for(const a of f.a)if(has(r,a))w.push('enthält '+ALL[a][0]);for(const k of f.n)if(!NF[k][2](n,r))w.push('nicht '+NF[k][0].toLowerCase());return w};
 const kc=v=>Math.round(v/10)*10,gr=v=>Math.round(v);
+/* Anteil an der Energie in ganzen Prozent: Eiweiß und Kohlenhydrate 4 kcal je g, Fett 9 kcal je g. Eiweiß, Fett und
+   Kohlenhydrate ergeben zusammen 100; Zucker ist ein Teil der Kohlenhydrate und zählt nicht noch einmal. */
+const anteil=n=>{const e=4*n.p+9*n.f+4*n.c;if(!(e>0))return null;const p=Math.round(400*n.p/e),f=Math.round(900*n.f/e);return{p,f,c:Math.max(0,100-p-f),z:Math.round(400*n.z/e)}};
+const pz=v=>v==null?'':` <i class="pz" title="Anteil an der Energie">${v} %</i>`;
 const anyF=()=>S.f.lv.length+S.f.d.length+S.f.a.length+S.f.n.length;
 const dot=l=>`<span class="dot l${lvc(l)}">${lvn(l)}</span>`;
 const dots=r=>levels(r).map(l=>`<span class="dot l${lvc(l)}" title="IDDSI ${lvt(l)}: ${IDD[l][0]}">${lvn(l)}</span>`).join('');
@@ -1185,7 +1190,7 @@ function cards(){
 }
 function detail(go){
   const r=S.sel&&(S.edit?(x=>x&&eff(x,true))([...R,...S.own].find(x=>x.id===S.sel)):byId(S.sel));if(!r){$('#detail').innerHTML='';return}
-  const p=S.portions||3,f=p/3,n=nut(r),lvs=S.f.lv.length?[...S.f.lv].sort((a,b)=>b-a):levels(r),need=+S.f.need,tg=target(r),fac=need?Math.round(tg/n.k*10)/10:0,tags=[...r.d.filter(d=>DTAG[d]).map(d=>DTAG[d]),...(r.d.includes('laktosefrei')||r.a.includes('milch')?[]:['Laktosefrei']),...(r.a.includes('gluten')?[]:['Glutenfrei']),...(added(r)?[]:['Ohne Zuckerzusatz'])];
+  const p=S.portions||3,f=p/3,n=nut(r),ant=anteil(n)||{},lvs=S.f.lv.length?[...S.f.lv].sort((a,b)=>b-a):levels(r),need=+S.f.need,tg=target(r),fac=need?Math.round(tg/n.k*10)/10:0,tags=[...r.d.filter(d=>DTAG[d]).map(d=>DTAG[d]),...(r.d.includes('laktosefrei')||r.a.includes('milch')?[]:['Laktosefrei']),...(r.a.includes('gluten')?[]:['Glutenfrei']),...(added(r)?[]:['Ohne Zuckerzusatz'])];
   $('#detail').innerHTML=`<article class="det"><div class="dhead"><div class="dpic">${pic(r,1)}</div><div><div class="lv" style="display:flex;gap:4px;margin-bottom:8px">${dots(r)}</div><h2>${esc(r.t)}</h2><div class="meta" style="color:var(--mut);margin-top:6px">${esc(kl(r.k))} · ${r.min} Minuten</div></div>
   <div class="dact"><span class="stepper"><button class="btn small" data-pp="-1" aria-label="Weniger Portionen">−</button><b>${p} Portionen</b><button class="btn small" data-pp="1" aria-label="Mehr Portionen">+</button></span><button class="btn small main" data-add="${esc(r.id)}">Auf die Einkaufsliste</button><button class="btn small" data-print>Drucken</button><button class="btn small" data-close>Schließen</button></div></div>
   <div class="tags">${tags.map(d=>`<span class="tag">${esc(d)}</span>`).join('')}${r.a.map(a=>`<span class="tag a">enthält ${esc(aname(a))}</span>`).join('')}${cheesy(r)&&kopt(r)?'<span class="tag">Käse kann wegbleiben</span>':''}</div>
@@ -1194,8 +1199,8 @@ function detail(go){
   <div style="display:grid;grid-template-columns:minmax(0,1fr) 6em auto;gap:6px;margin-top:10px"><select id="addz" aria-label="Zutat hinzufügen">${NUT.filter(x=>x[1]>0&&!x[5]).map(x=>`<option>${esc(x[0][0].toUpperCase()+x[0].slice(1))}</option>`).join('')}</select><input id="addq" type="number" min="1" value="50" aria-label="Gramm"><button class="btn small" data-addz>+ g</button></div>`
   :`<ul class="zt">${r.z.filter(z=>z[0]||z[1]==='Prise').map((z,i)=>{const b=window.ALT?ALT.html({n:z[2],u:z[1],q:z[0]*f,o:z[4],ou:z[6],oq:z[5]*f,oi:z[7]},'altr'+i,'rezept',true):'';return `<li${b?' class="za"':''}><span class="q">${esc(fmt(z[0]*f,z[1]))}</span><span>${esc(z[2])}${z[4]?` <span class="have">(${z[4]===z[2]?'weniger als im Rezept':'statt '+esc(z[4])})</span>`:''}</span>${b}</li>`}).join('')}</ul>${r.sw?'<p class="warn">Zutaten getauscht. Die Nährwerte rechnen mit. Kennzeichnungen wie „enthält Milch“ und der Text der Zubereitung gelten weiter für das Original.</p>':''}`}</div>
   <div><h3 class="sub" style="margin-top:0">Zubereitung</h3><ol>${r.s.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${r.note?`<p class="warn">${esc(r.note)}</p>`:''}${tipps(r).map(t=>`<p class="tipp">${t}</p>`).join('')}</div></div>
-  <div class="nut"><div><b>${kc(n.k)} kcal</b><span>Energie</span></div><div><b>${gr(n.p)} g</b><span>Eiweiß</span></div><div><b>${gr(n.f)} g</b><span>Fett</span></div><div><b>${gr(n.c)} g</b><span>Kohlenhydrate</span></div><div><b>${gr(n.z)} g</b><span>davon Zucker</span></div></div>
-  <p class="have" style="margin:8px 0 0">Pro Standardportion (ein Drittel des Rezepts, etwa ${kc(n.w)} g), ca.-Werte.${n.miss.length?' Ohne: '+esc(n.miss.join(', '))+'.':''}${need?` Bei ${esc(NEED[need].split(' (')[0])} am Tag sind für ${esc(kl(r.k))} etwa ${Math.round(tg/10)*10} kcal sinnvoll, also <b>etwa ${String(fac).replace('.',',')} Standardportionen</b> pro Person.`:''}</p>
+  <div class="nut"><div><b>${kc(n.k)} kcal</b><span>Energie</span></div><div><b>${gr(n.p)} g${pz(ant.p)}</b><span>Eiweiß</span></div><div><b>${gr(n.f)} g${pz(ant.f)}</b><span>Fett</span></div><div><b>${gr(n.c)} g${pz(ant.c)}</b><span>Kohlenhydrate</span></div><div><b>${gr(n.z)} g${pz(ant.z)}</b><span>davon Zucker</span></div></div>
+  <p class="have" style="margin:8px 0 0">Pro Standardportion (ein Drittel des Rezepts, etwa ${kc(n.w)} g), ca.-Werte.${ant.p!=null?' Die Prozente zeigen, wie viel der Energie aus dem Nährstoff kommt. Zucker ist bei den Kohlenhydraten schon mitgezählt.':''}${n.miss.length?' Ohne: '+esc(n.miss.join(', '))+'.':''}${need?` Bei ${esc(NEED[need].split(' (')[0])} am Tag sind für ${esc(kl(r.k))} etwa ${Math.round(tg/10)*10} kcal sinnvoll, also <b>etwa ${String(fac).replace('.',',')} Standardportionen</b> pro Person.`:''}</p>
   <h3 class="sub">${S.f.lv.length?'So geht es in den gewählten Konsistenzen':'Konsistenzstufen'}</h3><div class="adapt">${lvs.map(st=>{const lv=lvFor(r,st);return `<div class="ad">${dot(st)}<div><b>${esc(IDD[st][0])}</b>${lv!=null&&lv!==st?` · zubereitet als ${lvn(lv)} ${esc(IDD[lv][0])}`:''}<p>${lv==null?'<span style="color:var(--no)">In dieser Konsistenz nicht möglich.</span>':esc(r.l[lv])}</p></div></div>`}).join('')}</div>
   <p class="warn">Konsistenz vor dem Servieren mit Gabeldruck- und Löffelkipptest prüfen.</p>
   <p class="src">Quelle: ${esc(r.q||SRC)}${r.u&&/^https:\/\//.test(r.u)?` · <a href="${esc(r.u)}" target="_blank" rel="noopener">Zur Vorlage</a>`:''}</p></article>`;

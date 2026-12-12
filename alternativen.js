@@ -166,6 +166,11 @@ document.addEventListener('click',ev=>{
   const k=b.dataset.alt,p=document.getElementById(b.getAttribute('aria-controls')),o=!offen.has(k);
   o?offen.add(k):offen.delete(k);b.setAttribute('aria-expanded',o);if(p)p.hidden=!o;
 });
+/* Nach „Nehmen“ geht das Fenster wieder zu. In der Fangphase, weil die Seite die Liste beim Klick gleich neu zeichnet. */
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest&&ev.target.closest('[data-altn]'),k=b&&b.closest('.altp')?.previousElementSibling?.dataset.alt;
+  if(k)offen.delete(k);
+},true);
 const st=document.createElement('style');
 st.textContent=`.itw{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s2)}
 .itw>.it{flex:1 1 150px;min-width:0}
