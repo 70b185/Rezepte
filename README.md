@@ -19,7 +19,7 @@ Eine einfache Rezeptseite für eine Wohneinrichtung für Menschen mit Behinderun
 
 Die ausführliche Fassung steht auf der Seite im Reiter [Quellen](https://70b185.github.io/Rezepte/#quellen). Kurz gefasst:
 
-- **Rezepte:** Eigenrezepte der Rezeptkiste (CC0), Eigenrezepte nach einem Vorbild auf gesundheit.gv.at (nur Grundrezept, Schlüsselzutaten und typische Gewürze übernommen, Text und Mengen neu) und Rezepte aus freien Quellen: Hedwig Heyl, Volks-Kochbuch von 1905 (gemeinfrei), NHLBI Healthy Eating Recipes (gemeinfrei) und Wikibooks-Kochbuch (CC BY-SA 4.0). Die Quelle steht bei jedem Rezept.
+- **Rezepte:** Eigenrezepte der Rezeptkiste (CC0), Eigenrezepte nach einem Vorbild auf gesundheit.gv.at (vom Grundrezept und seinen Schlüsselzutaten nur inspiriert, Text und Mengen neu) und Rezepte aus freien Quellen: Hedwig Heyl, Volks-Kochbuch von 1905 (gemeinfrei), NHLBI Healthy Eating Recipes (gemeinfrei) und Wikibooks-Kochbuch (CC BY-SA 4.0). Die Quelle steht bei jedem Rezept.
 - **Vorschaubilder:** Illustrationen, die eigens für die Rezeptkiste mit dem KI-Modell Nano Banana 3 von Google erstellt wurden. Keine Fotos, keine Bilder aus dem Internet.
 - **Nährwerte:** ca.-Werte aus gerundeten Richtwerten nach USDA FoodData Central (gemeinfrei) und Packungsangaben.
 - **Filter und Grenzwerte:** IDDSI-Rahmenwerk, Leitfaden Ernährungstherapie (LEKuP 2019), EU-Verordnungen 1169/2011 und 1924/2006, DGE-Qualitätsstandard, Qualitätsstandard des Sozialministeriums und Österreichische Ernährungsempfehlungen.
