@@ -294,7 +294,7 @@ textarea{min-height:120px;resize:vertical}
         <label for="have">Was ist da? <small>Zutaten mit Komma trennen</small><input id="have" placeholder="Erdäpfel, Karotten, Eier" autocomplete="off"></label>
         <div><div style="font-weight:600;margin-bottom:6px">Mahlzeit</div><div class="chips" id="cats"></div></div>
         <label class="ck" style="font-weight:500"><input type="checkbox" id="showall"> Auch Rezepte zeigen, die nicht für alle passen</label>
-        <div class="magrow" id="magrow" hidden><label class="ck" style="font-weight:500"><input type="checkbox" id="onlymag"> <span id="magt"></span></label><button class="btn small" type="button" data-magshare>Weiterleiten</button><button class="btn small" type="button" id="magprintb">Drucken</button><button class="btn small" type="button" id="magclear">Liste leeren</button></div>
+        <div class="magrow" id="magrow" hidden><label class="ck" style="font-weight:500"><input type="checkbox" id="onlymag"> <span id="magt"></span></label><button class="btn small main" type="button" id="magshop">Alle auf die Einkaufsliste</button><button class="btn small" type="button" data-magshare>Weiterleiten</button><button class="btn small" type="button" id="magprintb">Drucken</button><button class="btn small" type="button" id="magclear">Liste leeren</button></div>
       </aside>
       <div>
         <div class="sect"><h2 id="rtitle">Passt für alle</h2><span id="rcount"></span><button class="btn main swgo" type="button" id="swgo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="13" height="17" rx="2.5"/><path d="M4 7v12a2 2 0 0 0 2 2h9"/><path d="M11 12.5c.8 1 1.6 1.5 2.5 1.5s1.7-.5 2.5-1.5M11.5 9h.01M15.5 9h.01"/></svg>Mit Karten auswählen</button></div>
@@ -1404,6 +1404,7 @@ document.addEventListener('click',e=>{
   if(t.hasAttribute('data-swagain')){SW.i=0;SW.hist=[];swShow('Nochmal von vorne.');$('#sw [data-sw="1"]').focus();return}
   if(t.id==='swpik'){const d=$('#sw'),p=d.classList.toggle('pik');t.setAttribute('aria-pressed',p);save('rk-nurbilder',p);return}
   if(t.hasAttribute('data-swshop')){let n=0;for(const id of SW.ids)if(S.mag.includes(id)&&!S.shop.some(s=>s.id===id)){S.shop.push({id,p:3});n++}shop();$('#swlive').textContent=n+' Rezepte auf die Einkaufsliste gelegt.';toast(n?n+' auf der Einkaufsliste':'Schon auf der Einkaufsliste');return}
+  if(t.id==='magshop'){let n=0;for(const r of magList(S.mag))if(!S.shop.some(x=>x.id===r.id)){S.shop.push({id:r.id,p:3});n++}shop();toast(n?(n===1?'1 Rezept':n+' Rezepte')+' auf die Einkaufsliste gelegt':'Alle sind schon auf der Einkaufsliste');return}
   if(t.id==='magclear'){S.mag=[];S.onlymag=false;save('rk-mag',S.mag);cards();toast('Liste geleert');return}
   if(t.dataset.r&&t.closest('#sw')){S.sel=t.dataset.r;S.edit=false;S.portions=3;$('#sw').close();detail(true);return}
   if(t.dataset.g){const g=t.dataset.g,v=g==='lv'?+t.dataset.v:t.dataset.v;S.f[g]=S.f[g].includes(v)?S.f[g].filter(x=>x!==v):[...S.f[g],v];all();if(S.sel)detail();return}
