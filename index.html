@@ -103,6 +103,7 @@ textarea{min-height:120px;resize:vertical}
 /* Vorschaubilder */
 .pic{margin:0 calc(-1*var(--s4)) var(--s2);background:var(--paper);border-bottom:1.5px solid var(--line)}
 .pic svg,.dpic svg{display:block;width:100%;height:auto}
+.pic img,.dpic img,.mpi img{display:block;width:100%;height:auto;aspect-ratio:160/110;object-fit:contain;mix-blend-mode:multiply}
 .dpic{flex:0 0 220px;max-width:100%;border-radius:var(--r);overflow:hidden;border:1.5px solid var(--line);background:var(--paper)}
 .dhead>.dpic+div{flex:1 1 240px}
 /* Rezept groß */
@@ -174,7 +175,7 @@ textarea{min-height:120px;resize:vertical}
 .swcard.top.drag{cursor:grabbing}
 .swcard.under{transform:scale(.95) translateY(10px);opacity:.6}
 .swpic{background:var(--paper);flex:none;width:100%;aspect-ratio:160/110;position:relative}
-.swpic>svg{display:block;width:100%;height:100%;pointer-events:none}
+.swpic>svg,.swpic>img{display:block;width:100%;height:100%;pointer-events:none}.swpic>img{object-fit:contain;mix-blend-mode:multiply}
 .swsay{position:absolute;right:var(--s2);bottom:var(--s2);width:60px;height:60px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
 .swsay svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .swsay:hover{background:var(--car2)}
@@ -466,7 +467,7 @@ async function daten(){
   const [dr,dn]=await Promise.all([hol('rezepte.json'),hol('naehrwerte.json')]);
   NUT.push(...dn.naehrwerte.map(n=>{const e=[n.name,n.kcal,n.eiweiss,n.fett,n.zucker];if(n.grammJeStueck!=null)e.push(n.grammJeStueck);return e}));
   R.push(...dr.rezepte.map(x=>{const r={id:x.id,t:x.titel,k:x.mahlzeit,min:x.minuten,z:x.zutaten.map(z=>[z.menge,z.einheit,z.name,z.abteilung]),s:x.schritte,d:x.eigenschaften||[],a:x.enthaelt||[],l:x.konsistenz};
-    if(x.hinweis)r.note=x.hinweis;if(x.kaeseKannWegbleiben)r.ko=1;if(x.quelle&&x.quelle.text){r.q=x.quelle.text;r.u=x.quelle.link}return r}));
+    if(x.bild)r.img=x.bild;if(x.hinweis)r.note=x.hinweis;if(x.kaeseKannWegbleiben)r.ko=1;if(x.quelle&&x.quelle.text){r.q=x.quelle.text;r.u=x.quelle.link}return r}));
 }
 const UNIT={g:1,ml:1,kg:1000,l:1000,EL:10,TL:4,Prise:0,Dose:400,Pkg:10};
 /* Grenzen nach EU-Verordnung 1924/2006 (Anhang), bezogen auf das Rohgewicht der Zutaten; für Suppen gelten die halben Werte für Flüssiges.
@@ -1163,7 +1164,10 @@ function art2(r){
  if(!cold)o.steam(starch?[72,92]:[70,88],29);
  return o.out(lab,tint,SH_P)}
 const picCache={};
-function pic(r){if(PIC[r.id])return picCache[r.id]||(picCache[r.id]=PIC[r.id]());try{return picCache[r.id]||(picCache[r.id]=art2(r))}catch(e){try{return art(r)}catch(e2){return''}}}
+/* Vorschaubild: Bilddatei aus bilder/ (klein für die Übersicht, groß für Rezept und Karten), sonst Zeichnung. Lädt die Datei nicht, springt die Zeichnung ein. */
+function pic(r,gross){if(r.img)return `<img src="bilder/${gross?'':'klein/'}${esc(r.img)}" width="160" height="110" alt="${esc(r.t)}" loading="lazy" decoding="async" draggable="false" data-pic="${esc(r.id)}">`;return zeichnung(r)}
+document.addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG'||!t.dataset.pic)return;const r=byId(t.dataset.pic)||[...R,...S.own].find(x=>x.id===t.dataset.pic);if(r)t.outerHTML=zeichnung(r);else t.remove()},true);
+function zeichnung(r){if(PIC[r.id])return picCache[r.id]||(picCache[r.id]=PIC[r.id]());try{return picCache[r.id]||(picCache[r.id]=art2(r))}catch(e){try{return art(r)}catch(e2){return''}}}
 function cards(){
   $('#cats').innerHTML=['',...CATS].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${S.cat===c}">${c?kl(c):'Alle'}</button>`).join('');
   const q=norm($('#q').value).trim(),have=$('#have').value.split(',').map(norm).map(s=>s.trim()).filter(Boolean)
@@ -1182,7 +1186,7 @@ function cards(){
 function detail(go){
   const r=S.sel&&(S.edit?(x=>x&&eff(x,true))([...R,...S.own].find(x=>x.id===S.sel)):byId(S.sel));if(!r){$('#detail').innerHTML='';return}
   const p=S.portions||3,f=p/3,n=nut(r),lvs=S.f.lv.length?[...S.f.lv].sort((a,b)=>b-a):levels(r),need=+S.f.need,tg=target(r),fac=need?Math.round(tg/n.k*10)/10:0,tags=[...r.d.filter(d=>DTAG[d]).map(d=>DTAG[d]),...(r.d.includes('laktosefrei')||r.a.includes('milch')?[]:['Laktosefrei']),...(r.a.includes('gluten')?[]:['Glutenfrei']),...(added(r)?[]:['Ohne Zuckerzusatz'])];
-  $('#detail').innerHTML=`<article class="det"><div class="dhead"><div class="dpic">${pic(r)}</div><div><div class="lv" style="display:flex;gap:4px;margin-bottom:8px">${dots(r)}</div><h2>${esc(r.t)}</h2><div class="meta" style="color:var(--mut);margin-top:6px">${esc(kl(r.k))} · ${r.min} Minuten</div></div>
+  $('#detail').innerHTML=`<article class="det"><div class="dhead"><div class="dpic">${pic(r,1)}</div><div><div class="lv" style="display:flex;gap:4px;margin-bottom:8px">${dots(r)}</div><h2>${esc(r.t)}</h2><div class="meta" style="color:var(--mut);margin-top:6px">${esc(kl(r.k))} · ${r.min} Minuten</div></div>
   <div class="dact"><span class="stepper"><button class="btn small" data-pp="-1" aria-label="Weniger Portionen">−</button><b>${p} Portionen</b><button class="btn small" data-pp="1" aria-label="Mehr Portionen">+</button></span><button class="btn small main" data-add="${esc(r.id)}">Auf die Einkaufsliste</button><button class="btn small" data-print>Drucken</button><button class="btn small" data-close>Schließen</button></div></div>
   <div class="tags">${tags.map(d=>`<span class="tag">${esc(d)}</span>`).join('')}${r.a.map(a=>`<span class="tag a">enthält ${esc(aname(a))}</span>`).join('')}${cheesy(r)&&kopt(r)?'<span class="tag">Käse kann wegbleiben</span>':''}</div>
   <div class="dcols"><div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 class="sub" style="margin:0">Zutaten</h3><span style="display:flex;gap:6px">${r.adj||r.sw?'<button class="btn small" data-adjreset>Original</button>':''}<button class="btn small" data-edit aria-pressed="${S.edit}">${S.edit?'Fertig':'Anpassen'}</button></span></div>
@@ -1317,7 +1321,7 @@ function swShow(say){
   $('#swnum').textContent=(SW.i+1)+' von '+n;
   const nx=byId(SW.ids[SW.i+1]),txt=kurz(r);
   $('#swdeck').innerHTML=(nx?`<div class="swcard under" aria-hidden="true"><div class="swpic">${pic(nx).replace(/ role="img" aria-label="[^"]*"/,'')}</div></div>`:'')+
-  `<article class="swcard top" id="swc" aria-label="Karte ${SW.i+1} von ${n}"><div class="swpic">${pic(r)}${canSay?'<button class="swsay" type="button" data-swsay aria-label="Vorlesen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l5 4v-13l-5 4z"/><path d="M16 9c1.3 1.6 1.3 4.4 0 6M18.8 6.5c2.8 3 2.8 8 0 11"/></svg></button>':''}</div>${(zb=>zb.length?`<div class="swing" role="list" aria-label="Hauptzutaten">${zb.map(z=>`<span class="zi" role="listitem" title="${esc(z.n)}">${zsvg(z.k)}</span>`).join('')}</div>`:'')(zbild(r))}<div class="swtxt swt"><h3>${esc(r.t)}</h3><p class="meta">${esc(kl(r.k))} · ${r.min} Minuten</p><p>${esc(txt)}</p></div><span class="stamp yes">${FACE(1)}</span><span class="stamp no">${FACE(-1)}</span></article>`;
+  `<article class="swcard top" id="swc" aria-label="Karte ${SW.i+1} von ${n}"><div class="swpic">${pic(r,1)}${canSay?'<button class="swsay" type="button" data-swsay aria-label="Vorlesen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l5 4v-13l-5 4z"/><path d="M16 9c1.3 1.6 1.3 4.4 0 6M18.8 6.5c2.8 3 2.8 8 0 11"/></svg></button>':''}</div>${(zb=>zb.length?`<div class="swing" role="list" aria-label="Hauptzutaten">${zb.map(z=>`<span class="zi" role="listitem" title="${esc(z.n)}">${zsvg(z.k)}</span>`).join('')}</div>`:'')(zbild(r))}<div class="swtxt swt"><h3>${esc(r.t)}</h3><p class="meta">${esc(kl(r.k))} · ${r.min} Minuten</p><p>${esc(txt)}</p></div><span class="stamp yes">${FACE(1)}</span><span class="stamp no">${FACE(-1)}</span></article>`;
   $('#swlive').textContent=(say?say+' ':'')+`Karte ${SW.i+1} von ${n}: ${r.t}. ${kl(r.k)}, ${r.min} Minuten. ${txt}`;
   swDrag($('#swc'));
 }
@@ -1333,7 +1337,7 @@ function swUndo(){if(SW.busy||!SW.hist.length)return;const h=SW.hist.pop();S.mag
 function swEnd(say){
   const liked=SW.ids.filter(id=>S.mag.includes(id)).map(byId).filter(Boolean),I=(d,t)=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg><span class="swt">${t}</span>`;
   $('#swend').innerHTML=`<div class="swbig">${FACE(1)}<b aria-hidden="true">${liked.length}</b><h3 class="swt" id="swendh" tabindex="-1">${liked.length?(liked.length===1?'Ein Gericht magst du':liked.length+' Gerichte magst du'):'Diesmal war nichts dabei'}</h3></div>
-  <div class="swlist">${liked.map(r=>`<button class="swit" type="button" data-r="${esc(r.id)}" aria-label="${esc(r.t)}, Rezept öffnen"><div class="swpic">${pic(r).replace(/ role="img" aria-label="[^"]*"/,' aria-hidden="true"')}</div><span class="swt">${esc(r.t)}</span></button>`).join('')||'<p class="have swt">Mit „Nochmal“ geht es von vorne los. Die Filter lassen sich nach dem Schließen ändern.</p>'}</div>
+  <div class="swlist">${liked.map(r=>`<button class="swit" type="button" data-r="${esc(r.id)}" aria-label="${esc(r.t)}, Rezept öffnen"><div class="swpic">${pic(r).replace(/ role="img" aria-label="[^"]*"/,' aria-hidden="true"').replace(/ alt="[^"]*"/,' alt=""')}</div><span class="swt">${esc(r.t)}</span></button>`).join('')||'<p class="have swt">Mit „Nochmal“ geht es von vorne los. Die Filter lassen sich nach dem Schließen ändern.</p>'}</div>
   <div class="swendact">${liked.length?`<button class="btn main" type="button" data-swshop aria-label="Alle auf die Einkaufsliste">${I('<path d="M3 4h2.5l2.2 10.5h10.3L20 7.5H6.6"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/>','Alle auf die Einkaufsliste')}</button>`:''}${liked.length?`<button class="btn" type="button" data-magshare aria-label="Liste weiterleiten">${I('<circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="6" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="M8.7 10.8l6.6-3.6M8.7 13.2l6.6 3.6"/>','Weiterleiten')}</button>`:''}<button class="btn" type="button" data-swagain aria-label="Nochmal von vorne">${I('<path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5v4.5h4.5"/>','Nochmal')}</button><button class="btn" type="button" data-swclose aria-label="Fertig, Karten schließen">${I('<path d="M5 12.5l4.5 4.5L19 7.5"/>','Fertig')}</button></div>`;
   $('#swlive').textContent=(say?say+' ':'')+'Alle Karten angesehen. '+(liked.length?'Das magst du: '+liked.map(r=>r.t).join(', ')+'.':'Diesmal war nichts dabei.');
   ($('#swend .btn.main')||$('#swend [data-swagain]')).focus();

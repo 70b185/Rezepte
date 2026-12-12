@@ -4,6 +4,7 @@
 "rezepte": [
   {
     "id": "moehrensuppe",
+    "bild": "moehrensuppe.jpg",
     "titel": "Karotten-Erdäpfel-Suppe mit Ingwer",
     "mahlzeit": "Suppe",
     "minuten": 35,
@@ -37,6 +38,7 @@
   },
   {
     "id": "frikassee",
+    "bild": "frikassee.jpg",
     "titel": "Hühnergeschnetzeltes mit Reis",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -73,6 +75,7 @@
   },
   {
     "id": "lachs",
+    "bild": "lachs.jpg",
     "titel": "Lachs mit Erdäpfelpüree und Spinat",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -107,6 +110,7 @@
   },
   {
     "id": "griessbrei",
+    "bild": "griessbrei.jpg",
     "titel": "Grießkoch mit Apfelmus",
     "mahlzeit": "Frühstück",
     "minuten": 15,
@@ -139,6 +143,7 @@
   },
   {
     "id": "haferbrei",
+    "bild": "haferbrei.jpg",
     "titel": "Haferbrei mit Banane",
     "mahlzeit": "Frühstück",
     "minuten": 10,
@@ -167,6 +172,7 @@
   },
   {
     "id": "dal",
+    "bild": "dal.jpg",
     "titel": "Rote-Linsen-Dal mit Reis",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -203,6 +209,7 @@
   },
   {
     "id": "ruehrei",
+    "bild": "ruehrei.jpg",
     "titel": "Weiche Eierspeis mit Paradeiser",
     "mahlzeit": "Abendessen",
     "minuten": 15,
@@ -234,6 +241,7 @@
   },
   {
     "id": "pute",
+    "bild": "pute.jpg",
     "titel": "Truthahngeschnetzeltes mit Zucchini und Nudeln",
     "mahlzeit": "Hauptgericht",
     "minuten": 30,
@@ -268,6 +276,7 @@
   },
   {
     "id": "hackbaellchen",
+    "bild": "hackbaellchen.jpg",
     "titel": "Faschierte Bällchen in Paradeissauce mit Püree",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -303,6 +312,7 @@
   },
   {
     "id": "quarkcreme",
+    "bild": "quarkcreme.jpg",
     "titel": "Topfencreme mit Beeren",
     "mahlzeit": "Nachspeise",
     "minuten": 10,
@@ -332,6 +342,7 @@
   },
   {
     "id": "gratin",
+    "bild": "gratin.jpg",
     "titel": "Erdäpfel-Karfiol-Gratin",
     "mahlzeit": "Hauptgericht",
     "minuten": 55,
@@ -365,6 +376,7 @@
   },
   {
     "id": "huehnersuppe",
+    "bild": "huehnersuppe.jpg",
     "titel": "Hühnersuppe mit Gemüse",
     "mahlzeit": "Suppe",
     "minuten": 70,
@@ -396,6 +408,7 @@
   },
   {
     "id": "kuerbissuppe",
+    "bild": "kuerbissuppe.jpg",
     "titel": "Kürbiscremesuppe",
     "mahlzeit": "Suppe",
     "minuten": 35,
@@ -429,6 +442,7 @@
   },
   {
     "id": "zucchinisuppe",
+    "bild": "zucchinisuppe.jpg",
     "titel": "Zucchinicremesuppe mit Dille",
     "mahlzeit": "Suppe",
     "minuten": 30,
@@ -461,6 +475,7 @@
   },
   {
     "id": "erbsensuppe",
+    "bild": "erbsensuppe.jpg",
     "titel": "Erbsencremesuppe",
     "mahlzeit": "Suppe",
     "minuten": 25,
@@ -492,6 +507,7 @@
   },
   {
     "id": "erdaepfelgulasch",
+    "bild": "erdaepfelgulasch.jpg",
     "titel": "Erdäpfelgulasch mit Bohnen und Räuchertofu",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -529,6 +545,7 @@
   },
   {
     "id": "fisch",
+    "bild": "fisch.jpg",
     "titel": "Gedünsteter Kabeljau mit Karotten und Petersilerdäpfeln",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -563,6 +580,7 @@
   },
   {
     "id": "polenta",
+    "bild": "polenta.jpg",
     "titel": "Cremige Polenta mit Paradeiser-Bohnen-Gemüse",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -599,6 +617,7 @@
   },
   {
     "id": "cremespinat",
+    "bild": "cremespinat.jpg",
     "titel": "Cremespinat mit Ei und Erdäpfeln",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -633,6 +652,7 @@
   },
   {
     "id": "schinkenfleckerl",
+    "bild": "schinkenfleckerl.jpg",
     "titel": "Schinkenfleckerl",
     "mahlzeit": "Hauptgericht",
     "minuten": 50,
@@ -669,6 +689,7 @@
   },
   {
     "id": "hirsebrei",
+    "bild": "hirsebrei.jpg",
     "titel": "Hirsebrei mit Birne",
     "mahlzeit": "Frühstück",
     "minuten": 25,
@@ -698,6 +719,7 @@
   },
   {
     "id": "milchreis",
+    "bild": "milchreis.jpg",
     "titel": "Milchreis mit Apfelkompott",
     "mahlzeit": "Nachspeise",
     "minuten": 40,
@@ -727,6 +749,7 @@
   },
   {
     "id": "pudding",
+    "bild": "pudding.jpg",
     "titel": "Vanillepudding mit Himbeersauce",
     "mahlzeit": "Nachspeise",
     "minuten": 15,
@@ -758,6 +781,7 @@
   },
   {
     "id": "palatschinken",
+    "bild": "palatschinken.jpg",
     "titel": "Palatschinken mit Marillenmarmelade",
     "mahlzeit": "Nachspeise",
     "minuten": 30,
@@ -787,6 +811,7 @@
   },
   {
     "id": "topfenaufstrich",
+    "bild": "topfenaufstrich.jpg",
     "titel": "Topfenaufstrich mit Schnittlauch",
     "mahlzeit": "Jause",
     "minuten": 10,
@@ -816,6 +841,7 @@
   },
   {
     "id": "erdaepfelkas",
+    "bild": "erdaepfelkas.jpg",
     "titel": "Erdäpfelkas",
     "mahlzeit": "Jause",
     "minuten": 30,
@@ -846,6 +872,7 @@
   },
   {
     "id": "wb-shepherdspie",
+    "bild": "wb-shepherdspie.jpg",
     "titel": "Faschiertes mit Erdäpfelhaube (Shepherd's Pie)",
     "mahlzeit": "Hauptgericht",
     "minuten": 75,
@@ -884,6 +911,7 @@
   },
   {
     "id": "wb-aelplermagronen",
+    "bild": "wb-aelplermagronen.jpg",
     "titel": "Älplermagronen",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -916,6 +944,7 @@
   },
   {
     "id": "wb-erdnusshuhn",
+    "bild": "wb-erdnusshuhn.jpg",
     "titel": "Huhn in Erdnusssauce (Afrikanisches Huhn)",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -953,6 +982,7 @@
   },
   {
     "id": "wb-reisbrei",
+    "bild": "wb-reisbrei.jpg",
     "titel": "Weicher Milchreisbrei mit Muskat",
     "mahlzeit": "Frühstück",
     "minuten": 35,
@@ -984,6 +1014,7 @@
   },
   {
     "id": "wb-apfelpfannkuchen",
+    "bild": "wb-apfelpfannkuchen.jpg",
     "titel": "Apfelpalatschinken, dick gebacken",
     "mahlzeit": "Nachspeise",
     "minuten": 25,
@@ -1016,6 +1047,7 @@
   },
   {
     "id": "h-apfelbrotsuppe",
+    "bild": "h-apfelbrotsuppe.jpg",
     "titel": "Apfel-Brot-Suppe",
     "mahlzeit": "Suppe",
     "minuten": 35,
@@ -1046,6 +1078,7 @@
   },
   {
     "id": "h-buttermilchsuppe",
+    "bild": "h-buttermilchsuppe.jpg",
     "titel": "Buttermilchsuppe mit Brot",
     "mahlzeit": "Suppe",
     "minuten": 20,
@@ -1076,6 +1109,7 @@
   },
   {
     "id": "h-gemuesegerstensuppe",
+    "bild": "h-gemuesegerstensuppe.jpg",
     "titel": "Gemüse-Rollgersten-Suppe",
     "mahlzeit": "Suppe",
     "minuten": 70,
@@ -1106,6 +1140,7 @@
   },
   {
     "id": "h-gerstensuppe",
+    "bild": "h-gerstensuppe.jpg",
     "titel": "Rollgerstensuppe mit Ei",
     "mahlzeit": "Suppe",
     "minuten": 60,
@@ -1137,6 +1172,7 @@
   },
   {
     "id": "h-gruenkernsuppe",
+    "bild": "h-gruenkernsuppe.jpg",
     "titel": "Grünkernsuppe",
     "mahlzeit": "Suppe",
     "minuten": 70,
@@ -1167,6 +1203,7 @@
   },
   {
     "id": "h-haferflockensuppe",
+    "bild": "h-haferflockensuppe.jpg",
     "titel": "Haferflockensuppe",
     "mahlzeit": "Suppe",
     "minuten": 30,
@@ -1198,6 +1235,7 @@
   },
   {
     "id": "h-erdaepfelsuppe",
+    "bild": "h-erdaepfelsuppe.jpg",
     "titel": "Erdäpfelsuppe nach alter Art",
     "mahlzeit": "Suppe",
     "minuten": 45,
@@ -1231,6 +1269,7 @@
   },
   {
     "id": "h-kuerbissuppe",
+    "bild": "h-kuerbissuppe.jpg",
     "titel": "Süß-saure Kürbissuppe",
     "mahlzeit": "Suppe",
     "minuten": 40,
@@ -1265,6 +1304,7 @@
   },
   {
     "id": "h-huehnercremesuppe",
+    "bild": "h-huehnercremesuppe.jpg",
     "titel": "Helle gebundene Hühnersuppe",
     "mahlzeit": "Suppe",
     "minuten": 100,
@@ -1298,6 +1338,7 @@
   },
   {
     "id": "h-milchsuppe",
+    "bild": "h-milchsuppe.jpg",
     "titel": "Milchsuppe mit Grieß",
     "mahlzeit": "Suppe",
     "minuten": 15,
@@ -1327,6 +1368,7 @@
   },
   {
     "id": "h-fischsuppe",
+    "bild": "h-fischsuppe.jpg",
     "titel": "Helle Fischsuppe",
     "mahlzeit": "Suppe",
     "minuten": 35,
@@ -1360,6 +1402,7 @@
   },
   {
     "id": "h-linsensuppe",
+    "bild": "h-linsensuppe.jpg",
     "titel": "Linsensuppe mit Majoran",
     "mahlzeit": "Suppe",
     "minuten": 60,
@@ -1392,6 +1435,7 @@
   },
   {
     "id": "h-fleischlaibchen",
+    "bild": "h-fleischlaibchen.jpg",
     "titel": "Fleischlaibchen aus Resten mit Karottengemüse",
     "mahlzeit": "Hauptgericht",
     "minuten": 25,
@@ -1428,6 +1472,7 @@
   },
   {
     "id": "h-reishaschee",
+    "bild": "h-reishaschee.jpg",
     "titel": "Fleischhaschee mit Gemüsereis",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
@@ -1464,6 +1509,7 @@
   },
   {
     "id": "h-gulasch",
+    "bild": "h-gulasch.jpg",
     "titel": "Rindsgulasch nach alter Art",
     "mahlzeit": "Hauptgericht",
     "minuten": 170,
@@ -1497,6 +1543,7 @@
   },
   {
     "id": "h-kalbsfrikassee",
+    "bild": "h-kalbsfrikassee.jpg",
     "titel": "Eingemachtes Kalbfleisch mit Fleischnockerln und Gemüse",
     "mahlzeit": "Hauptgericht",
     "minuten": 90,
@@ -1537,6 +1584,7 @@
   },
   {
     "id": "h-klopse",
+    "bild": "h-klopse.jpg",
     "titel": "Gekochte Fleischknöderl (Königsberger Klopse) mit Erdäpfeln und Karotten",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
@@ -1573,6 +1621,7 @@
   },
   {
     "id": "h-rindfleisch-erdaepfel",
+    "bild": "h-rindfleisch-erdaepfel.jpg",
     "titel": "Rindfleisch mit Suppenerdäpfeln",
     "mahlzeit": "Hauptgericht",
     "minuten": 100,
@@ -1606,6 +1655,7 @@
   },
   {
     "id": "h-huhn-gekocht",
+    "bild": "h-huhn-gekocht.jpg",
     "titel": "Gekochtes Huhn mit Suppengemüse",
     "mahlzeit": "Hauptgericht",
     "minuten": 100,
@@ -1637,6 +1687,7 @@
   },
   {
     "id": "h-huhn-geschmort",
+    "bild": "h-huhn-geschmort.jpg",
     "titel": "Geschmortes Hendl mit Petersilie und Karotten",
     "mahlzeit": "Hauptgericht",
     "minuten": 80,
@@ -1671,6 +1722,7 @@
   },
   {
     "id": "h-lammreis",
+    "bild": "h-lammreis.jpg",
     "titel": "Lammfleisch mit Reis",
     "mahlzeit": "Hauptgericht",
     "minuten": 50,
@@ -1707,6 +1759,7 @@
   },
   {
     "id": "h-fischlaibchen",
+    "bild": "h-fischlaibchen.jpg",
     "titel": "Fischlaibchen",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -1741,6 +1794,7 @@
   },
   {
     "id": "h-fisch-erbsen",
+    "bild": "h-fisch-erbsen.jpg",
     "titel": "Fisch mit Erbsen und Butterbröseln",
     "mahlzeit": "Hauptgericht",
     "minuten": 25,
@@ -1772,6 +1826,7 @@
   },
   {
     "id": "h-schellfisch",
+    "bild": "h-schellfisch.jpg",
     "titel": "Gekochter Schellfisch mit brauner Butter, Erdäpfeln und Karotten",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -1805,6 +1860,7 @@
   },
   {
     "id": "h-fisch-gruen",
+    "bild": "h-fisch-gruen.jpg",
     "titel": "Fisch in Petersilsauce",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
@@ -1843,6 +1899,7 @@
   },
   {
     "id": "h-apfelreis",
+    "bild": "h-apfelreis.jpg",
     "titel": "Apfelreis mit Topfen",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
@@ -1877,6 +1934,7 @@
   },
   {
     "id": "h-aepfel-erdaepfel",
+    "bild": "h-aepfel-erdaepfel.jpg",
     "titel": "Äpfel und Erdäpfel mit Spiegelei",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -1914,6 +1972,7 @@
   },
   {
     "id": "h-birnen-speck",
+    "bild": "h-birnen-speck.jpg",
     "titel": "Birnen, Fisolen und Speck",
     "mahlzeit": "Hauptgericht",
     "minuten": 50,
@@ -1950,6 +2009,7 @@
   },
   {
     "id": "h-fisolen",
+    "bild": "h-fisolen.jpg",
     "titel": "Fisolen in Suppe gedünstet",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
@@ -1983,6 +2043,7 @@
   },
   {
     "id": "h-fisolen-bohnen",
+    "bild": "h-fisolen-bohnen.jpg",
     "titel": "Fisolen mit weißen Bohnen",
     "mahlzeit": "Hauptgericht",
     "minuten": 70,
@@ -2016,6 +2077,7 @@
   },
   {
     "id": "h-saure-linsen",
+    "bild": "h-saure-linsen.jpg",
     "titel": "Saure Linsen",
     "mahlzeit": "Hauptgericht",
     "minuten": 60,
@@ -2050,6 +2112,7 @@
   },
   {
     "id": "e-dillfisolen",
+    "bild": "e-dillfisolen.jpg",
     "titel": "Eingebrannte Dillfisolen mit Speck und Erdäpfeln",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
@@ -2088,6 +2151,7 @@
   },
   {
     "id": "h-fisolensalat",
+    "bild": "h-fisolensalat.jpg",
     "titel": "Fisolensalat",
     "mahlzeit": "Beilage",
     "minuten": 30,
@@ -2118,6 +2182,7 @@
   },
   {
     "id": "h-bohnen-suesssauer",
+    "bild": "h-bohnen-suesssauer.jpg",
     "titel": "Süß-saure weiße Bohnen",
     "mahlzeit": "Hauptgericht",
     "minuten": 90,
@@ -2152,6 +2217,7 @@
   },
   {
     "id": "h-braterdaepfel",
+    "bild": "h-braterdaepfel.jpg",
     "titel": "Braterdäpfel",
     "mahlzeit": "Beilage",
     "minuten": 40,
@@ -2178,6 +2244,7 @@
   },
   {
     "id": "h-suppenerdaepfel",
+    "bild": "h-suppenerdaepfel.jpg",
     "titel": "Suppenerdäpfel",
     "mahlzeit": "Beilage",
     "minuten": 35,
@@ -2208,6 +2275,7 @@
   },
   {
     "id": "h-erbsenpueree",
+    "bild": "h-erbsenpueree.jpg",
     "titel": "Erbsenpüree aus gelben Erbsen",
     "mahlzeit": "Beilage",
     "minuten": 70,
@@ -2237,6 +2305,7 @@
   },
   {
     "id": "h-gerste-zwetschken",
+    "bild": "h-gerste-zwetschken.jpg",
     "titel": "Rollgerste mit Dörrzwetschken und Topfencreme",
     "mahlzeit": "Hauptgericht",
     "minuten": 60,
@@ -2272,6 +2341,7 @@
   },
   {
     "id": "h-gruene-erdaepfel",
+    "bild": "h-gruene-erdaepfel.jpg",
     "titel": "Erdäpfel in Kräutersauce",
     "mahlzeit": "Beilage",
     "minuten": 45,
@@ -2309,6 +2379,7 @@
   },
   {
     "id": "h-gurkensalat",
+    "bild": "h-gurkensalat.jpg",
     "titel": "Gurkensalat",
     "mahlzeit": "Jause",
     "minuten": 10,
@@ -2338,6 +2409,7 @@
   },
   {
     "id": "e-fischstaebchen",
+    "bild": "e-fischstaebchen.jpg",
     "titel": "Fischstäbchen mit Erdäpfelpüree und Erbsen",
     "mahlzeit": "Hauptgericht",
     "minuten": 30,
@@ -2372,6 +2444,7 @@
   },
   {
     "id": "e-pueree",
+    "bild": "e-pueree.jpg",
     "titel": "Erdäpfelpüree",
     "mahlzeit": "Beilage",
     "minuten": 30,
@@ -2402,6 +2475,7 @@
   },
   {
     "id": "e-nudeln-paradeis",
+    "bild": "e-nudeln-paradeis.jpg",
     "titel": "Nudeln mit Paradeissauce",
     "mahlzeit": "Hauptgericht",
     "minuten": 25,
@@ -2436,6 +2510,7 @@
   },
   {
     "id": "e-eierreis",
+    "bild": "e-eierreis.jpg",
     "titel": "Eierreis mit Gemüse",
     "mahlzeit": "Hauptgericht",
     "minuten": 25,
@@ -2469,6 +2544,7 @@
   },
   {
     "id": "e-huehnerschnitzel",
+    "bild": "e-huehnerschnitzel.jpg",
     "titel": "Hühnerschnitzel natur mit Reis und Karotten",
     "mahlzeit": "Hauptgericht",
     "minuten": 30,
@@ -2503,6 +2579,7 @@
   },
   {
     "id": "e-thunfischnudeln",
+    "bild": "e-thunfischnudeln.jpg",
     "titel": "Thunfisch-Nudeln mit Erbsen und Karotten",
     "mahlzeit": "Hauptgericht",
     "minuten": 20,
@@ -2536,6 +2613,7 @@
   },
   {
     "id": "e-suesskartoffelcurry",
+    "bild": "e-suesskartoffelcurry.jpg",
     "titel": "Süßkartoffel-Kichererbsen-Curry",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -2571,6 +2649,7 @@
   },
   {
     "id": "e-tofupfanne",
+    "bild": "e-tofupfanne.jpg",
     "titel": "Tofu-Gemüse-Pfanne mit Reis",
     "mahlzeit": "Hauptgericht",
     "minuten": 30,
@@ -2606,6 +2685,7 @@
   },
   {
     "id": "e-linsenbolognese",
+    "bild": "e-linsenbolognese.jpg",
     "titel": "Nudeln mit Linsenbolognese",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -2641,6 +2721,7 @@
   },
   {
     "id": "e-bohneneintopf",
+    "bild": "e-bohneneintopf.jpg",
     "titel": "Bohneneintopf mit Karotten und Erdäpfeln",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
@@ -2676,6 +2757,7 @@
   },
   {
     "id": "e-kichererbsenspinat",
+    "bild": "e-kichererbsenspinat.jpg",
     "titel": "Kichererbsen-Spinat-Topf",
     "mahlzeit": "Hauptgericht",
     "minuten": 25,
@@ -2711,6 +2793,7 @@
   },
   {
     "id": "e-brokkoliauflauf",
+    "bild": "e-brokkoliauflauf.jpg",
     "titel": "Brokkoli-Erdäpfel-Auflauf mit Topfenguss",
     "mahlzeit": "Hauptgericht",
     "minuten": 55,
@@ -2744,6 +2827,7 @@
   },
   {
     "id": "e-gemueselaibchen",
+    "bild": "e-gemueselaibchen.jpg",
     "titel": "Gemüselaibchen mit Kräutertopfen",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
@@ -2778,6 +2862,7 @@
   },
   {
     "id": "e-kuerbisrisotto",
+    "bild": "e-kuerbisrisotto.jpg",
     "titel": "Kürbisrisotto mit Erbsen",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
@@ -2813,6 +2898,7 @@
   },
   {
     "id": "e-karfiol-ei",
+    "bild": "e-karfiol-ei.jpg",
     "titel": "Karfiol mit Butterbröseln und Ei",
     "mahlzeit": "Hauptgericht",
     "minuten": 30,
@@ -2845,6 +2931,7 @@
   },
   {
     "id": "e-lauchauflauf",
+    "bild": "e-lauchauflauf.jpg",
     "titel": "Erdäpfel-Lauch-Auflauf",
     "mahlzeit": "Hauptgericht",
     "minuten": 60,
@@ -2879,6 +2966,7 @@
   },
   {
     "id": "e-couscous",
+    "bild": "e-couscous.jpg",
     "titel": "Couscous mit Ofengemüse und Kichererbsen",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
@@ -2914,6 +3002,7 @@
   },
   {
     "id": "e-gnocchi-spinat",
+    "bild": "e-gnocchi-spinat.jpg",
     "titel": "Gnocchi mit Spinat-Topfen-Sauce",
     "mahlzeit": "Hauptgericht",
     "minuten": 20,
@@ -2948,6 +3037,7 @@
   },
   {
     "id": "e-lachsauflauf",
+    "bild": "e-lachsauflauf.jpg",
     "titel": "Lachs-Erdäpfel-Auflauf",
     "mahlzeit": "Hauptgericht",
     "minuten": 55,
@@ -2983,6 +3073,7 @@
   },
   {
     "id": "e-huehnerragout",
+    "bild": "e-huehnerragout.jpg",
     "titel": "Hühnerragout mit Wurzelgemüse",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -3019,6 +3110,7 @@
   },
   {
     "id": "e-roteruebensuppe",
+    "bild": "e-roteruebensuppe.jpg",
     "titel": "Rote-Rüben-Suppe mit Sauerrahm",
     "mahlzeit": "Suppe",
     "minuten": 30,
@@ -3052,6 +3144,7 @@
   },
   {
     "id": "e-brokkolisuppe",
+    "bild": "e-brokkolisuppe.jpg",
     "titel": "Brokkolicremesuppe",
     "mahlzeit": "Suppe",
     "minuten": 25,
@@ -3084,6 +3177,7 @@
   },
   {
     "id": "e-karfiolsuppe",
+    "bild": "e-karfiolsuppe.jpg",
     "titel": "Karfiolcremesuppe",
     "mahlzeit": "Suppe",
     "minuten": 25,
@@ -3116,6 +3210,7 @@
   },
   {
     "id": "e-paradeissuppe",
+    "bild": "e-paradeissuppe.jpg",
     "titel": "Paradeisersuppe mit Reis",
     "mahlzeit": "Suppe",
     "minuten": 30,
@@ -3149,6 +3244,7 @@
   },
   {
     "id": "e-griessnockerlsuppe",
+    "bild": "e-griessnockerlsuppe.jpg",
     "titel": "Grießnockerlsuppe",
     "mahlzeit": "Suppe",
     "minuten": 40,
@@ -3179,6 +3275,7 @@
   },
   {
     "id": "e-kichererbsensuppe",
+    "bild": "e-kichererbsensuppe.jpg",
     "titel": "Kichererbsensuppe mit Karotten",
     "mahlzeit": "Suppe",
     "minuten": 30,
@@ -3212,6 +3309,7 @@
   },
   {
     "id": "e-misosuppe",
+    "bild": "e-misosuppe.jpg",
     "titel": "Misosuppe mit Tofu und Gemüse",
     "mahlzeit": "Suppe",
     "minuten": 20,
@@ -3243,6 +3341,7 @@
   },
   {
     "id": "e-shakshuka",
+    "bild": "e-shakshuka.jpg",
     "titel": "Shakshuka (Eier in Paradeiser-Paprika-Sauce)",
     "mahlzeit": "Hauptgericht",
     "minuten": 30,
@@ -3279,6 +3378,7 @@
   },
   {
     "id": "e-chili",
+    "bild": "e-chili.jpg",
     "titel": "Chili sin Carne (Bohnen-Mais-Topf)",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -3315,6 +3415,7 @@
   },
   {
     "id": "e-tortilla",
+    "bild": "e-tortilla.jpg",
     "titel": "Spanische Tortilla (Erdäpfel-Omelett)",
     "mahlzeit": "Abendessen",
     "minuten": 40,
@@ -3349,6 +3450,7 @@
   },
   {
     "id": "e-huehnercurry",
+    "bild": "e-huehnercurry.jpg",
     "titel": "Mildes Hühnercurry mit Joghurt",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -3385,6 +3487,7 @@
   },
   {
     "id": "e-teriyakilachs",
+    "bild": "e-teriyakilachs.jpg",
     "titel": "Lachs mit Sojaglasur, Reis und Brokkoli",
     "mahlzeit": "Hauptgericht",
     "minuten": 25,
@@ -3418,6 +3521,7 @@
   },
   {
     "id": "e-ratatouille",
+    "bild": "e-ratatouille.jpg",
     "titel": "Ratatouille mit weißen Bohnen",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -3455,6 +3559,7 @@
   },
   {
     "id": "e-birchermuesli",
+    "bild": "e-birchermuesli.jpg",
     "titel": "Birchermüsli",
     "mahlzeit": "Frühstück",
     "minuten": 10,
@@ -3486,6 +3591,7 @@
   },
   {
     "id": "e-topfenbanane",
+    "bild": "e-topfenbanane.jpg",
     "titel": "Topfen-Bananen-Creme",
     "mahlzeit": "Frühstück",
     "minuten": 5,
@@ -3516,6 +3622,7 @@
   },
   {
     "id": "e-omelett",
+    "bild": "e-omelett.jpg",
     "titel": "Weiches Kräuteromelett",
     "mahlzeit": "Frühstück",
     "minuten": 15,
@@ -3548,6 +3655,7 @@
   },
   {
     "id": "e-avocadotoast",
+    "bild": "e-avocadotoast.jpg",
     "titel": "Avocado-Topfen-Aufstrich auf Toast",
     "mahlzeit": "Frühstück",
     "minuten": 10,
@@ -3577,6 +3685,7 @@
   },
   {
     "id": "e-pofesen",
+    "bild": "e-pofesen.jpg",
     "titel": "Pofesen (Arme Ritter)",
     "mahlzeit": "Abendessen",
     "minuten": 20,
@@ -3608,6 +3717,7 @@
   },
   {
     "id": "e-eiaufstrich",
+    "bild": "e-eiaufstrich.jpg",
     "titel": "Eiaufstrich",
     "mahlzeit": "Abendessen",
     "minuten": 20,
@@ -3639,6 +3749,7 @@
   },
   {
     "id": "e-thunfischaufstrich",
+    "bild": "e-thunfischaufstrich.jpg",
     "titel": "Thunfischaufstrich",
     "mahlzeit": "Abendessen",
     "minuten": 10,
@@ -3669,6 +3780,7 @@
   },
   {
     "id": "e-linsenaufstrich",
+    "bild": "e-linsenaufstrich.jpg",
     "titel": "Karotten-Linsen-Aufstrich",
     "mahlzeit": "Abendessen",
     "minuten": 25,
@@ -3702,6 +3814,7 @@
   },
   {
     "id": "e-hummus",
+    "bild": "e-hummus.jpg",
     "titel": "Hummus (Kichererbsenaufstrich)",
     "mahlzeit": "Jause",
     "minuten": 10,
@@ -3733,6 +3846,7 @@
   },
   {
     "id": "e-apfelkarottensalat",
+    "bild": "e-apfelkarottensalat.jpg",
     "titel": "Apfel-Karotten-Salat mit Joghurt",
     "mahlzeit": "Jause",
     "minuten": 10,
@@ -3762,6 +3876,7 @@
   },
   {
     "id": "e-kakaotopfen",
+    "bild": "e-kakaotopfen.jpg",
     "titel": "Kakao-Topfencreme",
     "mahlzeit": "Jause",
     "minuten": 5,
@@ -3791,6 +3906,7 @@
   },
   {
     "id": "e-schokopudding",
+    "bild": "e-schokopudding.jpg",
     "titel": "Schokopudding",
     "mahlzeit": "Nachspeise",
     "minuten": 15,
@@ -3822,6 +3938,7 @@
   },
   {
     "id": "e-topfenauflauf",
+    "bild": "e-topfenauflauf.jpg",
     "titel": "Topfenauflauf",
     "mahlzeit": "Nachspeise",
     "minuten": 50,
@@ -3856,6 +3973,7 @@
   },
   {
     "id": "e-bratapfel",
+    "bild": "e-bratapfel.jpg",
     "titel": "Bratapfel aus dem Rohr",
     "mahlzeit": "Nachspeise",
     "minuten": 40,
@@ -3887,6 +4005,7 @@
   },
   {
     "id": "e-kaiserschmarrn",
+    "bild": "e-kaiserschmarrn.jpg",
     "titel": "Kaiserschmarrn mit Apfelmus",
     "mahlzeit": "Nachspeise",
     "minuten": 30,
@@ -3920,6 +4039,7 @@
   },
   {
     "id": "g-linsensuppe",
+    "bild": "g-linsensuppe.jpg",
     "titel": "Linsensuppe mit Gemüse",
     "mahlzeit": "Suppe",
     "minuten": 75,
@@ -3959,6 +4079,7 @@
   },
   {
     "id": "g-minestrone",
+    "bild": "g-minestrone.jpg",
     "titel": "Minestrone (italienische Gemüsesuppe)",
     "mahlzeit": "Suppe",
     "minuten": 60,
@@ -4001,6 +4122,7 @@
   },
   {
     "id": "g-kuerbis-apfel-suppe",
+    "bild": "g-kuerbis-apfel-suppe.jpg",
     "titel": "Cremige Kürbissuppe mit Apfel",
     "mahlzeit": "Suppe",
     "minuten": 35,
@@ -4037,6 +4159,7 @@
   },
   {
     "id": "g-bohnenreis",
+    "bild": "g-bohnenreis.jpg",
     "titel": "Rote Bohnen mit Reis",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -4073,6 +4196,7 @@
   },
   {
     "id": "g-kichererbsensalat",
+    "bild": "g-kichererbsensalat.jpg",
     "titel": "Kichererbsensalat mit Paradeisern und Oregano",
     "mahlzeit": "Abendessen",
     "minuten": 15,
@@ -4107,6 +4231,7 @@
   },
   {
     "id": "g-kabeljau-lauch",
+    "bild": "g-kabeljau-lauch.jpg",
     "titel": "Geschmorter Kabeljau mit Lauch und Erdäpfeln",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
@@ -4143,6 +4268,7 @@
   },
   {
     "id": "g-lachs-senf",
+    "bild": "g-lachs-senf.jpg",
     "titel": "Gebackener Lachs mit Senf-Dille-Sauce",
     "mahlzeit": "Hauptgericht",
     "minuten": 30,
@@ -4181,6 +4307,7 @@
   },
   {
     "id": "g-backfisch",
+    "bild": "g-backfisch.jpg",
     "titel": "Fisch aus dem Rohr mit Bröselkruste",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -4223,6 +4350,7 @@
   },
   {
     "id": "g-huhn-creole",
+    "bild": "g-huhn-creole.jpg",
     "titel": "Hühnerpfanne kreolisch mit Paprika",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -4263,6 +4391,7 @@
   },
   {
     "id": "g-huehnerfrikassee",
+    "bild": "g-huehnerfrikassee.jpg",
     "titel": "Geschmortes Huhn mit Champignons und Gemüse",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -4305,6 +4434,7 @@
   },
   {
     "id": "g-truthahn-bolognese",
+    "bild": "g-truthahn-bolognese.jpg",
     "titel": "Truthahn-Bolognese mit Muschelnudeln",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
@@ -4346,6 +4476,7 @@
   },
   {
     "id": "g-schwammerl-penne",
+    "bild": "g-schwammerl-penne.jpg",
     "titel": "Vollkorn-Penne mit Champignons und Erbsen",
     "mahlzeit": "Hauptgericht",
     "minuten": 30,
@@ -4385,6 +4516,7 @@
   },
   {
     "id": "g-truthahn-hackbraten",
+    "bild": "g-truthahn-hackbraten.jpg",
     "titel": "Truthahn-Hackbraten mit Haferflocken",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
@@ -4421,6 +4553,7 @@
   },
   {
     "id": "g-joghurt-parfait",
+    "bild": "g-joghurt-parfait.jpg",
     "titel": "Erdbeer-Bananen-Joghurt im Glas",
     "mahlzeit": "Nachspeise",
     "minuten": 10,
@@ -4451,6 +4584,7 @@
   },
   {
     "id": "g-obstsalat",
+    "bild": "g-obstsalat.jpg",
     "titel": "Bunter Obstsalat mit Orangen-Honig-Sauce",
     "mahlzeit": "Nachspeise",
     "minuten": 20,
@@ -4486,6 +4620,7 @@
   },
   {
     "id": "e-bohnencremesuppe",
+    "bild": "e-bohnencremesuppe.jpg",
     "titel": "Weiße Bohnencremesuppe mit Erdäpfeln",
     "mahlzeit": "Suppe",
     "minuten": 35,
@@ -4524,6 +4659,7 @@
   },
   {
     "id": "e-rahmfisolen-polenta",
+    "bild": "e-rahmfisolen-polenta.jpg",
     "titel": "Rahmfisolen mit Polentaschnitten",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -4563,6 +4699,7 @@
   },
   {
     "id": "e-bohnenlaibchen",
+    "bild": "e-bohnenlaibchen.jpg",
     "titel": "Bohnen-Topfen-Laibchen aus dem Rohr",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -4599,6 +4736,7 @@
   },
   {
     "id": "e-bohnenwraps",
+    "bild": "e-bohnenwraps.jpg",
     "titel": "Wraps mit Bohnen-Linsen-Fülle und Erbsencreme",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
@@ -4645,6 +4783,7 @@
   },
   {
     "id": "e-wokgemuese",
+    "bild": "e-wokgemuese.jpg",
     "titel": "Wokgemüse mit Tofu und Reis",
     "mahlzeit": "Hauptgericht",
     "minuten": 30,
@@ -4687,6 +4826,7 @@
   },
   {
     "id": "e-putengeschnetzeltes",
+    "bild": "e-putengeschnetzeltes.jpg",
     "titel": "Putengeschnetzeltes mit Basilikum-Joghurt, Reis und Salat",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -4728,6 +4868,7 @@
   },
   {
     "id": "e-paprikahuhn",
+    "bild": "e-paprikahuhn.jpg",
     "titel": "Paprikahuhn mit Erbsenreis",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
@@ -4765,6 +4906,7 @@
   },
   {
     "id": "e-fischgulasch",
+    "bild": "e-fischgulasch.jpg",
     "titel": "Fischgulasch mit Erdäpfeln",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -4802,6 +4944,7 @@
   },
   {
     "id": "e-zander-karotten",
+    "bild": "e-zander-karotten.jpg",
     "titel": "Zanderfilet mit Karotten und Petersilienjoghurt",
     "mahlzeit": "Hauptgericht",
     "minuten": 30,
@@ -4836,6 +4979,7 @@
   },
   {
     "id": "e-karotten-hafer-laibchen",
+    "bild": "e-karotten-hafer-laibchen.jpg",
     "titel": "Karotten-Hafer-Laibchen aus dem Rohr",
     "mahlzeit": "Abendessen",
     "minuten": 50,
@@ -4870,6 +5014,7 @@
   },
   {
     "id": "e-hirselaibchen",
+    "bild": "e-hirselaibchen.jpg",
     "titel": "Hirselaibchen mit Käse",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -4912,6 +5057,7 @@
   },
   {
     "id": "e-kichererbsenragout",
+    "bild": "e-kichererbsenragout.jpg",
     "titel": "Kichererbsenragout mit Gemüse",
     "mahlzeit": "Hauptgericht",
     "minuten": 25,
@@ -4951,6 +5097,7 @@
   },
   {
     "id": "e-bulgurpfanne",
+    "bild": "e-bulgurpfanne.jpg",
     "titel": "Gemüse-Bulgur-Pfanne",
     "mahlzeit": "Hauptgericht",
     "minuten": 30,
@@ -4988,6 +5135,7 @@
   },
   {
     "id": "e-haferbrei-mandarinen",
+    "bild": "e-haferbrei-mandarinen.jpg",
     "titel": "Haferbrei mit Mandarinen",
     "mahlzeit": "Frühstück",
     "minuten": 10,
@@ -5018,6 +5166,7 @@
   },
   {
     "id": "e-krautfleckerl",
+    "bild": "e-krautfleckerl.jpg",
     "titel": "Krautfleckerl mit Schnittlauchtopfen",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -5056,6 +5205,7 @@
   },
   {
     "id": "e-spinat-erdaepfel-ei",
+    "bild": "e-spinat-erdaepfel-ei.jpg",
     "titel": "Spinat-Erdäpfel-Pfanne mit Spiegelei",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -5091,6 +5241,7 @@
   },
   {
     "id": "e-reisfleisch-huhn",
+    "bild": "e-reisfleisch-huhn.jpg",
     "titel": "Reisfleisch mit Huhn und Paprika",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
@@ -5128,6 +5279,7 @@
   },
   {
     "id": "e-thunfisch-nudelsalat",
+    "bild": "e-thunfisch-nudelsalat.jpg",
     "titel": "Thunfisch-Nudelsalat mit Joghurt",
     "mahlzeit": "Abendessen",
     "minuten": 25,
@@ -5165,6 +5317,7 @@
   },
   {
     "id": "e-ofenerdaepfel",
+    "bild": "e-ofenerdaepfel.jpg",
     "titel": "Ofenerdäpfel mit Kräutertopfen",
     "mahlzeit": "Abendessen",
     "minuten": 60,
@@ -5203,6 +5356,7 @@
   },
   {
     "id": "e-zucchinipuffer",
+    "bild": "e-zucchinipuffer.jpg",
     "titel": "Zucchinipuffer mit Joghurtsauce",
     "mahlzeit": "Abendessen",
     "minuten": 35,
@@ -5239,6 +5393,7 @@
   },
   {
     "id": "e-gefuellte-paprika",
+    "bild": "e-gefuellte-paprika.jpg",
     "titel": "Gefüllte Paprika mit Paradeissauce",
     "mahlzeit": "Hauptgericht",
     "minuten": 70,
@@ -5278,6 +5433,7 @@
   },
   {
     "id": "e-overnight-oats",
+    "bild": "e-overnight-oats.jpg",
     "titel": "Haferflocken über Nacht mit Apfel und Zimt",
     "mahlzeit": "Frühstück",
     "minuten": 10,
@@ -5311,6 +5467,7 @@
   },
   {
     "id": "e-bananen-hafer-palatschinken",
+    "bild": "e-bananen-hafer-palatschinken.jpg",
     "titel": "Bananen-Hafer-Palatschinken",
     "mahlzeit": "Frühstück",
     "minuten": 20,
@@ -5345,6 +5502,7 @@
   },
   {
     "id": "e-linsendal-suesssauer",
+    "bild": "e-linsendal-suesssauer.jpg",
     "titel": "Linsen-Dal süß-sauer mit Reis",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -5386,6 +5544,7 @@
   },
   {
     "id": "e-chana-masala",
+    "bild": "e-chana-masala.jpg",
     "titel": "Chana Masala (Kichererbsen in Paradeissauce) mit Reis",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -5427,6 +5586,7 @@
   },
   {
     "id": "e-bohnen-erdaepfel-spinat",
+    "bild": "e-bohnen-erdaepfel-spinat.jpg",
     "titel": "Bohnen-Erdäpfel-Spinat-Pfanne mit Kürbiskernöl",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -5463,6 +5623,7 @@
   },
   {
     "id": "e-groestl-raeuchertofu",
+    "bild": "e-groestl-raeuchertofu.jpg",
     "titel": "Erdäpfelgröstl mit Gemüse und Räuchertofu",
     "mahlzeit": "Hauptgericht",
     "minuten": 50,
@@ -5504,6 +5665,7 @@
   },
   {
     "id": "e-kuerbis-linsen-suppe",
+    "bild": "e-kuerbis-linsen-suppe.jpg",
     "titel": "Kürbis-Linsen-Suppe mit geröstetem Brot",
     "mahlzeit": "Abendessen",
     "minuten": 35,
@@ -5542,6 +5704,7 @@
   },
   {
     "id": "e-karotten-orangen-suppe",
+    "bild": "e-karotten-orangen-suppe.jpg",
     "titel": "Karotten-Orangen-Suppe",
     "mahlzeit": "Suppe",
     "minuten": 25,
@@ -5572,6 +5735,7 @@
   },
   {
     "id": "e-hirsesuppe",
+    "bild": "e-hirsesuppe.jpg",
     "titel": "Hirsesuppe mit Brokkoli und Karotten",
     "mahlzeit": "Suppe",
     "minuten": 25,
@@ -5608,6 +5772,7 @@
   },
   {
     "id": "e-spinatlasagne",
+    "bild": "e-spinatlasagne.jpg",
     "titel": "Spinatlasagne mit Schafkäse",
     "mahlzeit": "Hauptgericht",
     "minuten": 60,
@@ -5645,6 +5810,7 @@
   },
   {
     "id": "e-krautfleisch",
+    "bild": "e-krautfleisch.jpg",
     "titel": "Krautfleisch mit Erdäpfeln",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
@@ -5681,6 +5847,7 @@
   },
   {
     "id": "e-griessbrei-erdbeer",
+    "bild": "e-griessbrei-erdbeer.jpg",
     "titel": "Grießbrei mit Erdbeerpüree",
     "mahlzeit": "Nachspeise",
     "minuten": 15,
@@ -5713,6 +5880,7 @@
   },
   {
     "id": "e-hirse-apfel-auflauf",
+    "bild": "e-hirse-apfel-auflauf.jpg",
     "titel": "Hirse-Apfel-Auflauf",
     "mahlzeit": "Hauptgericht",
     "minuten": 75,
@@ -5751,6 +5919,7 @@
   },
   {
     "id": "e-radieschentopfen",
+    "bild": "e-radieschentopfen.jpg",
     "titel": "Radieschentopfen mit Vollkornbrot",
     "mahlzeit": "Abendessen",
     "minuten": 10,
@@ -5784,6 +5953,7 @@
   },
   {
     "id": "e-eiernockerl",
+    "bild": "e-eiernockerl.jpg",
     "titel": "Eiernockerl mit grünem Salat",
     "mahlzeit": "Hauptgericht",
     "minuten": 30,
@@ -5821,6 +5991,7 @@
   },
   {
     "id": "e-topfenknoedel",
+    "bild": "e-topfenknoedel.jpg",
     "titel": "Topfenknödel mit Butterbröseln und Apfelmus",
     "mahlzeit": "Hauptgericht",
     "minuten": 60,
@@ -5858,6 +6029,7 @@
   },
   {
     "id": "e-linsengulasch",
+    "bild": "e-linsengulasch.jpg",
     "titel": "Linsen-Erdäpfel-Gulasch",
     "mahlzeit": "Hauptgericht",
     "minuten": 50,
@@ -5898,6 +6070,7 @@
   },
   {
     "id": "e-avgolemono",
+    "bild": "e-avgolemono.jpg",
     "titel": "Hühner-Reis-Suppe mit Zitrone und Ei (Avgolemono, griechisch)",
     "mahlzeit": "Abendessen",
     "minuten": 40,
@@ -5935,6 +6108,7 @@
   },
   {
     "id": "e-oyakodon",
+    "bild": "e-oyakodon.jpg",
     "titel": "Huhn und Ei auf Reis (Oyakodon, japanisch)",
     "mahlzeit": "Hauptgericht",
     "minuten": 30,
@@ -5972,6 +6146,7 @@
   },
   {
     "id": "e-spinatpalatschinken",
+    "bild": "e-spinatpalatschinken.jpg",
     "titel": "Überbackene Palatschinken mit Spinat-Topfen-Fülle",
     "mahlzeit": "Hauptgericht",
     "minuten": 55,
@@ -6008,6 +6183,7 @@
   },
   {
     "id": "e-bananenshake",
+    "bild": "e-bananenshake.jpg",
     "titel": "Bananen-Hafer-Shake",
     "mahlzeit": "Jause",
     "minuten": 5,
@@ -6041,6 +6217,7 @@
   },
   {
     "id": "e-birnenkompott",
+    "bild": "e-birnenkompott.jpg",
     "titel": "Birnenkompott mit Vanillejoghurt",
     "mahlzeit": "Nachspeise",
     "minuten": 20,
@@ -6074,6 +6251,7 @@
   },
   {
     "id": "e-paprikaaufstrich",
+    "bild": "e-paprikaaufstrich.jpg",
     "titel": "Paprikaaufstrich mit Vollkornbrot",
     "mahlzeit": "Jause",
     "minuten": 10,
@@ -6107,6 +6285,7 @@
   },
   {
     "id": "e-kaeferbohnencreme",
+    "bild": "e-kaeferbohnencreme.jpg",
     "titel": "Käferbohnencreme mit Vollkornbrot",
     "mahlzeit": "Jause",
     "minuten": 15,
@@ -6142,6 +6321,7 @@
   },
   {
     "id": "e-apfel-karotten-aufstrich",
+    "bild": "e-apfel-karotten-aufstrich.jpg",
     "titel": "Apfel-Karotten-Nuss-Aufstrich mit Vollkornbrot",
     "mahlzeit": "Jause",
     "minuten": 10,
@@ -6176,6 +6356,7 @@
   },
   {
     "id": "e-marillencreme",
+    "bild": "e-marillencreme.jpg",
     "titel": "Marillen-Joghurt-Creme",
     "mahlzeit": "Frühstück",
     "minuten": 10,
@@ -6207,6 +6388,7 @@
   },
   {
     "id": "e-kirschgruetze",
+    "bild": "e-kirschgruetze.jpg",
     "titel": "Kirschgrütze mit Joghurt",
     "mahlzeit": "Nachspeise",
     "minuten": 20,
@@ -6241,6 +6423,7 @@
   },
   {
     "id": "e-minzjoghurt-fruechte",
+    "bild": "e-minzjoghurt-fruechte.jpg",
     "titel": "Minzjoghurt mit Früchten",
     "mahlzeit": "Nachspeise",
     "minuten": 10,
@@ -6273,6 +6456,7 @@
   },
   {
     "id": "e-rhabarber-erdbeer",
+    "bild": "e-rhabarber-erdbeer.jpg",
     "titel": "Rhabarber-Erdbeer-Schichtdessert",
     "mahlzeit": "Nachspeise",
     "minuten": 30,
@@ -6308,6 +6492,7 @@
   },
   {
     "id": "e-bunter-linseneintopf",
+    "bild": "e-bunter-linseneintopf.jpg",
     "titel": "Bunter Linseneintopf",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -6345,6 +6530,7 @@
   },
   {
     "id": "e-chili-raeuchertofu",
+    "bild": "e-chili-raeuchertofu.jpg",
     "titel": "Chili mit Räuchertofu",
     "mahlzeit": "Hauptgericht",
     "minuten": 30,
@@ -6381,6 +6567,7 @@
   },
   {
     "id": "e-jambalaya",
+    "bild": "e-jambalaya.jpg",
     "titel": "Gemüse-Jambalaya mit Bohnen (kreolische Reispfanne)",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
@@ -6422,6 +6609,7 @@
   },
   {
     "id": "e-krauteintopf",
+    "bild": "e-krauteintopf.jpg",
     "titel": "Ungarischer Krauteintopf",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -6464,6 +6652,7 @@
   },
   {
     "id": "e-baked-beans",
+    "bild": "e-baked-beans.jpg",
     "titel": "Baked Beans (Bohnen in Paradeissauce) mit Fladenbrot",
     "mahlzeit": "Abendessen",
     "minuten": 30,
@@ -6502,6 +6691,7 @@
   },
   {
     "id": "e-linsen-semmelknoedel",
+    "bild": "e-linsen-semmelknoedel.jpg",
     "titel": "Linsen mit Semmelknödeln und Endiviensalat",
     "mahlzeit": "Hauptgericht",
     "minuten": 70,
@@ -6547,6 +6737,7 @@
   },
   {
     "id": "e-falafel",
+    "bild": "e-falafel.jpg",
     "titel": "Falafel aus dem Rohr mit Minzdip, Bulgur und Salat",
     "mahlzeit": "Hauptgericht",
     "minuten": 50,
@@ -6594,6 +6785,7 @@
   },
   {
     "id": "e-specklinsen",
+    "bild": "e-specklinsen.jpg",
     "titel": "Specklinsen mit Erdäpfeln",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -6629,6 +6821,7 @@
   },
   {
     "id": "e-szegediner-fisch",
+    "bild": "e-szegediner-fisch.jpg",
     "titel": "Szegediner Fischgulasch",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -6668,6 +6861,7 @@
   },
   {
     "id": "e-dorsch-kruste",
+    "bild": "e-dorsch-kruste.jpg",
     "titel": "Kabeljau mit Paradeiser-Kräuter-Kruste und Erdäpfeln",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -6701,6 +6895,7 @@
   },
   {
     "id": "e-gemuesefisch-reis",
+    "bild": "e-gemuesefisch-reis.jpg",
     "titel": "Gemüsefisch mit Reis",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -6737,6 +6932,7 @@
   },
   {
     "id": "e-lachs-gemuesenudeln",
+    "bild": "e-lachs-gemuesenudeln.jpg",
     "titel": "Lachsfilet mit Gemüsenudeln",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -6775,6 +6971,7 @@
   },
   {
     "id": "e-seelachs-kohlpueree",
+    "bild": "e-seelachs-kohlpueree.jpg",
     "titel": "Seelachs mit Kohl-Erdäpfel-Püree",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
@@ -6809,6 +7006,7 @@
   },
   {
     "id": "e-zander-polenta",
+    "bild": "e-zander-polenta.jpg",
     "titel": "Zander mit Polenta und Paradeisersalat",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -6844,6 +7042,7 @@
   },
   {
     "id": "e-fischburger",
+    "bild": "e-fischburger.jpg",
     "titel": "Fischburger im Vollkornweckerl",
     "mahlzeit": "Abendessen",
     "minuten": 30,
@@ -6879,6 +7078,7 @@
   },
   {
     "id": "e-huehnertopf",
+    "bild": "e-huehnertopf.jpg",
     "titel": "Hühnertopf mit Basmatireis",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -6912,6 +7112,7 @@
   },
   {
     "id": "e-putenragout-bulgur",
+    "bild": "e-putenragout-bulgur.jpg",
     "titel": "Putenragout mit Bulgur und Rucolasalat",
     "mahlzeit": "Hauptgericht",
     "minuten": 50,
@@ -6957,6 +7158,7 @@
   },
   {
     "id": "e-risi-pisi",
+    "bild": "e-risi-pisi.jpg",
     "titel": "Risi-Pisi auf italienische Art",
     "mahlzeit": "Hauptgericht",
     "minuten": 30,
@@ -6995,6 +7197,7 @@
   },
   {
     "id": "e-nussbaellchen",
+    "bild": "e-nussbaellchen.jpg",
     "titel": "Faschierte Nussbällchen mit Rohkost",
     "mahlzeit": "Hauptgericht",
     "minuten": 30,
@@ -7033,6 +7236,7 @@
   },
   {
     "id": "e-schweinsmedaillons",
+    "bild": "e-schweinsmedaillons.jpg",
     "titel": "Schweinsmedaillons mit Gemüse und Erdäpfelpüree",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
@@ -7067,6 +7271,7 @@
   },
   {
     "id": "e-huehnerwraps",
+    "bild": "e-huehnerwraps.jpg",
     "titel": "Vollkornpalatschinken-Wraps mit Huhn und Gemüse",
     "mahlzeit": "Hauptgericht",
     "minuten": 60,
@@ -7107,6 +7312,7 @@
   },
   {
     "id": "e-rindsgulasch-polenta",
+    "bild": "e-rindsgulasch-polenta.jpg",
     "titel": "Rindsgulasch mit Polenta und Fisolen-Rüben-Gemüse",
     "mahlzeit": "Hauptgericht",
     "minuten": 100,
@@ -7151,6 +7357,7 @@
   },
   {
     "id": "e-spinatknoedel",
+    "bild": "e-spinatknoedel.jpg",
     "titel": "Spinatknödel mit Karottensalat",
     "mahlzeit": "Hauptgericht",
     "minuten": 60,
@@ -7196,6 +7403,7 @@
   },
   {
     "id": "e-griechische-fisolen",
+    "bild": "e-griechische-fisolen.jpg",
     "titel": "Griechische Fisolen mit Schafkäse",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -7232,6 +7440,7 @@
   },
   {
     "id": "e-gefuellte-zucchini",
+    "bild": "e-gefuellte-zucchini.jpg",
     "titel": "Gefüllte Zucchini mit Petersilerdäpfeln",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -7269,6 +7478,7 @@
   },
   {
     "id": "e-bandnudeln-spinat",
+    "bild": "e-bandnudeln-spinat.jpg",
     "titel": "Bandnudeln mit Spinat",
     "mahlzeit": "Hauptgericht",
     "minuten": 25,
@@ -7305,6 +7515,7 @@
   },
   {
     "id": "e-paradeiser-mozzarella-nudeln",
+    "bild": "e-paradeiser-mozzarella-nudeln.jpg",
     "titel": "Spaghetti mit Kirschparadeisern und Mozzarella",
     "mahlzeit": "Hauptgericht",
     "minuten": 20,
@@ -7339,6 +7550,7 @@
   },
   {
     "id": "e-zucchini-spaghetti",
+    "bild": "e-zucchini-spaghetti.jpg",
     "titel": "Zucchini-Kräuter-Spaghetti",
     "mahlzeit": "Hauptgericht",
     "minuten": 25,
@@ -7374,6 +7586,7 @@
   },
   {
     "id": "e-gemuesepalatschinken",
+    "bild": "e-gemuesepalatschinken.jpg",
     "titel": "Gemüsepalatschinken mit Gurken-Joghurt-Salat",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -7419,6 +7632,7 @@
   },
   {
     "id": "e-kuerbispuffer",
+    "bild": "e-kuerbispuffer.jpg",
     "titel": "Kürbis-Erdäpfel-Puffer mit Topfen-Joghurt-Sauce",
     "mahlzeit": "Abendessen",
     "minuten": 35,
@@ -7454,6 +7668,7 @@
   },
   {
     "id": "e-pilzlaibchen",
+    "bild": "e-pilzlaibchen.jpg",
     "titel": "Pilzlaibchen mit Petersilerdäpfeln",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -7490,6 +7705,7 @@
   },
   {
     "id": "e-hirse-gemuese-risotto",
+    "bild": "e-hirse-gemuese-risotto.jpg",
     "titel": "Gemüse-Hirse-Risotto",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -7525,6 +7741,7 @@
   },
   {
     "id": "e-polenta-spinat",
+    "bild": "e-polenta-spinat.jpg",
     "titel": "Spinatpolenta mit Paradeisersauce",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -7563,6 +7780,7 @@
   },
   {
     "id": "e-linsengemuese-couscous",
+    "bild": "e-linsengemuese-couscous.jpg",
     "titel": "Orientalisches Linsengemüse auf Couscous",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -7607,6 +7825,7 @@
   },
   {
     "id": "e-linsensalat",
+    "bild": "e-linsensalat.jpg",
     "titel": "Linsensalat mit Karotten und Stangensellerie",
     "mahlzeit": "Abendessen",
     "minuten": 15,
@@ -7642,6 +7861,7 @@
   },
   {
     "id": "e-zucchiniauflauf",
+    "bild": "e-zucchiniauflauf.jpg",
     "titel": "Zucchini-Topfen-Auflauf",
     "mahlzeit": "Hauptgericht",
     "minuten": 60,
@@ -7679,6 +7899,7 @@
   },
   {
     "id": "e-kohlrabisuppe",
+    "bild": "e-kohlrabisuppe.jpg",
     "titel": "Kohlrabisuppe",
     "mahlzeit": "Suppe",
     "minuten": 25,
@@ -7712,6 +7933,7 @@
   },
   {
     "id": "e-krautsuppe",
+    "bild": "e-krautsuppe.jpg",
     "titel": "Krautsuppe mit Geselchtem",
     "mahlzeit": "Suppe",
     "minuten": 35,
@@ -7750,6 +7972,7 @@
   },
   {
     "id": "e-huehner-suppentopf",
+    "bild": "e-huehner-suppentopf.jpg",
     "titel": "Suppentopf mit Huhn und Nudeln",
     "mahlzeit": "Abendessen",
     "minuten": 25,
@@ -7784,6 +8007,7 @@
   },
   {
     "id": "e-frittatensuppe",
+    "bild": "e-frittatensuppe.jpg",
     "titel": "Vollkorn-Frittatensuppe",
     "mahlzeit": "Suppe",
     "minuten": 45,
@@ -7821,6 +8045,7 @@
   },
   {
     "id": "e-topfenschmarren",
+    "bild": "e-topfenschmarren.jpg",
     "titel": "Topfenschmarren mit Zwetschkenröster",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -7863,6 +8088,7 @@
   },
   {
     "id": "e-apfel-zimt-nockerl",
+    "bild": "e-apfel-zimt-nockerl.jpg",
     "titel": "Apfel-Zimt-Nockerl",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
@@ -7899,6 +8125,7 @@
   },
   {
     "id": "e-erdbeer-buttermilch-drink",
+    "bild": "e-erdbeer-buttermilch-drink.jpg",
     "titel": "Erdbeer-Bananen-Buttermilch",
     "mahlzeit": "Jause",
     "minuten": 5,
@@ -7930,6 +8157,7 @@
   },
   {
     "id": "e-backhendl-rohr",
+    "bild": "e-backhendl-rohr.jpg",
     "titel": "Knuspriges Hendl aus dem Rohr mit Erdäpfelsalat",
     "mahlzeit": "Hauptgericht",
     "minuten": 60,
@@ -7974,6 +8202,7 @@
   },
   {
     "id": "e-nudelauflauf-faschiert",
+    "bild": "e-nudelauflauf-faschiert.jpg",
     "titel": "Nudelauflauf mit Faschiertem und Paradeisern",
     "mahlzeit": "Hauptgericht",
     "minuten": 55,
@@ -8012,6 +8241,7 @@
   },
   {
     "id": "e-kohlrabi-ei",
+    "bild": "e-kohlrabi-ei.jpg",
     "titel": "Rahmkohlrabi mit Erdäpfeln und Ei",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -8048,6 +8278,7 @@
   },
   {
     "id": "e-fischpackerl",
+    "bild": "e-fischpackerl.jpg",
     "titel": "Fischfilet im Gemüsepackerl aus dem Rohr",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
@@ -8083,6 +8314,7 @@
   },
   {
     "id": "e-thunfischlaibchen",
+    "bild": "e-thunfischlaibchen.jpg",
     "titel": "Thunfisch-Erdäpfel-Laibchen mit Gurkensalat",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -8123,6 +8355,7 @@
   },
   {
     "id": "e-zitronenhuhn",
+    "bild": "e-zitronenhuhn.jpg",
     "titel": "Zitronenhuhn vom Blech mit Erdäpfeln und Karotten",
     "mahlzeit": "Hauptgericht",
     "minuten": 55,
@@ -8160,6 +8393,7 @@
   },
   {
     "id": "e-mohnnudeln",
+    "bild": "e-mohnnudeln.jpg",
     "titel": "Mohnnudeln aus Erdäpfelteig mit Apfelmus",
     "mahlzeit": "Hauptgericht",
     "minuten": 60,
@@ -8196,6 +8430,7 @@
   },
   {
     "id": "e-reisauflauf",
+    "bild": "e-reisauflauf.jpg",
     "titel": "Reisauflauf mit Äpfeln",
     "mahlzeit": "Hauptgericht",
     "minuten": 70,
@@ -8233,6 +8468,7 @@
   },
   {
     "id": "e-scheiterhaufen",
+    "bild": "e-scheiterhaufen.jpg",
     "titel": "Scheiterhaufen (Semmel-Apfel-Auflauf)",
     "mahlzeit": "Hauptgericht",
     "minuten": 60,
@@ -8270,6 +8506,7 @@
   },
   {
     "id": "e-aloo-gobi",
+    "bild": "e-aloo-gobi.jpg",
     "titel": "Karfiol-Erdäpfel-Curry (Aloo Gobi) mit Joghurt",
     "mahlzeit": "Hauptgericht",
     "minuten": 40,
@@ -8312,6 +8549,7 @@
   },
   {
     "id": "e-pasta-fagioli",
+    "bild": "e-pasta-fagioli.jpg",
     "titel": "Italienischer Nudel-Bohnen-Topf (Pasta e fagioli)",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -8351,6 +8589,7 @@
   },
   {
     "id": "e-erbsennudeln",
+    "bild": "e-erbsennudeln.jpg",
     "titel": "Nudeln mit Erbsen-Topfen-Creme",
     "mahlzeit": "Hauptgericht",
     "minuten": 25,
@@ -8386,6 +8625,7 @@
   },
   {
     "id": "e-suesskartoffelpfanne",
+    "bild": "e-suesskartoffelpfanne.jpg",
     "titel": "Süßkartoffel-Bohnen-Pfanne mit Ei",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -8423,6 +8663,7 @@
   },
   {
     "id": "e-brokkolifrittata",
+    "bild": "e-brokkolifrittata.jpg",
     "titel": "Brokkoli-Erdäpfel-Frittata aus dem Rohr",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -8457,6 +8698,7 @@
   },
   {
     "id": "e-linsenlaibchen",
+    "bild": "e-linsenlaibchen.jpg",
     "titel": "Rote-Linsen-Laibchen mit Joghurt-Gurken-Sauce",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -8497,6 +8739,7 @@
   },
   {
     "id": "e-eier-senfsauce",
+    "bild": "e-eier-senfsauce.jpg",
     "titel": "Eier in Senfsauce mit Erdäpfeln",
     "mahlzeit": "Hauptgericht",
     "minuten": 30,
@@ -8538,6 +8781,7 @@
   },
   {
     "id": "e-spinatreis",
+    "bild": "e-spinatreis.jpg",
     "titel": "Griechischer Spinatreis (Spanakorizo) mit Ei",
     "mahlzeit": "Hauptgericht",
     "minuten": 35,
@@ -8576,6 +8820,7 @@
   },
   {
     "id": "e-faschiertes-asia",
+    "bild": "e-faschiertes-asia.jpg",
     "titel": "Faschiertes mit Sojasauce, Karotten und Reis",
     "mahlzeit": "Hauptgericht",
     "minuten": 25,
@@ -8615,6 +8860,7 @@
   },
   {
     "id": "e-marillenknoedel",
+    "bild": "e-marillenknoedel.jpg",
     "titel": "Marillenknödel aus Topfenteig",
     "mahlzeit": "Hauptgericht",
     "minuten": 60,
@@ -8652,6 +8898,7 @@
   },
   {
     "id": "e-gulaschsuppe",
+    "bild": "e-gulaschsuppe.jpg",
     "titel": "Gulaschsuppe mit Rindfleisch und Erdäpfeln",
     "mahlzeit": "Abendessen",
     "minuten": 90,
@@ -8692,6 +8939,7 @@
   },
   {
     "id": "e-rindsuppe-nudeln",
+    "bild": "e-rindsuppe-nudeln.jpg",
     "titel": "Rindsuppe mit Fleisch, Gemüse und Nudeln",
     "mahlzeit": "Abendessen",
     "minuten": 100,
@@ -8729,6 +8977,7 @@
   },
   {
     "id": "e-erdaepfelsalat-ei",
+    "bild": "e-erdaepfelsalat-ei.jpg",
     "titel": "Erdäpfelsalat mit Ei und Gurke",
     "mahlzeit": "Abendessen",
     "minuten": 40,
@@ -8767,6 +9016,7 @@
   },
   {
     "id": "e-ritschert",
+    "bild": "e-ritschert.jpg",
     "titel": "Ritschert (Rollgersten-Bohnen-Eintopf)",
     "mahlzeit": "Hauptgericht",
     "minuten": 70,
@@ -8806,6 +9056,7 @@
   },
   {
     "id": "e-couscous-huhn",
+    "bild": "e-couscous-huhn.jpg",
     "titel": "Couscous-Pfanne mit Huhn und Zucchini",
     "mahlzeit": "Hauptgericht",
     "minuten": 25,
@@ -8844,6 +9095,7 @@
   },
   {
     "id": "e-krautpfanne-faschiert",
+    "bild": "e-krautpfanne-faschiert.jpg",
     "titel": "Kraut-Faschiertes-Pfanne mit Erdäpfeln",
     "mahlzeit": "Hauptgericht",
     "minuten": 45,
@@ -8881,6 +9133,7 @@
   },
   {
     "id": "e-lauchsuppe",
+    "bild": "e-lauchsuppe.jpg",
     "titel": "Erdäpfel-Lauch-Suppe",
     "mahlzeit": "Suppe",
     "minuten": 30,
@@ -8915,6 +9168,7 @@
   },
   {
     "id": "e-selleriesuppe",
+    "bild": "e-selleriesuppe.jpg",
     "titel": "Sellerie-Apfel-Suppe",
     "mahlzeit": "Suppe",
     "minuten": 30,
@@ -8951,6 +9205,7 @@
   },
   {
     "id": "e-champignonsuppe",
+    "bild": "e-champignonsuppe.jpg",
     "titel": "Champignoncremesuppe",
     "mahlzeit": "Suppe",
     "minuten": 25,
@@ -8986,6 +9241,7 @@
   },
   {
     "id": "e-suesskartoffelsuppe",
+    "bild": "e-suesskartoffelsuppe.jpg",
     "titel": "Süßkartoffel-Kokos-Suppe mit Ingwer",
     "mahlzeit": "Suppe",
     "minuten": 30,
@@ -9021,6 +9277,7 @@
   },
   {
     "id": "e-griesssuppe",
+    "bild": "e-griesssuppe.jpg",
     "titel": "Geröstete Grießsuppe mit Ei",
     "mahlzeit": "Suppe",
     "minuten": 20,
@@ -9055,6 +9312,7 @@
   },
   {
     "id": "e-eierspeis-spinat",
+    "bild": "e-eierspeis-spinat.jpg",
     "titel": "Eierspeis mit Spinat auf Toast",
     "mahlzeit": "Frühstück",
     "minuten": 15,
@@ -9087,6 +9345,7 @@
   },
   {
     "id": "e-weiches-ei",
+    "bild": "e-weiches-ei.jpg",
     "titel": "Weiches Ei mit Butterbrot-Streifen",
     "mahlzeit": "Frühstück",
     "minuten": 10,
@@ -9119,6 +9378,7 @@
   },
   {
     "id": "e-polentabrei",
+    "bild": "e-polentabrei.jpg",
     "titel": "Süßer Polentabrei mit Zwetschkenkompott",
     "mahlzeit": "Frühstück",
     "minuten": 20,
@@ -9154,6 +9414,7 @@
   },
   {
     "id": "e-topfenbrot-banane",
+    "bild": "e-topfenbrot-banane.jpg",
     "titel": "Topfenbrot mit Banane und Zimt",
     "mahlzeit": "Frühstück",
     "minuten": 5,
@@ -9185,6 +9446,7 @@
   },
   {
     "id": "e-apfelmus-joghurt",
+    "bild": "e-apfelmus-joghurt.jpg",
     "titel": "Apfelmus-Topfen-Joghurt mit Haferflocken und Zimt",
     "mahlzeit": "Frühstück",
     "minuten": 5,
@@ -9216,6 +9478,7 @@
   },
   {
     "id": "e-kuerbiskernaufstrich",
+    "bild": "e-kuerbiskernaufstrich.jpg",
     "titel": "Kürbiskern-Topfen-Aufstrich mit Brot",
     "mahlzeit": "Jause",
     "minuten": 10,
@@ -9249,6 +9512,7 @@
   },
   {
     "id": "e-forellenaufstrich",
+    "bild": "e-forellenaufstrich.jpg",
     "titel": "Räucherforellen-Aufstrich mit Kren",
     "mahlzeit": "Jause",
     "minuten": 10,
@@ -9283,6 +9547,7 @@
   },
   {
     "id": "e-kakao-bananenmilch",
+    "bild": "e-kakao-bananenmilch.jpg",
     "titel": "Kakao-Bananen-Milch",
     "mahlzeit": "Jause",
     "minuten": 5,
@@ -9313,6 +9578,7 @@
   },
   {
     "id": "e-karottenmuffins",
+    "bild": "e-karottenmuffins.jpg",
     "titel": "Karotten-Nuss-Muffins",
     "mahlzeit": "Jause",
     "minuten": 40,
@@ -9350,6 +9616,7 @@
   },
   {
     "id": "e-avocado-ei-brot",
+    "bild": "e-avocado-ei-brot.jpg",
     "titel": "Avocadobrot mit Ei",
     "mahlzeit": "Jause",
     "minuten": 15,
@@ -9381,6 +9648,7 @@
   },
   {
     "id": "e-gemuesesticks-bohnendip",
+    "bild": "e-gemuesesticks-bohnendip.jpg",
     "titel": "Gemüsesticks mit Bohnen-Topfen-Dip",
     "mahlzeit": "Jause",
     "minuten": 15,
@@ -9418,6 +9686,7 @@
   },
   {
     "id": "e-apfelkompott",
+    "bild": "e-apfelkompott.jpg",
     "titel": "Apfelkompott mit Zimt",
     "mahlzeit": "Nachspeise",
     "minuten": 15,
@@ -9449,6 +9718,7 @@
   },
   {
     "id": "e-griessflammeri",
+    "bild": "e-griessflammeri.jpg",
     "titel": "Grießflammeri mit Beerensauce",
     "mahlzeit": "Nachspeise",
     "minuten": 20,
@@ -9484,6 +9754,7 @@
   },
   {
     "id": "e-pfirsich-topfencreme",
+    "bild": "e-pfirsich-topfencreme.jpg",
     "titel": "Pfirsich-Topfen-Creme",
     "mahlzeit": "Nachspeise",
     "minuten": 10,
@@ -9516,6 +9787,7 @@
   },
   {
     "id": "e-bananeneis",
+    "bild": "e-bananeneis.jpg",
     "titel": "Bananen-Joghurt-Eis ohne Maschine",
     "mahlzeit": "Nachspeise",
     "minuten": 10,
@@ -9547,6 +9819,7 @@
   },
   {
     "id": "e-apfelstrudel-glas",
+    "bild": "e-apfelstrudel-glas.jpg",
     "titel": "Apfelstrudel im Glas",
     "mahlzeit": "Nachspeise",
     "minuten": 25,
@@ -9582,6 +9855,7 @@
   },
   {
     "id": "e-schneenockerl",
+    "bild": "e-schneenockerl.jpg",
     "titel": "Schneenockerl mit Vanillesauce",
     "mahlzeit": "Nachspeise",
     "minuten": 25,
@@ -9615,6 +9889,7 @@
   },
   {
     "id": "e-joghurt-honig-nuss",
+    "bild": "e-joghurt-honig-nuss.jpg",
     "titel": "Joghurt mit Honig und Walnüssen",
     "mahlzeit": "Nachspeise",
     "minuten": 5,
@@ -9644,6 +9919,7 @@
   },
   {
     "id": "e-bulgursalat",
+    "bild": "e-bulgursalat.jpg",
     "titel": "Bulgursalat mit Kichererbsen und Petersilie",
     "mahlzeit": "Abendessen",
     "minuten": 25,
@@ -9680,6 +9956,7 @@
   },
   {
     "id": "e-rote-rueben-salat",
+    "bild": "e-rote-rueben-salat.jpg",
     "titel": "Rote-Rüben-Erdäpfel-Salat mit Ei und Kren",
     "mahlzeit": "Abendessen",
     "minuten": 35,
