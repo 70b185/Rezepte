@@ -137,7 +137,8 @@ textarea{min-height:120px;resize:vertical}
 .nut div{background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r);padding:var(--s2) var(--s3)}
 .nut b{display:block;font:600 21px/1.2 var(--hf);white-space:nowrap}
 .nut span{font-size:14px;color:var(--mut)}
-.nut .pz{margin-left:var(--s2);font:inherit;color:var(--mut)}
+.nut b:has(.pz){display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2)}
+.nut .pz{font:inherit;color:color-mix(in srgb,var(--mut) 66%,var(--bg))}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:2px var(--s3)}
 /* Einkauf */
 .shop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--s6);align-items:start}
