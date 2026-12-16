@@ -9,6 +9,7 @@ Eine einfache Rezeptseite für eine Wohneinrichtung für Menschen mit Behinderun
 - **Rezepte filtern** nach IDDSI-Konsistenz (zum Beispiel Breikost), Ernährungsweise (vegetarisch, vegan, ohne Schweinefleisch), Kostform (leicht verdaulich, ohne Zuckerzusatz, energie- und eiweißreich), Allergenen, „ohne Käse“ und Nährwerten. Mehrere Filter lassen sich kombinieren. Es gibt keine Personenprofile, gefiltert wird nach Bedürfnissen.
 - **Rezepte anpassen:** Mengen ändern, Zutaten tauschen, die Nährwerte pro Portion rechnen mit. Neben den Nährwerten steht, welcher Anteil der Energie aus Eiweiß, Fett und Kohlenhydraten kommt.
 - **Einkaufsliste** aus den gewählten Rezepten, nach Abteilungen im Laden sortiert, mit eigenen Einträgen.
+- **Wochenplan:** Mahlzeiten für mehrere Wochen planen, mit Rezepten und Durchschnittsportionen für Brot, Obst und Getränke. Die Seite zeigt, wie die Woche im Schnitt zum gewählten Tagesbedarf passt (Energie, Eiweiß, Fett, Kohlenhydrate, zugesetzter Zucker, Getränke, Fisch, Fleisch, Hülsenfrüchte). Einzelne Tage dürfen abweichen. Eine Woche lässt sich auf die Einkaufsliste legen, drucken und als Tabelle oder Sicherung herunterladen.
 - **Alternativen:** Bei Zutaten wie Butter, Zucker, Eiern, Milch oder Faschiertem zeigt ein Knopf, was sich stattdessen nehmen lässt, mit Richtmenge, Hinweis zu Kennzeichnung und Nährwerten und Quelle. „Nehmen“ ersetzt die Zutat, „Zurück zu …“ macht den Tausch rückgängig.
 - **Mit Karten auswählen:** Die aktuelle Auswahl als Kartenstapel. Nach rechts wischen heißt „Mag ich“, nach links „Mag ich nicht“. Das geht auch mit großen Knöpfen oder den Pfeiltasten und auf Wunsch nur mit Bildern und Vorlesen. Die „Mag ich“-Liste lässt sich weiterleiten und drucken.
 - **Neues Rezept:** eigene Rezepte nach dem Schema der Rezeptkiste anlegen.
@@ -24,7 +25,7 @@ Die ausführliche Fassung steht auf der Seite im Reiter [Quellen](https://70b185
 - **Nährwerte:** ca.-Werte aus gerundeten Richtwerten nach USDA FoodData Central (gemeinfrei) und Packungsangaben.
 - **Filter und Grenzwerte:** IDDSI-Rahmenwerk, Leitfaden Ernährungstherapie (LEKuP 2019), EU-Verordnungen 1169/2011 und 1924/2006, DGE-Qualitätsstandard, Qualitätsstandard des Sozialministeriums und Österreichische Ernährungsempfehlungen.
 - **Genuss hat Platz:** Nichts ist verboten. Es zählt, dass das Angebot im Ganzen abwechslungsreich und ausgewogen ist.
-- **Daten bleiben am Gerät:** Keine Anmeldung, keine Personen. Filter, Anpassungen, eigene Rezepte, Einkaufsliste und „Mag ich“-Liste bleiben im Browser.
+- **Daten bleiben am Gerät:** Keine Anmeldung, keine Personen. Filter, Anpassungen, eigene Rezepte, Einkaufsliste, Wochenplan und „Mag ich“-Liste bleiben im Browser.
 
 Keine medizinische Beratung. Kostform und IDDSI-Stufe mit Logopädie und Ärztin oder Arzt abstimmen, Konsistenz vor dem Servieren prüfen.
 

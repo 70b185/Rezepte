@@ -258,6 +258,53 @@ textarea{min-height:120px;resize:vertical}
 .sect h2{font-size:23px}
 }
 #magprint{display:none}
+/* Wochenplan */
+.wpnav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-bottom:var(--s3)}
+.wpnav h3{font-size:20px;margin:0 var(--s1)}
+.wpset{display:flex;flex-wrap:wrap;gap:0 var(--s6);align-items:flex-start;margin-bottom:var(--s4)}.wpset .pgrow{margin:var(--s2) 0}
+.linkb{border:0;background:none;padding:0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--s2);margin-bottom:var(--s5)}
+.day{border:1.5px solid var(--line);border-radius:var(--R);background:var(--card);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
+.day.today{border-color:var(--car)}
+.day h3{font-size:19px}.day h3 .dd{font:600 14px var(--bf);color:var(--mut)}
+.day h3 small{display:block;font:600 13px var(--bf);color:var(--mut);margin-top:2px}
+.slot{border-top:1px dashed var(--line);padding-top:6px}
+.slot>span{display:block;font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.mi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px;align-items:start;font-size:14px;line-height:1.3;padding:3px 0;font-weight:600;hyphens:auto;overflow-wrap:break-word}
+.mi small{display:block;font-weight:500;color:var(--mut);font-size:12.5px}
+.mi button{border:0;background:none;color:var(--mut);cursor:pointer;width:32px;height:32px;margin:-6px -8px 0 0;border-radius:8px;font-size:14px}.mi button:hover{color:var(--no);background:var(--bg)}
+.add{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border:1.5px dashed var(--line2);border-radius:999px;background:transparent;color:var(--mut);font-size:13px;font-weight:700;margin-top:2px;cursor:pointer}.add:hover{border-color:var(--ink);color:var(--ink)}
+.kbar{height:8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin-top:auto}
+.kbar i{display:block;height:100%;background:var(--ok)}
+.sum{border:1.5px solid var(--line);border-radius:var(--R);background:var(--card);padding:var(--s4) var(--s5);display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}
+.sum h2{font-size:24px;margin-bottom:var(--s2)}
+.wrow{display:grid;grid-template-columns:120px minmax(0,1fr) 150px;gap:var(--s3);align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.wrow em{font-style:normal;font-size:14px;color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}
+.wbar{position:relative;height:14px;border-radius:99px;background:var(--bg);border:1px solid var(--line2)}
+.wbar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--car)}.wbar i.ok{background:var(--ok)}
+.wbar u{position:absolute;top:-4px;bottom:-4px;background:color-mix(in srgb,var(--ok) 25%,transparent);border-left:2px solid var(--ok);border-right:2px solid var(--ok);text-decoration:none}
+.tips{margin:0;padding:0;list-style:none;display:grid;gap:var(--s2)}
+.tips li{background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r);padding:var(--s2) var(--s3);font-size:15px}
+.tips b.ok{color:var(--ok)}.tips b.hi{color:var(--car)}
+.wpact{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin-top:var(--s4)}
+.wpact .stepper{display:inline-flex;align-items:center;gap:var(--s2)}
+.wpall .nw tr.cur>*{background:var(--car2)}.wpall .nw th .linkb{font-weight:700}
+.dsel{display:none}
+.wpd{width:min(680px,calc(100vw - 16px));max-height:min(88dvh,900px);border:1.5px solid var(--line2);border-radius:var(--R);background:var(--card);color:var(--ink);padding:0}
+.wpd::backdrop{background:rgb(30 20 15/.45)}
+.wpd[open]{display:flex;flex-direction:column}
+.wpdin{display:flex;flex-direction:column;min-height:0;overflow:auto}
+.wpdtop{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);padding:var(--s4) var(--s4) var(--s3);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:1}
+.wpdtop h2{font-size:22px}
+.wpdbody{padding:var(--s3) var(--s4) var(--s4)}
+.wpl{display:grid;gap:6px}
+.wpi{display:block;width:100%;text-align:left;padding:10px 12px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink);cursor:pointer;font-size:15px}.wpi:hover{border-color:var(--ink)}
+.wpi b{display:block;font-weight:700}.wpi small{color:var(--mut);font-size:13px}
+.wpg{font:600 18px var(--hf);margin:var(--s4) 0 var(--s2)}
+@media (max-width:1099px){.wk{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.sum{grid-template-columns:1fr}}
+@media (max-width:640px){.wk{grid-template-columns:1fr}.wk .day:not(.on){display:none}.dsel{display:flex;gap:6px;overflow-x:auto;margin-bottom:var(--s3);padding-bottom:2px}.dsel .pick{min-width:44px;justify-content:center;padding:0 10px;flex:none}.sum{grid-template-columns:1fr;padding:var(--s4)}.wrow{grid-template-columns:minmax(0,1fr) auto}.wrow .wbar{grid-column:1/-1;grid-row:2}.wpt{display:none}.wpnav h3{font-size:18px;flex:1 1 0}.wpset{gap:0}.wpd{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;border:0;margin:0}}
+@page quer{size:A4 landscape;margin:10mm}
+@media print{body.wpprint #v-wochenplan{page:quer}body.wpprint .wpnav .btn,body.wpprint .wpset,body.wpprint .dsel,body.wpprint .wpall,body.wpprint .wpact,body.wpprint .add,body.wpprint .mi button,body.wpprint .kbar{display:none!important}body.wpprint .wk{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4pt}body.wpprint .wk .day{display:flex!important;padding:4pt;gap:2pt;border-color:#999;background:#fff;border-radius:6pt}body.wpprint .slot{padding-top:2pt}body.wpprint .mi{font-size:8pt;padding:1pt 0;line-height:1.2}body.wpprint .wpnav{margin:0 0 4pt}body.wpprint .sect{margin:0 0 2pt}body.wpprint .sum{background:#fff;padding:8pt}body.wpprint .wrow{padding:3pt 0}body.wpprint .mi small,body.wpprint .slot>span{font-size:6.5pt;color:#333}body.wpprint .day h3{font-size:11pt}body.wpprint .sum{break-inside:avoid;grid-template-columns:1fr 1fr;border-color:#999;font-size:9pt}body.wpprint .tips li{font-size:9pt}body.wpprint .sect span{display:none}}
 @media print{body.pmag>*:not(#magprint){display:none!important}body.pmag #magprint{display:block;color:#000}#magprint h1{font-size:22pt;margin:0 0 4pt}#magprint p{margin:0 0 12pt;font-size:11pt}.mpl{display:grid;grid-template-columns:repeat(3,1fr);gap:10pt}.mpi{break-inside:avoid;border:1pt solid #999;border-radius:6pt;overflow:hidden;font-weight:700;font-size:12pt;line-height:1.25}.mpi svg{display:block;width:100%;height:auto}.mpi div{padding:4pt 6pt 6pt}.mpi small{display:block;font-weight:400;font-size:10pt}}
 @media print{.head,.side,.rgrid,.fbox,.foot,.btn,.toast,.shop>div:first-child,.stepper button{display:none!important}body{background:#fff;color:#000;font-size:12pt}.det{background:#fff;opacity:1}.det,.det p,.det li,.det h2,.det h3,.det .meta,.src,.have,.warn,.nut span,.it{color:#000!important}.det{border:0;padding:0;animation:none}.shop{display:block}.dcols{grid-template-columns:2fr 3fr}.ad,.nut div{break-inside:avoid}.it.done{display:none}}
 @media(prefers-reduced-motion:no-preference){.det{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
@@ -278,6 +325,7 @@ textarea{min-height:120px;resize:vertical}
     <nav class="tabs" id="tabs" aria-label="Bereiche">
       <a class="tab" href="#rezepte" data-v="rezepte">Rezepte</a>
       <a class="tab" href="#einkauf" data-v="einkauf">Einkaufsliste <span class="n" id="shopn" hidden></span></a>
+      <a class="tab" href="#wochenplan" data-v="wochenplan">Wochenplan</a>
       <a class="tab" href="#neues-rezept" data-v="neues-rezept">Neues Rezept</a>
       <a class="tab" href="#naehrwerte" data-v="naehrwerte">Nährwerte</a>
       <a class="tab" href="#inhaltsstoffe" data-v="inhaltsstoffe">Inhaltsstoffe</a>
@@ -320,6 +368,11 @@ textarea{min-height:120px;resize:vertical}
         <div id="shoplist"></div>
       </div>
     </div>
+  </section>
+
+  <section class="view" id="v-wochenplan" hidden>
+    <div class="sect"><h2>Wochenplan</h2><span>Mahlzeiten für die Woche zusammenstellen und sehen, wie die Woche im Schnitt aussieht. Einzelne Tage dürfen abweichen.</span></div>
+    <div id="wplan"></div>
   </section>
 
   <section class="view" id="v-neues-rezept" hidden>
@@ -403,23 +456,33 @@ textarea{min-height:120px;resize:vertical}
         <li><b>Ohne:</b> die 14 Hauptallergene nach EU-Verordnung 1169/2011 mit den in Österreich üblichen Buchstabencodes. Die Filterleiste zeigt zuerst nur die Allergene, die in den Rezepten vorkommen. Dazu kommen zwei Filter, die keine Allergene sind: „Laktose“ (Rezepte mit Milch, die nicht als laktosefrei eingetragen sind) und „Käse“.</li>
         <li><b>Ohne Käse:</b> ein Wunschfilter für alle, die Käse nicht mögen. Als Käse zählen Hart-, Schnitt-, Weich- und Schafkäse. Topfen, Sauerrahm, Frischkäse und Aufstriche zählen nicht. Rezepte, bei denen der Käse einfach wegbleiben kann, passen trotzdem.</li>
         <li><b>Eiweißreich, fettarm, zuckerarm:</b> nach der EU-Verordnung 1924/2006. Eiweißreich: mindestens 20 % der Energie aus Eiweiß. Fettarm: höchstens 3 g Fett pro 100 g, bei Suppen 1,5 g. Zuckerarm: höchstens 5 g Zucker pro 100 g, bei Suppen 2,5 g, natürlicher Zucker zählt mit. Gerechnet wird mit dem Rohgewicht der Zutaten.</li>
-        <li><b>Energiearm, energiereich:</b> nach dem Viertel-Ansatz der DGE: Frühstück, Hauptspeise und Abendessen je 25 % des Tagesbedarfs, eine Jause 12,5 %. Suppe, Beilage und Nachspeise rechnet die Rezeptkiste wie eine Jause (eigene Annahme). Als energiearm gilt, was mindestens 20 % unter diesem Richtwert liegt, als energiereich, was mindestens 20 % darüber liegt (eigene Festlegung). Ohne gewählten Energiebedarf wird mit 2.000 kcal am Tag gerechnet.</li>
-        <li><b>Portionsgröße Klein, Mittel, Groß:</b> Wer sich wenig bewegt, braucht weniger Energie, wer sich viel bewegt, mehr. Die Fachgesellschaften rechnen dafür mit dem Aktivitätswert PAL: etwa 1,2 bis 1,4 bei fast nur sitzender oder liegender Lebensweise, 1,6 bei sitzender Tätigkeit mit etwas Gehen und Stehen, 1,8 bis 2,4 bei gehender, stehender oder körperlich anstrengender Arbeit und viel Sport (<a href="https://www.gesundheit.gv.at/leben/ernaehrung/info/grundumsatz.html" target="_blank" rel="noopener">gesundheit.gv.at, Energiebedarf</a>). Die Standardportion der Rezepte ist die mittlere Portion. Die kleine Portion hat ein Fünftel weniger, die große ein Fünftel mehr, bei allen Zutaten und Nährwerten (eigene Festlegung). Das entspricht den Stufen 1.700, 2.100 und 2.500 kcal beim Energiebedarf. Die Größe ist eine Hilfe zum Abmessen und keine Vorschrift: Hunger, Gewichtsverlauf und ärztlicher Rat gehen vor. Filter und Rezeptkarten rechnen weiter mit der Standardportion.</li>
-        <li><b>Energiebedarf:</b> Stufen mit 1.400, 1.700, 2.100 und 2.500 kcal am Tag nach der niederösterreichischen Leitlinie für Gemeinschaftsverpflegung (Richtwerte für Menschen ab 65). Jüngere und sehr aktive Menschen brauchen oft mehr.</li>
+        <li><b>Energiearm, energiereich:</b> nach dem Viertel-Ansatz der DGE: Frühstück, Hauptspeise und Abendessen je 25 % des Tagesbedarfs, eine Jause 12,5 %. Suppe, Beilage und Nachspeise rechnet die Rezeptkiste wie eine Jause (eigene Annahme). Als energiearm gilt, was mindestens 20 % unter diesem Richtwert liegt, als energiereich, was mindestens 20 % darüber liegt (eigene Festlegung). Gerechnet wird mit 2.000 kcal am Tag.</li>
+        <li><b>Portionsgröße Klein, Mittel, Groß:</b> Wer sich wenig bewegt, braucht weniger Energie, wer sich viel bewegt, mehr. Die Fachgesellschaften rechnen dafür mit dem Aktivitätswert PAL: etwa 1,2 bis 1,4 bei fast nur sitzender oder liegender Lebensweise, 1,6 bei sitzender Tätigkeit mit etwas Gehen und Stehen, 1,8 bis 2,4 bei gehender, stehender oder körperlich anstrengender Arbeit und viel Sport (<a href="https://www.gesundheit.gv.at/leben/ernaehrung/info/grundumsatz.html" target="_blank" rel="noopener">gesundheit.gv.at, Energiebedarf</a>). Die Standardportion der Rezepte ist die mittlere Portion. Die kleine Portion hat ein Fünftel weniger, die große ein Fünftel mehr, bei allen Zutaten und Nährwerten (eigene Festlegung). Das entspricht den Stufen 1.700, 2.100 und 2.500 kcal beim Tagesbedarf im Wochenplan. Die Größe ist eine Hilfe zum Abmessen und keine Vorschrift: Hunger, Gewichtsverlauf und ärztlicher Rat gehen vor. Filter und Rezeptkarten rechnen weiter mit der Standardportion.</li>
         <li><b>Hinweise „Geht auch mit Vollkorn“ und „Sparsam salzen“:</b> Die Österreichischen Ernährungsempfehlungen raten, bei Getreide Vollkorn zu bevorzugen und mit Salz sparsam umzugehen (höchstens 6 g am Tag). Die Rezeptkiste zeigt die Hinweise bei Rezepten mit hellen Nudeln, Reis oder Brot und bei Rezepten mit salzigen Zutaten. Es sind Anregungen, keine Vorschriften.</li>
+      </ul>
+      <h3 class="sub">Wochenplan</h3>
+      <p>Im Wochenplan lassen sich für jeden Tag Frühstück, zwei Jausen, Mittag- und Abendessen eintragen, dazu Brot, Obst und Getränke als Durchschnittsportionen. Bewertet wird der Schnitt der geplanten Tage, nicht der einzelne Tag. Ein Tag mit Kaiserschmarrn und Kakao ist also kein Problem, wenn die Woche insgesamt passt. Die Hinweise unter „Was auffällt“ sind Anregungen und keine Verbote.</p>
+      <ul>
+        <li><b>Tagesbedarf:</b> Stufen mit 1.400, 1.700, 2.100 und 2.500 kcal am Tag nach der niederösterreichischen Leitlinie für Gemeinschaftsverpflegung (Richtwerte für Menschen ab 65). Jüngere und sehr aktive Menschen brauchen oft mehr. Ohne eigene Wahl passt die Stufe zur Portionsgröße: Klein 1.700, Mittel 2.100, Groß 2.500 kcal. Als passend gilt der Bereich von 10 % unter bis 10 % über dem Bedarf (eigene Festlegung).</li>
+        <li><b>Eiweiß, Fett, Kohlenhydrate:</b> Der grüne Bereich folgt den Referenzwerten von DGE und ÖGE: Fett höchstens 30 bis 35 % der Energie, Kohlenhydrate rund 45 bis 60 %, Eiweiß 15 bis 20 %, für ältere Menschen eher am oberen Rand. Mehr Eiweiß ist kein Fehler.</li>
+        <li><b>Zugesetzter Zucker:</b> Die Weltgesundheitsorganisation WHO empfiehlt, weniger als 10 % der Energie aus freiem Zucker zu essen. Dazu zählt Zucker, der beim Kochen oder in Produkten zugesetzt wird, sowie Zucker in Honig, Sirup und Fruchtsäften. Die Rezeptkiste rechnet dafür den Zucker aus gezuckerten Zutaten wie Zucker, Honig, Marmelade oder Schokolade zusammen. Zucker aus Obst und Milch zählt nicht dazu, steht aber als „Zucker gesamt“ darunter.</li>
+        <li><b>Getränke, Fisch, Fleisch, Hülsenfrüchte:</b> nach den Österreichischen Ernährungsempfehlungen 2024: mindestens 1,5 Liter am Tag trinken, am besten Wasser oder ungesüßten Tee; pro Woche etwa eine Portion Fisch, eine Portion Fleisch oder Wurst (eine weitere Portion Fisch oder Fleisch ist möglich) und mindestens dreimal Hülsenfrüchte. Gezählt wird jeder Eintrag mit Fisch, mit Fleisch oder Wurst und mit einer nennenswerten Menge Linsen, Bohnen, Kichererbsen oder Tofu.</li>
+        <li><b>Brot, Obst und Getränke:</b> Durchschnittsportionen mit gerundeten Richtwerten nach USDA FoodData Central und Packungsangaben. Der „Belegte Vollkorntoast“ ist die übliche Jause in der Einrichtung: eine Scheibe Vollkorntoast, Butter oder Frischkäse, eine Scheibe Käse, zwei Scheiben Wurst oder Schinken und etwas Liptauer. Diese Portionen ändern sich nicht mit der Portionsgröße.</li>
+        <li><b>Herunterladen:</b> Die Tabellen (CSV, mit Strichpunkt getrennt) lassen sich mit Excel oder LibreOffice öffnen, um Wochen zu vergleichen oder aufzuheben. Die Sicherung ist eine Datei, mit der sich der Wochenplan auf einem anderen Gerät oder in einem anderen Browser wieder laden lässt.</li>
       </ul>
       <h3 class="sub">Alternativen zu Zutaten</h3>
       <p>Der Knopf „Alternativen“ im Rezept und in der Einkaufsliste zeigt, was sich statt einer Zutat nehmen lässt, etwa Öl statt Butter oder Linsen statt Faschiertem. Bei jeder Alternative stehen eine Richtmenge, was sich an Kennzeichnung und Nährwerten ändert, und die Quelle. Die Angaben stützen sich auf die Verbraucherzentrale, die AGES, gesundheit.gv.at, die Landwirtschaftskammer Salzburg und die Bayerische Landesanstalt für Weinbau und Gartenbau. Wo es keine Quelle gibt, steht „Küchenpraxis, eigene Einschätzung“. Nach einem Tausch rechnen Nährwerte und Einkaufsliste mit. Die Kennzeichnungen des Rezepts (zum Beispiel vegan oder die Allergene) und der Text der Zubereitung ändern sich dabei nicht von selbst, bitte selbst mitdenken.</p>
       <h3 class="sub">Inhaltsstoffe und Ernährungstipps</h3>
       <p>Die Reiter <a href="#inhaltsstoffe">Inhaltsstoffe</a> und <a href="#ernaehrung">Ernährungstipps</a> nennen ihre Quellen jeweils am Ende der Seite: die EU-Liste der Lebensmittelzusatzstoffe, die Österreichischen Ernährungsempfehlungen, den gesunden Teller und die Referenzwerte von DGE und ÖGE. Die Texte sind eigene Zusammenfassungen der Rezeptkiste (CC0).</p>
       <h3 class="sub">Was gespeichert wird</h3>
-      <p>Die Rezeptkiste kennt keine Personen und braucht keine Anmeldung. Filter, Anpassungen, getauschte Zutaten, eigene Rezepte, die Einkaufsliste und die „Mag ich“-Liste bleiben im Browser dieses Geräts. Nichts davon wird an einen Server geschickt. Nur wer „Weiterleiten“ wählt, erzeugt einen Link, in dem die „Mag ich“-Liste steht.</p>
+      <p>Die Rezeptkiste kennt keine Personen und braucht keine Anmeldung. Filter, Anpassungen, getauschte Zutaten, eigene Rezepte, die Einkaufsliste, der Wochenplan und die „Mag ich“-Liste bleiben im Browser dieses Geräts. Nichts davon wird an einen Server geschickt. Nur wer „Weiterleiten“ wählt, erzeugt einen Link, in dem die „Mag ich“-Liste steht.</p>
       <h3 class="sub">Weiterführend</h3>
       <ul>
         <li><a href="https://iddsi.org/framework" target="_blank" rel="noopener">IDDSI-Rahmenwerk</a> mit Testmethoden (Gabeldrucktest, Löffelkipptest), auch auf Deutsch</li>
         <li><a href="https://webarchiv.it.ls.tum.de/kem.wzw.tum.de/fileadmin/pdf/Hauner_H_2019_Leitfaden_Ernaehrungstherapie_in_Klinik_und_Praxis_LEKuP.pdf" target="_blank" rel="noopener">Leitfaden Ernährungstherapie in Klinik und Praxis (LEKuP)</a>, Hauner und andere, 2019</li>
         <li><a href="https://www.ages.at/mensch/ernaehrung-lebensmittel/ernaehrungsempfehlungen/oesterreichische-ernaehrungsempfehlungen" target="_blank" rel="noopener">Österreichische Ernährungsempfehlungen</a>, AGES, ÖGE und Nationale Ernährungskommission, 2024</li>
         <li><a href="https://www.sozialministerium.gv.at/dam/jcr:4f9ff5dc-a44c-4dee-b8d9-a22e6cd3c300/AKTUALISIERT_QS_f%C3%BCr_die_Ern%C3%A4hrung_in_Wohn-_und_Pflegeeinrichtungen_f%C3%BCr_Seniorinnen_und_Senioren.pdf" target="_blank" rel="noopener">Qualitätsstandard für die Ernährung in Wohn- und Pflegeeinrichtungen für Seniorinnen und Senioren</a>, Sozialministerium (BMSGPK), 2022. Zu finden auch auf der Seite <a href="https://www.sozialministerium.gv.at/Themen/Gesundheit/Ern%C3%A4hrung/Gemeinschaftsverpflegung.html" target="_blank" rel="noopener">Gemeinschaftsverpflegung</a> des Ministeriums.</li>
+        <li><a href="https://www.who.int/publications/i/item/9789241549028" target="_blank" rel="noopener">Guideline: Sugars intake for adults and children</a>, WHO, 2015 (Englisch)</li>
         <li><a href="https://www.dge.de/fileadmin/dok/gemeinschaftsgastronomie/dge-qualitaetsstandards/2023/231005-DGE-QST-Senioren.pdf" target="_blank" rel="noopener">DGE-Qualitätsstandard für die Verpflegung mit „Essen auf Rädern“ und in Senioreneinrichtungen</a>, 2023</li>
         <li><a href="https://www.noetutgut.at/fileadmin/user_upload/noetutgutmedia/Downloads/Vitalkueche/Gemeinschaftsverpflegung_Leitlinie_Senioren_2023.pdf" target="_blank" rel="noopener">Leitlinie Gemeinschaftsverpflegung Niederösterreich, Teil 5: Senioreneinrichtungen</a>, „Tut gut!“, 2022</li>
         <li><a href="https://gesetze.legal/eu/vo_eg_2006_1924/anhang" target="_blank" rel="noopener">EU-Verordnung 1924/2006, Anhang</a>: was „fettarm“, „zuckerarm“ und „hoher Proteingehalt“ bedeuten</li>
@@ -455,6 +518,7 @@ textarea{min-height:120px;resize:vertical}
   <div class="sr" id="swlive" aria-live="polite"></div>
 </div>
 </dialog>
+<dialog class="wpd" id="wpd" aria-labelledby="wpdh"><div class="wpdin" id="wpdin"></div></dialog>
 <div class="toast" id="toast" hidden></div>
 <div id="magprint"></div>
 
@@ -505,19 +569,18 @@ async function daten(){
 }
 const UNIT={g:1,ml:1,kg:1000,l:1000,EL:10,TL:4,Prise:0,Dose:400,Pkg:10};
 /* Grenzen nach EU-Verordnung 1924/2006 (Anhang), bezogen auf das Rohgewicht der Zutaten; für Suppen gelten die halben Werte für Flüssiges.
-   Energie nach dem Viertel-Ansatz der DGE: Hauptmahlzeit 25 %, Zwischenmahlzeit 12,5 % des Tagesbedarfs; ohne gewählten Bedarf 2.000 kcal. */
-const REF=2000,liq=r=>r.k==='Suppe'?.5:1,per=(v,n)=>n.w>0?v/n.w*100:0,target=r=>(+S.f.need||REF)*(SHARE[r.k]||.25);
+   Energie nach dem Viertel-Ansatz der DGE: Hauptmahlzeit 25 %, Zwischenmahlzeit 12,5 % des Tagesbedarfs von 2.000 kcal. */
+const REF=2000,liq=r=>r.k==='Suppe'?.5:1,per=(v,n)=>n.w>0?v/n.w*100:0,target=r=>REF*(SHARE[r.k]||.25);
 const NF={eiweiss:['Eiweißreich','mindestens 20 % der Energie aus Eiweiß',n=>n.k>0&&n.p*4/n.k>=.2],fettarm:['Fettarm','höchstens 3 g Fett pro 100 g (Suppen 1,5 g)',(n,r)=>per(n.f,n)<=3*liq(r)],zuckerarm:['Zuckerarm','höchstens 5 g Zucker pro 100 g (Suppen 2,5 g)',(n,r)=>per(n.z,n)<=5*liq(r)],leicht:['Energiearm','mindestens 20 % unter dem Richtwert für diese Mahlzeit',(n,r)=>n.k<=.8*target(r)],kraeftig:['Energiereich','mindestens 20 % über dem Richtwert für diese Mahlzeit',(n,r)=>n.k>=1.2*target(r)]};
-const NEED={0:'kein Wert',1400:'1.400 kcal (kleiner Bedarf, kaum Bewegung)',1700:'1.700 kcal (wenig Bewegung)',2100:'2.100 kcal (mittel)',2500:'2.500 kcal (viel Bewegung)'};
 const SHARE={'Frühstück':.25,'Abendessen':.25,'Hauptgericht':.25,'Suppe':.125,'Nachspeise':.125,'Jause':.125,'Beilage':.125,'Nachtisch':.125};
 /* Portionsgröße nach Bewegung: Faktor auf Mengen und Nährwerte. Mittel = Standardportion (PAL 1,6, 2.100 kcal); Klein und Groß entsprechen den Stufen 1.700 und 2.500 kcal */
 const PGR={k:[.8,'Klein','wenig Bewegung, viel Sitzen oder Liegen','kleine'],m:[1,'Mittel','etwas Bewegung im Alltag','mittlere'],g:[1.2,'Groß','viel Bewegung, körperliche Arbeit oder Sport','große']};
 const pgf=()=>PGR[S.pg][0],pgHtml=()=>`<div class="pgrow" role="group" aria-label="Portionsgröße"><span>Portionsgröße</span>${Object.entries(PGR).map(([k,v])=>`<button class="pick" type="button" data-pg="${k}" aria-pressed="${S.pg===k}">${v[1]}</button>`).join('')}<small>${PGR[S.pg][1]}: ${PGR[S.pg][2]}${S.pg==='m'?'':', '+(pgf()<1?'ein Fünftel weniger':'ein Fünftel mehr')+' als die Standardportion'}</small></div>`;
-const S={pg:(v=>'kmg'.includes(v)&&v.length===1?v:'m')(load('rk-groesse','m')),f:load('rk-filter',{lv:[],d:[],a:[],n:[],need:0}),own:load('rk-eigene',[]),shop:load('rk-einkauf',[{id:'moehrensuppe',p:3},{id:'lachs',p:3}]),got:load('rk-hab',[]),have:(v=>Array.isArray(v)?v.filter(x=>typeof x==='string'):[])(load('rk-da',[])),extra:load('rk-extra',[]),swap:load('rk-tausch',{}),cats:[],sel:null,showall:false,adj:load('rk-anpass',{}),edit:false,alla:false,mag:load('rk-mag',[]),onlymag:false,deck:[]};
+const S={pg:(v=>'kmg'.includes(v)&&v.length===1?v:'m')(load('rk-groesse','m')),f:load('rk-filter',{lv:[],d:[],a:[],n:[]}),own:load('rk-eigene',[]),shop:load('rk-einkauf',[{id:'moehrensuppe',p:3},{id:'lachs',p:3}]),got:load('rk-hab',[]),have:(v=>Array.isArray(v)?v.filter(x=>typeof x==='string'):[])(load('rk-da',[])),extra:load('rk-extra',[]),swap:load('rk-tausch',{}),cats:[],sel:null,showall:false,adj:load('rk-anpass',{}),edit:false,alla:false,mag:load('rk-mag',[]),onlymag:false,deck:[]};
 /* Tausch aus der ersten Fassung (Zutat -> Nummer, für alle geplanten Rezepte) auf „je Rezept“ umstellen */
 if(Object.values(S.swap).some(v=>typeof v!=='object')){const o=S.swap;S.swap={};for(const x of S.shop)S.swap[x.id]={...o}}
 /* gespeicherte Filter aus älteren Versionen bereinigen */
-{const f=S.f,arr=(v,ok)=>(Array.isArray(v)?v:[]).filter(ok);f.lv=arr(f.lv,l=>IDD[l]);f.d=arr(f.d,k=>DK[k]);f.a=arr(f.a,k=>ALL[k]);f.n=arr(f.n,k=>NF[k]);if(!NEED[f.need])f.need=0}
+{const f=S.f,arr=(v,ok)=>(Array.isArray(v)?v:[]).filter(ok);f.lv=arr(f.lv,l=>IDD[l]);f.d=arr(f.d,k=>DK[k]);f.a=arr(f.a,k=>ALL[k]);f.n=arr(f.n,k=>NF[k]);delete f.need}
 /* Getauschte Zutaten (Knopf „Alternativen“ im Rezept und in der Einkaufsliste) werden je Rezept gemerkt: S.swap[Kennung][Zutat] = Nummer der Alternative. Beim Anpassen zeigt das Rezept die Originalzutaten (eff(r,true)). */
 const swp=(r,z,raw)=>{const w=S.swap[r.id];if(raw||!window.ALT||!w)return{z};const n=z.map(x=>ALT.tausch(x,w));return{z:n,sw:n.some(x=>x[4])}};
 const eff=(r,raw)=>{const a=S.adj[r.id];if(!a)return{...r,...swp(r,r.z,raw===true),_b:r.z.length};const z=r.z.map((x,i)=>a.q&&a.q[i]!=null?[a.q[i],...x.slice(1)]:x).concat(a.add||[]);return{...r,...swp(r,z,raw===true),_b:r.z.length,adj:true}};
@@ -544,7 +607,7 @@ const syn=s=>{const n=norm(s);let x=n;for(const[a,b]of SYN)if(n.includes(a))x+='
 const hit=(t,h)=>t.includes(h)||(h.length>4&&h.endsWith('n')&&t.includes(h.slice(0,-1)));
 /* Vorrat (z. B. Nudeln, Reis) zählt mit, wenn man ihn ausdrücklich einträgt; sonst gilt er als daheim */
 const matches=(r,have)=>{const got=r.z.filter(z=>have.some(h=>hit(syn(z[2]),h)));return{got,miss:r.z.filter(z=>z[3]!==V&&!got.includes(z))}};
-const toast=t=>{const e=$('#toast');const w=$('#sw').open?$('#sw'):document.body;if(e.parentNode!==w)w.append(e);e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,1800)};
+const toast=t=>{const e=$('#toast');const w=$('#sw').open?$('#sw'):$('#wpd').open?$('#wpd'):document.body;if(e.parentNode!==w)w.append(e);e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,1800)};
 const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Kopiert')}catch{toast('Kopieren ging nicht, bitte Text markieren')}};
 
 function fbar(){
@@ -554,9 +617,9 @@ function fbar(){
   <div class="frow"><span>Ernährungsweise</span>${Object.entries(WAY).map(([k,v])=>ch('d',k,v[0])).join('')}</div>
   <div class="frow"><span>Kostform</span>${Object.entries(KOST).map(([k,v])=>ch('d',k,v[0],` title="${esc(v[1])}"`)).join('')}</div>
   <div class="frow"><span>Ohne</span>${al.map(k=>ch('a',k,ALL[k][0]+(ALL[k][1]?` <small>${ALL[k][1]}</small>`:''))).join('')}${rest||S.alla?`<button class="pick reset" data-alla aria-expanded="${S.alla}">${S.alla?'Weniger zeigen':'Alle 14 Allergene'}</button>`:''}</div>
-  <div class="frow"><span>Nährwerte</span>${Object.entries(NF).map(([k,v])=>ch('n',k,v[0],` title="${esc(v[1])}"`)).join('')}</div>
-  <div class="frow"><span>Energiebedarf</span>${Object.entries(NEED).map(([k,v])=>`<button class="pick" data-need="${k}" aria-pressed="${S.f.need==k}">${k==0?'Standardportion':v.split(' (')[0]+' am Tag'}</button>`).join('')}${anyF()?'<button class="pick reset" data-reset>Alle Filter aus</button>':''}</div>`;
-  const fc=f.lv.length+f.d.length+f.a.length+f.n.length+(+f.need?1:0),fn=$('#fn');fn.hidden=!fc;fn.textContent=fc+' aktiv';
+  <div class="frow"><span>Nährwerte</span>${Object.entries(NF).map(([k,v])=>ch('n',k,v[0],` title="${esc(v[1])}"`)).join('')}${anyF()?'<button class="pick reset" data-reset>Alle Filter aus</button>':''}</div>
+`;
+  const fc=f.lv.length+f.d.length+f.a.length+f.n.length,fn=$('#fn');fn.hidden=!fc;fn.textContent=fc+' aktiv';
 }
 /* ---- Vorschaubilder: Tuschelinie + Aquarellfläche, alles Inline-SVG, keine Bilddateien ---- */
 const INK='#3b2f2a',n1=v=>Math.round(v*10)/10;
@@ -1232,9 +1295,9 @@ function haveList(){const n=S.have.length;$('#havel').hidden=!n;$('#havel').inne
 function haveAdd(){const neu=$('#have').value.split(/[,;\n]/).map(s=>s.replace(/\s+/g,' ').trim()).filter(Boolean);if(!neu.length){$('#have').focus();toast('Bitte zuerst eine Zutat eintippen');return}let k=0;for(const h of neu)if(!S.have.some(x=>norm(x).trim()===norm(h).trim())){S.have.push(h);k++}save('rk-da',S.have);$('#have').value='';haveList();cards();toast(k?(k>1?k+' Zutaten hinzugefügt':'Hinzugefügt'):'Steht schon da');$('#have').focus()}
 function detail(go){
   const r=S.sel&&(S.edit?(x=>x&&eff(x,true))([...R,...S.own].find(x=>x.id===S.sel)):byId(S.sel));if(!r){$('#detail').innerHTML='';return}
-  const p=S.portions||3,g=pgf(),f=p/3*g,n0=nut(r),n={...n0,k:n0.k*g,p:n0.p*g,f:n0.f*g,c:n0.c*g,z:n0.z*g,w:n0.w*g},ant=anteil(n0)||{},lvs=S.f.lv.length?[...S.f.lv].sort((a,b)=>b-a):levels(r),need=+S.f.need,tg=target(r),fac=need?Math.round(tg/n.k*10)/10:0,tags=[...r.d.filter(d=>DTAG[d]).map(d=>DTAG[d]),...(r.d.includes('laktosefrei')||r.a.includes('milch')?[]:['Laktosefrei']),...(r.a.includes('gluten')?[]:['Glutenfrei']),...(added(r)?[]:['Ohne Zuckerzusatz'])];
+  const p=S.portions||3,g=pgf(),f=p/3*g,n0=nut(r),n={...n0,k:n0.k*g,p:n0.p*g,f:n0.f*g,c:n0.c*g,z:n0.z*g,w:n0.w*g},ant=anteil(n0)||{},lvs=S.f.lv.length?[...S.f.lv].sort((a,b)=>b-a):levels(r),tags=[...r.d.filter(d=>DTAG[d]).map(d=>DTAG[d]),...(r.d.includes('laktosefrei')||r.a.includes('milch')?[]:['Laktosefrei']),...(r.a.includes('gluten')?[]:['Glutenfrei']),...(added(r)?[]:['Ohne Zuckerzusatz'])];
   $('#detail').innerHTML=`<article class="det"><div class="dhead"><div class="dpic">${pic(r,1)}</div><div><div class="lv" style="display:flex;gap:4px;margin-bottom:8px">${dots(r)}</div><h2>${esc(r.t)}</h2><div class="meta" style="color:var(--mut);margin-top:6px">${esc(kl(r.k))} · ${r.min} Minuten</div></div>
-  <div class="dact"><span class="stepper"><button class="btn small" data-pp="-1" aria-label="Weniger Portionen">−</button><b>${p} Portionen</b><button class="btn small" data-pp="1" aria-label="Mehr Portionen">+</button></span><button class="btn small main" data-add="${esc(r.id)}">Auf die Einkaufsliste</button><button class="btn small" data-print>Drucken</button><button class="btn small" data-close>Schließen</button></div></div>
+  <div class="dact"><span class="stepper"><button class="btn small" data-pp="-1" aria-label="Weniger Portionen">−</button><b>${p} Portionen</b><button class="btn small" data-pp="1" aria-label="Mehr Portionen">+</button></span><button class="btn small main" data-add="${esc(r.id)}">Auf die Einkaufsliste</button><button class="btn small" data-wplan="${esc(r.id)}">In den Wochenplan</button><button class="btn small" data-print>Drucken</button><button class="btn small" data-close>Schließen</button></div></div>
   ${pgHtml()}
   <div class="tags">${tags.map(d=>`<span class="tag">${esc(d)}</span>`).join('')}${r.a.map(a=>`<span class="tag a">enthält ${esc(aname(a))}</span>`).join('')}${cheesy(r)&&kopt(r)?'<span class="tag">Käse kann wegbleiben</span>':''}</div>
   <div class="dcols"><div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 class="sub" style="margin:0">Zutaten</h3><span style="display:flex;gap:6px">${r.adj||r.sw?'<button class="btn small" data-adjreset>Original</button>':''}<button class="btn small" data-edit aria-pressed="${S.edit}">${S.edit?'Fertig':'Anpassen'}</button></span></div>
@@ -1243,7 +1306,7 @@ function detail(go){
   :`<ul class="zt">${r.z.filter(z=>z[0]||z[1]==='Prise').map((z,i)=>{const b=window.ALT?ALT.html({n:z[2],u:z[1],q:z[0]*f,o:z[4],ou:z[6],oq:z[5]*f,oi:z[7]},'altr'+i,'rezept',true):'';return `<li${b?' class="za"':''}><span class="q">${esc(fmt(z[0]*f,z[1]))}</span><span>${esc(z[2])}${z[4]?` <span class="have">(${z[4]===z[2]?'weniger als im Rezept':'statt '+esc(z[4])})</span>`:''}</span>${b}</li>`}).join('')}</ul>${r.sw?'<p class="warn">Zutaten getauscht. Die Nährwerte rechnen mit. Kennzeichnungen wie „enthält Milch“ und der Text der Zubereitung gelten weiter für das Original.</p>':''}`}</div>
   <div><h3 class="sub" style="margin-top:0">Zubereitung</h3><ol>${r.s.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${r.note?`<p class="warn">${esc(r.note)}</p>`:''}${tipps(r).map(t=>`<p class="tipp">${t}</p>`).join('')}</div></div>
   <div class="nut"><div><b>${kc(n.k)} kcal</b><span>Energie</span></div><div><b>${gr(n.p)} g${pz(ant.p)}</b><span>Eiweiß</span></div><div><b>${gr(n.f)} g${pz(ant.f)}</b><span>Fett</span></div><div><b>${gr(n.c)} g${pz(ant.c)}</b><span>Kohlenhydrate</span></div><div><b>${gr(n.z)} g${pz(ant.z)}</b><span>davon Zucker</span></div></div>
-  <p class="have" style="margin:8px 0 0">${g===1?'Pro Standardportion (ein Drittel des Rezepts':'Pro '+PGR[S.pg][3]+' Portion ('+(g<1?'ein Fünftel weniger':'ein Fünftel mehr')+' als die Standardportion'}, etwa ${kc(n.w)} g), ca.-Werte.${ant.p!=null?' Die Prozente zeigen, wie viel der Energie aus dem Nährstoff kommt. Zucker ist bei den Kohlenhydraten schon mitgezählt.':''}${n.miss.length?' Ohne: '+esc(n.miss.join(', '))+'.':''}${need?` Bei ${esc(NEED[need].split(' (')[0])} am Tag sind für ${esc(kl(r.k))} etwa ${Math.round(tg/10)*10} kcal sinnvoll, also <b>etwa ${String(fac).replace('.',',')} ${g===1?'Standardportionen':PGR[S.pg][3]+' Portionen'}</b> pro Person.`:''}</p>
+  <p class="have" style="margin:8px 0 0">${g===1?'Pro Standardportion (ein Drittel des Rezepts':'Pro '+PGR[S.pg][3]+' Portion ('+(g<1?'ein Fünftel weniger':'ein Fünftel mehr')+' als die Standardportion'}, etwa ${kc(n.w)} g), ca.-Werte.${ant.p!=null?' Die Prozente zeigen, wie viel der Energie aus dem Nährstoff kommt. Zucker ist bei den Kohlenhydraten schon mitgezählt.':''}${n.miss.length?' Ohne: '+esc(n.miss.join(', '))+'.':''}</p>
   <h3 class="sub">${S.f.lv.length?'So geht es in den gewählten Konsistenzen':'Konsistenzstufen'}</h3><div class="adapt">${lvs.map(st=>{const lv=lvFor(r,st);return `<div class="ad">${dot(st)}<div><b>${esc(IDD[st][0])}</b>${lv!=null&&lv!==st?` · zubereitet als ${lvn(lv)} ${esc(IDD[lv][0])}`:''}<p>${lv==null?'<span style="color:var(--no)">In dieser Konsistenz nicht möglich.</span>':esc(r.l[lv])}</p></div></div>`}).join('')}</div>
   <p class="warn">Konsistenz vor dem Servieren mit Gabeldruck- und Löffelkipptest prüfen.</p>
   <p class="src">Quelle: ${esc(r.q||SRC)}${r.u&&/^https:\/\//.test(r.u)?` · <a href="${esc(r.u)}" target="_blank" rel="noopener">Zur Vorlage</a>`:''}</p></article>`;
@@ -1276,9 +1339,9 @@ function readForm(){
   return{id:'eigen-'+Date.now(),t:$('#f-t').value.trim(),k:$('#f-k').value,min:Number($('#f-min').value)||30,z,s:$('#f-s').value.split('\n').map(s=>s.trim()).filter(Boolean),d:[...document.querySelectorAll('[data-fd]:checked')].map(c=>c.dataset.fd),a:[...document.querySelectorAll('[data-fa]:checked')].map(c=>c.dataset.fa),l,q:$('#f-q').value.trim()};
 }
 function route(){
-  const v=(location.hash||'#rezepte').slice(1),ok=['rezepte','klienten','einkauf','neues-rezept','naehrwerte','inhaltsstoffe','ernaehrung','quellen'].includes(v)?v:'rezepte';
+  const v=(location.hash||'#rezepte').slice(1),ok=['rezepte','klienten','einkauf','wochenplan','neues-rezept','naehrwerte','inhaltsstoffe','ernaehrung','quellen'].includes(v)?v:'rezepte';
   document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+ok);
-  $('#fbar').hidden=ok!=='rezepte';if(ok==='naehrwerte')nwl();if(window.wissen)wissen(ok);
+  $('#fbar').hidden=ok!=='rezepte';if(ok==='naehrwerte')nwl();if(ok==='wochenplan')wplan();if(window.wissen)wissen(ok);
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',t.dataset.v===ok));
 }
 const NWNAME={'paprika, g':'Paprika, grün oder gelb','ei':'Ei'};
@@ -1403,13 +1466,170 @@ function swDrag(c){
 $('#sw').addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||SW.i>=SW.ids.length)return;
   if(e.key==='ArrowRight'){e.preventDefault();swVote(1)}else if(e.key==='ArrowLeft'){e.preventDefault();swVote(-1)}else if(e.key==='Backspace'){e.preventDefault();swUndo()}});
 $('#sw').addEventListener('close',()=>{swHush();cards();const b=$('#swgo');if(!S.sel&&!b.disabled)b.focus()});
+/* ---- Wochenplan: Rezepte, Brot, Obst und Getränke für sieben Tage. Gewertet wird der Schnitt der geplanten Tage, einzelne Tage dürfen abweichen. ---- */
+const BED=[1400,1700,2100,2500],BEDPG={k:1700,m:2100,g:2500};
+const SLOT=[['Frühstück',['Frühstück']],['Jause am Vormittag',['Jause','Nachspeise']],['Mittagessen',['Suppe','Hauptgericht','Beilage','Nachspeise']],['Jause am Nachmittag',['Jause','Nachspeise']],['Abendessen',['Abendessen','Suppe','Beilage']]];
+const TAGE=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+/* Brot, Obst und Getränke als Durchschnittsportion. Richtwerte gerundet nach USDA FoodData Central und Packungsangaben.
+   [Schlüssel, Name, Gruppe, Portion, ml, kcal, Eiweiß, Fett, Kohlenhydrate, Zucker, zugesetzter Zucker, Art]
+   Zugesetzter Zucker zählt wie bei der WHO auch den Zucker aus Säften mit. */
+const XB='Brot und Gebäck',XO='Obst',XD='Getränke';
+const EXTRA=[
+['jausenbrot','Belegter Vollkorntoast',XB,'1 Scheibe Vollkorntoast, Butter oder Frischkäse, 1 Scheibe Käse, 2 Scheiben Wurst oder Schinken, etwas Liptauer',0,250,14,16,13,2,0,'fleisch'],
+['butterbrot','Butterbrot',XB,'1 Scheibe Mischbrot mit Butter',0,150,4,5,22,1,0],
+['marmeladebrot','Marmeladebrot',XB,'1 Scheibe Mischbrot, Butter, Marmelade',0,200,4,5,34,11,10],
+['aufstrichbrot','Aufstrichbrot',XB,'1 Scheibe Vollkornbrot mit Topfenaufstrich',0,150,8,3,21,2,0],
+['kaesebrot','Käsebrot',XB,'1 Scheibe Mischbrot, Butter, 30 g Käse',0,250,12,14,22,1,0],
+['schinkenbrot','Schinkenbrot',XB,'1 Scheibe Mischbrot, Butter, 30 g Schinken',0,180,10,6,22,1,0,'fleisch'],
+['sandwich','Schinken-Käse-Sandwich',XB,'2 Scheiben Toastbrot, Butter, Schinken, Käse',0,300,17,13,27,3,0,'fleisch'],
+['semmel','Semmel mit Butter',XB,'1 Semmel mit Butter',0,170,5,5,27,1,0],
+['obst','Obst, eine Schüssel',XO,'etwa 200 g gemischtes Obst',0,110,1,0,26,21,0],
+['apfel','Apfel oder Birne',XO,'1 Stück, etwa 150 g',0,80,0,0,20,15,0],
+['banane','Banane',XO,'1 Stück',0,105,1,0,27,14,0],
+['wasser','Wasser oder Mineralwasser',XD,'1 großes Glas, 250 ml',250,0,0,0,0,0,0],
+['tee','Tee ohne Zucker',XD,'1 Häferl, 250 ml',250,2,0,0,0,0,0],
+['teez','Tee mit Zucker',XD,'1 Häferl, 250 ml, 2 TL Zucker',250,34,0,0,8,8,8],
+['kaffee','Kaffee schwarz',XD,'1 Tasse, 150 ml',150,2,0,0,0,0,0],
+['melange','Kaffee mit Milch',XD,'1 Häferl, 200 ml, davon 50 ml Milch',200,33,2,2,3,3,0],
+['melangez','Kaffee mit Milch und Zucker',XD,'1 Häferl, 200 ml, 1 TL Zucker',200,49,2,2,7,7,4],
+['milch','Milch',XD,'1 Glas, 250 ml',250,160,8,9,12,12,0],
+['kakao','Kakao',XD,'1 Häferl, 250 ml',250,200,8,8,25,23,11],
+['apfelsaft','Apfelsaft',XD,'1 Glas, 250 ml',250,115,0,0,28,25,25],
+['orangensaft','Orangensaft',XD,'1 Glas, 250 ml',250,110,2,0,25,21,21],
+['gespritzt','Gespritzter Apfelsaft',XD,'1 Glas, 250 ml, halb Wasser',250,58,0,0,14,13,13],
+['eistee','Eistee',XD,'1 Flasche, 330 ml',330,90,0,0,22,22,22],
+['limo','Limonade (Kracherl)',XD,'1 Flasche, 330 ml',330,135,0,0,34,34,34],
+['cola','Cola',XD,'1 Dose, 330 ml',330,140,0,0,35,35,35],
+['colazero','Cola ohne Zucker',XD,'1 Dose, 330 ml',330,1,0,0,0,0,0]];
+const xById=k=>EXTRA.find(x=>x[0]===k);
+const HUELSE=/linse|kichererbse|bohne|tofu|tempeh|gelbe erbse|erbsen, gelb|hummus/,NOHUELSE=/grüne bohne|bohnenkraut|kakaobohne|vanille|kaffee/;
+const isoD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const monday=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-(x.getDay()+6)%7);return isoD(x)};
+const dOf=(wk,i)=>{const[y,m,d]=wk.split('-').map(Number);return new Date(y,m-1,d+i)};
+const kwOf=wk=>{const d=dOf(wk,3),j=new Date(d.getFullYear(),0,4);return 1+Math.round(((d-j)/864e5-3+(j.getDay()+6)%7)/7)};
+const kwShort=wk=>`KW ${kwOf(wk)} · ${datum(wk,0)} bis ${dOf(wk,6).toLocaleDateString('de-AT')}`,kwName=wk=>{const a=dOf(wk,0),b=dOf(wk,6),o={day:'numeric',month:'long'};return `KW ${kwOf(wk)} · ${a.toLocaleDateString('de-AT',a.getMonth()===b.getMonth()?{day:'numeric'}:o).replace(/\.$/,'')}. bis ${b.toLocaleDateString('de-AT',{...o,year:'numeric'})}`};
+const datum=(wk,i)=>dOf(wk,i).toLocaleDateString('de-AT',{day:'numeric',month:'numeric'});
+const okWeek=w=>Array.isArray(w)&&w.length===7&&w.every(d=>Array.isArray(d)&&d.length===5&&d.every(s=>Array.isArray(s)&&s.every(e=>typeof e==='string'&&/^[rx]:/.test(e))));
+S.plan=(p=>{const o={};if(p&&typeof p==='object')for(const[k,w]of Object.entries(p))if(/^\d{4}-\d\d-\d\d$/.test(k)&&okWeek(w))o[k]=w;return o})(load('rk-plan',{}));
+S.wk=monday(new Date());S.wday=(new Date().getDay()+6)%7;S.bed=(v=>BED.includes(v)?v:0)(load('rk-bedarf',0));S.pers=(v=>v>=1&&v<=12?v:3)(load('rk-personen',3));S.wclr=false;
+const WP={d:0,s:0,mode:'add',tab:'r',e:''};
+const wpWeek=wk=>S.plan[wk]||Array.from({length:7},()=>Array.from({length:5},()=>[]));
+const wpSave=()=>{for(const k of Object.keys(S.plan))if(S.plan[k].every(d=>d.every(s=>!s.length)))delete S.plan[k];save('rk-plan',S.plan)};
+const bedarf=()=>S.bed||BEDPG[S.pg];
+const zzOf=r=>{let s=0;for(const[q,u,name]of r.z){const n=name.toLowerCase();if(!(q>0)||!SWEET.test(n)||/ohne zucker|xylit/.test(n))continue;const e=NUT.find(x=>n.startsWith(x[0]));if(e)s+=q*(UNIT[u]??e[5]??0)*e[4]/100}return s/3};
+const huelse=r=>{let g=0;for(const[q,u,name]of r.z){const n=name.toLowerCase();if(HUELSE.test(n)&&!NOHUELSE.test(n)){const e=NUT.find(x=>n.startsWith(x[0]));g+=q*(UNIT[u]??(e&&e[5])??0)}}return g/3>=40};
+const wpVal=e=>{if(e.startsWith('x:')){const x=xById(e.slice(2));return x&&{t:x[1],sub:x[3],k:x[5],p:x[6],f:x[7],c:x[8],z:x[9],zz:x[10],ml:x[4],art:x[11]||'',x}}
+  const r=byId(e.slice(2));if(!r)return null;const g=pgf(),n=nut(r);return{t:r.t,sub:kl(r.k),k:n.k*g,p:n.p*g,f:n.f*g,c:n.c*g,z:n.z*g,zz:zzOf(r)*g,ml:0,art:r.a.includes('fisch')?'fisch':WAY.vegetarisch[1](r)?'':'fleisch',hf:huelse(r),r}};
+const NK=['k','p','f','c','z','zz','ml'];
+function wpStat(wk){
+  const P=wpWeek(wk),cnt={fisch:0,fleisch:0,huelse:0,suess:0},sug=new Map();
+  const days=P.map(d=>{const s={k:0,p:0,f:0,c:0,z:0,zz:0,ml:0,n:0};for(const sl of d)for(const e of sl){const v=wpVal(e);if(!v)continue;s.n++;for(const k of NK)s[k]+=v[k];if(v.art)cnt[v.art]++;if(v.hf)cnt.huelse++;if(v.x&&v.x[2]===XD&&v.zz>=13)cnt.suess++;if(v.zz>=5)sug.set(v.t,(sug.get(v.t)||0)+v.zz)}return s});
+  const pl=days.filter(d=>d.n),avg={};for(const k of NK)avg[k]=pl.length?pl.reduce((a,d)=>a+d[k],0)/pl.length:0;
+  const en=4*avg.p+9*avg.f+4*avg.c,pc=v=>en>0?Math.round(v/en*100):0;
+  return{days,n:pl.length,avg,cnt,sug:[...sug].sort((a,b)=>b[1]-a[1]).map(x=>x[0]),P:pc(4*avg.p),F:pc(9*avg.f),C:pc(4*avg.c),ZZ:pc(4*avg.zz)}}
+const de=v=>Math.round(v).toLocaleString('de-DE'),de10=v=>(Math.round(v/10)*10).toLocaleString('de-DE'),liter=ml=>(Math.round(ml/100)/10).toLocaleString('de-DE');
+function wplan(){
+  if($('#v-wochenplan').hidden)return;
+  const wk=S.wk,P=wpWeek(wk),st=wpStat(wk),need=bedarf(),cur=monday(new Date())===wk,today=cur?(new Date().getDay()+6)%7:-1,a=st.avg;
+  const row=(n,w,lo,hi,txt)=>{const ok=w>=lo&&w<=hi;return `<div class="wrow"><b>${n}</b><div class="wbar" aria-hidden="true"><u style="left:${lo}%;width:${hi-lo}%"></u><i class="${ok?'ok':''}" style="width:${Math.max(1,Math.min(100,w))}%"></i></div><em>${txt}</em></div>`};
+  const tips=[];
+  if(st.n){
+    if(st.n<7)tips.push(`Geplant ${st.n===1?'ist 1 Tag':'sind '+st.n+' von 7 Tagen'}. Der Schnitt rechnet nur mit ${st.n===1?'diesem Tag':'diesen Tagen'}.`);
+    const d=a.k-need;tips.push(Math.abs(d)<=need*.1?`<b class="ok">Die Energie passt</b> zum Tagesbedarf von ${de(need)} kcal.`:d<0?`Im Schnitt etwa <b class="hi">${de10(-d)} kcal unter dem Bedarf</b>. Eine Jause mehr, ein Brot oder Obst würde das ausgleichen.`:`Im Schnitt etwa <b class="hi">${de10(d)} kcal über dem Bedarf</b>. Das ist kein Problem, wenn das Gewicht gleich bleibt. Sonst hilft eine kleinere Portion oder eine Jause weniger.`);
+    tips.push(st.P<15?'Eiweiß ist eher knapp. Topfen, Joghurt, Ei, Hülsenfrüchte oder Fisch helfen.':'<b class="ok">Eiweiß passt gut.</b>');
+    if(st.F>35)tips.push(`Fett liegt bei ${st.F} % der Energie, empfohlen sind höchstens 30 bis 35 %. Ein paar fettärmere Gerichte gleichen das aus.`);
+    if(st.ZZ>10)tips.push(`Zugesetzter Zucker liegt bei ${st.ZZ} % der Energie${st.sug.length?', vor allem durch '+st.sug.slice(0,2).map(esc).join(' und '):''}. Empfohlen sind unter 10 %. Das ist in Ordnung, wenn es nicht jede Woche so ist.`);
+    if(st.cnt.suess>=2)tips.push(`${st.cnt.suess} süße Getränke in der Woche. Wasser, Tee oder gespritzter Saft löschen den Durst mit weniger Zucker.`);
+    tips.push(!a.ml?'Getränke sind noch nicht eingetragen. Empfohlen sind mindestens 1,5 Liter am Tag, am besten Wasser oder ungesüßter Tee.':a.ml<1500?`Im Schnitt ${liter(a.ml)} Liter Getränke am Tag eingetragen. Empfohlen sind mindestens 1,5 Liter.`:`<b class="ok">Genug getrunken:</b> im Schnitt ${liter(a.ml)} Liter am Tag.`);
+    tips.push(`Fisch ${st.cnt.fisch}-mal, Fleisch oder Wurst ${st.cnt.fleisch}-mal, Hülsenfrüchte ${st.cnt.huelse}-mal. Empfohlen sind pro Woche etwa 1-mal Fisch, 1- bis 2-mal Fleisch oder Wurst und mindestens 3-mal Hülsenfrüchte.`);
+  }
+  const weeks=Object.keys(S.plan).sort().reverse();
+  $('#wplan').innerHTML=`<div class="wpnav"><button class="btn small" type="button" data-wk="-1" aria-label="Vorige Woche">‹ <span class="wpt">Vorige</span></button><h3>${esc(kwName(wk))}</h3><button class="btn small" type="button" data-wk="1" aria-label="Nächste Woche"><span class="wpt">Nächste</span> ›</button>${cur?'':'<button class="btn small" type="button" data-wk="0">Diese Woche</button>'}</div>
+  <div class="wpset"><div class="pgrow" role="group" aria-label="Tagesbedarf"><span>Tagesbedarf</span>${BED.map(b=>`<button class="pick" type="button" data-bed="${b}" aria-pressed="${need===b}">${de(b)} kcal</button>`).join('')}<small>${S.bed?'Selbst gewählt. <button class="linkb" type="button" data-bed="0">Wieder nach der Portionsgröße</button>':'Passt zur Portionsgröße '+PGR[S.pg][1]+'.'} Richtwerte nach der NÖ-Leitlinie, mehr unter <a href="#quellen">Quellen</a>.</small></div>${pgHtml()}</div>
+  <div class="dsel" role="group" aria-label="Tag wählen">${TAGE.map((t,i)=>`<button class="pick" type="button" data-wday="${i}" aria-pressed="${S.wday===i}" aria-label="${t}">${t.slice(0,2)}</button>`).join('')}</div>
+  <div class="wk">${P.map((d,i)=>`<div class="day${S.wday===i?' on':''}${today===i?' today':''}"><h3>${TAGE[i]} <span class="dd">${datum(wk,i)}</span><small>${st.days[i].n?de(st.days[i].k)+' kcal'+(st.days[i].ml?' · '+liter(st.days[i].ml)+' l':''):'noch leer'}</small></h3>
+    ${d.map((sl,s)=>`<div class="slot"><span>${SLOT[s][0]}</span>${sl.map((e,j)=>{const v=wpVal(e);return `<div class="mi"><span>${v?esc(v.t):'<i>nicht mehr vorhanden</i>'}<small>${v?[v.ml?v.ml+' ml':'',v.k>=5?de10(v.k)+' kcal':''].filter(Boolean).join(' · '):''}</small></span><button type="button" data-wrm="${i},${s},${j}" aria-label="${v?esc(v.t):'Eintrag'} entfernen">✕</button></div>`}).join('')}<button class="add" type="button" data-wadd="${i},${s}" aria-label="${TAGE[i]}, ${SLOT[s][0]}: hinzufügen">+ Hinzufügen</button></div>`).join('')}
+    <div class="kbar" title="Anteil am Tagesbedarf"><i style="width:${Math.min(100,st.days[i].k/need*100)}%"></i></div></div>`).join('')}</div>
+  <div class="sum">${st.n?`<div><h2>Die Woche im Schnitt</h2><p class="have" style="margin:0 0 8px">Pro Tag und Person, Portionsgröße ${PGR[S.pg][1]}. Der grüne Bereich ist die Empfehlung. Einzelne Tage dürfen abweichen.</p>
+    ${row('Energie',a.k/need*80,72,88,`${de(a.k)} von ${de(need)} kcal`)}
+    ${row('Eiweiß',st.P*2.5,37.5,50,`${de(a.p)} g · ${st.P} %`)}
+    ${row('Fett',st.F*2,50,70,`${de(a.f)} g · ${st.F} %`)}
+    ${row('Kohlen&shy;hydrate',st.C,45,60,`${de(a.c)} g · ${st.C} %`)}
+    ${row('Zucker, zugesetzt',st.ZZ*4,0,40,`${de(a.zz)} g · ${st.ZZ} %`)}
+    ${row('Getränke',a.ml/30,50,100,`${liter(a.ml)} l`)}
+    <p class="have" style="margin:8px 0 0">Prozente: Anteil an der Energie. Zucker gesamt, auch aus Obst und Milch: ${de(a.z)} g am Tag.</p></div>
+    <div><h2>Was auffällt</h2><ul class="tips">${tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:`<div class="empty" style="grid-column:1/-1">Noch nichts geplant. Bei einer Mahlzeit „+ Hinzufügen“ drücken oder im Rezept „In den Wochenplan“.</div>`}</div>
+  <div class="wpact"><span class="stepper"><button class="btn small" type="button" data-wpers="-1" aria-label="Weniger Personen">−</button><b>${S.pers} ${S.pers===1?'Person':'Personen'}</b><button class="btn small" type="button" data-wpers="1" aria-label="Mehr Personen">+</button></span><button class="btn small main" type="button" data-wshop${st.n?'':' disabled'}>Diese Woche auf die Einkaufsliste</button><button class="btn small" type="button" data-wprint>Drucken</button><button class="btn small" type="button" data-wclear${st.n?'':' disabled'}>${S.wclr?'Wirklich leeren?':'Woche leeren'}</button></div>
+  <div class="wpall"><h3 class="sub">Alle geplanten Wochen</h3>${weeks.length?`<div class="nwwrap"><table class="nw"><thead><tr><th>Woche</th><th>Tage</th><th>Energie<br><small>kcal am Tag</small></th><th>Eiweiß<br><small>% Energie</small></th><th>Fett<br><small>% Energie</small></th><th>Zucker zuges.<br><small>% Energie</small></th><th>Getränke<br><small>l am Tag</small></th><th>Fisch · Fleisch · Hülsenfr.</th></tr></thead><tbody>${weeks.map(w=>{const s=wpStat(w);return `<tr${w===wk?' class="cur"':''}><th><button class="linkb" type="button" data-wopen="${w}">${esc(kwShort(w))}</button></th><td>${s.n}</td><td>${de10(s.avg.k)}</td><td>${s.P}</td><td>${s.F}</td><td>${s.ZZ}</td><td>${liter(s.avg.ml)}</td><td>${s.cnt.fisch} · ${s.cnt.fleisch} · ${s.cnt.huelse}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="have">Noch keine Woche geplant.</p>'}
+  <p class="have">Gespeichert wird nur in diesem Browser. Zum Aufheben, Vergleichen oder für Excel lassen sich die Wochen herunterladen. Die Nährwerte rechnen mit der gerade gewählten Portionsgröße.</p>
+  <div class="wpact"><button class="btn small" type="button" data-wcsv="t"${weeks.length?'':' disabled'}>Tagessummen als Tabelle</button><button class="btn small" type="button" data-wcsv="e"${weeks.length?'':' disabled'}>Alle Einträge als Tabelle</button><button class="btn small" type="button" data-wsave${weeks.length?'':' disabled'}>Sicherung speichern</button><label class="btn small">Sicherung laden<input type="file" id="wpload" accept=".json,application/json" hidden></label></div></div>`;
+}
+function wpd(){
+  const d=$('#wpd'),P=wpWeek(S.wk);let h;
+  if(WP.mode==='place'){const v=wpVal(WP.e);
+    h=`<div class="wpdtop"><h2 id="wpdh">In den Wochenplan</h2><button class="btn small" type="button" data-wpdclose>Abbrechen</button></div><div class="wpdbody"><p style="margin:0 0 12px"><b>${esc(v?v.t:'')}</b></p>
+    <div class="wpnav" style="margin-bottom:8px"><button class="btn small" type="button" data-wk="-1" aria-label="Vorige Woche">‹</button><b>${esc(kwName(S.wk))}</b><button class="btn small" type="button" data-wk="1" aria-label="Nächste Woche">›</button></div>
+    <div class="chips" role="group" aria-label="Tag">${TAGE.map((t,i)=>`<button class="pick" type="button" data-wpday="${i}" aria-pressed="${WP.d===i}">${t.slice(0,2)} ${datum(S.wk,i)}</button>`).join('')}</div>
+    <div class="chips" role="group" aria-label="Mahlzeit" style="margin-top:12px">${SLOT.map((s,i)=>`<button class="pick" type="button" data-wpslot="${i}" aria-pressed="${WP.s===i}">${s[0]}</button>`).join('')}</div>
+    <p style="margin-top:16px"><button class="btn main" type="button" data-wplace>Eintragen: ${TAGE[WP.d]}, ${SLOT[WP.s][0]}</button></p></div>`}
+  else{const sl=P[WP.d][WP.s];
+    h=`<div class="wpdtop"><h2 id="wpdh">${TAGE[WP.d]}, ${SLOT[WP.s][0]}</h2><button class="btn small main" type="button" data-wpdclose>Fertig</button></div>
+    <div class="wpdbody"><div class="chips wpgot" aria-live="polite">${sl.length?sl.map((e,j)=>{const v=wpVal(e);return `<button class="chip del" type="button" data-wrm="${WP.d},${WP.s},${j}" aria-label="${esc(v?v.t:'Eintrag')} entfernen">${esc(v?v.t:'?')}</button>`}).join(''):'<span class="have">Noch nichts eingetragen.</span>'}</div>
+    <div class="chips" role="group" aria-label="Auswahl" style="margin:12px 0"><button class="chip" type="button" data-wtab="r" aria-pressed="${WP.tab==='r'}">Rezepte</button><button class="chip" type="button" data-wtab="x" aria-pressed="${WP.tab==='x'}">Brot, Obst, Getränke</button></div>
+    ${WP.tab==='r'?`<input id="wpq" type="search" placeholder="Rezept suchen" aria-label="Rezept suchen" autocomplete="off"><p class="have" id="wpqn" style="margin:6px 0"></p><div class="wpl" id="wpl"></div>`
+    :[XB,XO,XD].map(g=>`<h3 class="wpg">${g}</h3><div class="wpl">${EXTRA.filter(x=>x[2]===g).map(x=>`<button class="wpi" type="button" data-wput="x:${x[0]}"><b>${esc(x[1])}</b><small>${esc(x[3])} · ca. ${x[5]} kcal${x[10]?' · '+x[10]+' g Zucker zugesetzt':''}</small></button>`).join('')}</div>`).join('')+'<p class="have">Durchschnittsportionen, ca.-Werte. Sie ändern sich nicht mit der Portionsgröße.</p>'}</div>`}
+  $('#wpdin').innerHTML=h;if(WP.mode==='add'&&WP.tab==='r')wpl();
+  if(!d.open){d.showModal();const q=$('#wpq');if(q&&matchMedia('(min-width:641px)').matches)q.focus()}
+}
+function wpl(){
+  const q=norm(($('#wpq')||{}).value||'').trim(),cats=SLOT[WP.s][1],list=recipes().filter(r=>!why(r).length&&(q?hit(syn(r.t+' '+kl(r.k)+' '+r.z.map(z=>z[2]).join(' ')),q):cats.includes(r.k)));
+  list.sort((a,b)=>cats.indexOf(a.k)-cats.indexOf(b.k)||a.t.localeCompare(b.t,'de'));
+  const n=S.f.lv.length+S.f.d.length+S.f.a.length+S.f.n.length;
+  $('#wpqn').textContent=(q?list.length+' Rezepte gefunden':list.length+' Rezepte, die zur Mahlzeit passen. Suchen findet alle.')+(n?` Es gelten die ${n===1?'gewählten Filter':n+' gewählten Filter'} aus dem Reiter Rezepte.`:'');
+  $('#wpl').innerHTML=list.slice(0,200).map(r=>{const v=nut(r),g=pgf();return `<button class="wpi" type="button" data-wput="r:${esc(r.id)}"><b>${esc(r.t)}</b><small>${esc(kl(r.k))} · ca. ${kc(v.k*g)} kcal · ${gr(v.p*g)} g Eiweiß</small></button>`}).join('')||'<p class="have">Nichts gefunden.</p>';
+}
+function wpCsv(kind){
+  const num=v=>String(Math.round(v*10)/10).replace('.',','),q=s=>'"'+String(s).replace(/"/g,'""')+'"',rows=[],weeks=Object.keys(S.plan).sort();
+  if(kind==='e'){rows.push(['Woche','Datum','Tag','Mahlzeit','Eintrag','Art','Portion','Energie kcal','Eiweiß g','Fett g','Kohlenhydrate g','Zucker g','Zucker zugesetzt g','Getränke ml']);
+    for(const w of weeks)S.plan[w].forEach((d,i)=>d.forEach((sl,s)=>sl.forEach(e=>{const v=wpVal(e);if(v)rows.push([dOf(w,3).getFullYear()+' KW '+kwOf(w),dOf(w,i).toLocaleDateString('de-AT'),TAGE[i],SLOT[s][0],v.t,v.x?v.x[2]:'Rezept, '+v.sub,v.x?v.x[3]:'Portionsgröße '+PGR[S.pg][1],v.k,v.p,v.f,v.c,v.z,v.zz,v.ml])})))}
+  else{rows.push(['Woche','Datum','Tag','Energie kcal','Tagesbedarf kcal','Eiweiß g','Fett g','Kohlenhydrate g','Zucker g','Zucker zugesetzt g','Getränke ml','Einträge']);
+    for(const w of weeks)wpStat(w).days.forEach((s,i)=>{if(s.n)rows.push([dOf(w,3).getFullYear()+' KW '+kwOf(w),dOf(w,i).toLocaleDateString('de-AT'),TAGE[i],s.k,bedarf(),s.p,s.f,s.c,s.z,s.zz,s.ml,s.n])})}
+  wpDl('﻿'+rows.map(r=>r.map(c=>typeof c==='number'?num(c):q(c)).join(';')).join('\r\n'),'text/csv;charset=utf-8','wochenplan-'+(kind==='e'?'eintraege':'tagessummen')+'-'+isoD(new Date())+'.csv')}
+function wpDl(txt,type,name){const u=URL.createObjectURL(new Blob([txt],{type})),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+function wpClick(t){
+  const ds=t.dataset;
+  if(ds.wk!==undefined){S.wk=+ds.wk?isoD(dOf(S.wk,7*+ds.wk)):monday(new Date());S.wclr=false;wplan();if($('#wpd').open)wpd();return true}
+  if(ds.wopen){S.wk=ds.wopen;S.wclr=false;wplan();$('#wplan').scrollIntoView({block:'start'});return true}
+  if(ds.bed!==undefined){S.bed=BED.includes(+ds.bed)?+ds.bed:0;save('rk-bedarf',S.bed);wplan();return true}
+  if(ds.wday!==undefined){S.wday=+ds.wday;wplan();return true}
+  if(ds.wadd){[WP.d,WP.s]=ds.wadd.split(',').map(Number);WP.mode='add';wpd();return true}
+  if(ds.wrm){const[d,s,j]=ds.wrm.split(',').map(Number),w=S.plan[S.wk];if(w&&w[d][s][j]!=null){w[d][s].splice(j,1);wpSave()}wplan();if($('#wpd').open)wpd();return true}
+  if(ds.wtab){WP.tab=ds.wtab==='x'?'x':'r';wpd();return true}
+  if(ds.wput){const w=S.plan[S.wk]||(S.plan[S.wk]=wpWeek(S.wk));w[WP.d][WP.s].push(ds.wput);wpSave();wplan();const q=$('#wpq'),y=$('#wpdin').scrollTop;wpd();if(q&&$('#wpq')){$('#wpq').value=q.value;wpl()}$('#wpdin').scrollTop=y;toast('Eingetragen');return true}
+  if(ds.wplan){WP.mode='place';WP.e='r:'+ds.wplan;const r=byId(ds.wplan),k=r&&r.k;WP.s=k==='Frühstück'?0:k==='Jause'?1:k==='Abendessen'?4:2;WP.d=monday(new Date())===S.wk?(new Date().getDay()+6)%7:0;wpd();return true}
+  if(ds.wpday!==undefined){WP.d=+ds.wpday;wpd();return true}
+  if(ds.wpslot!==undefined){WP.s=+ds.wpslot;wpd();return true}
+  if(t.hasAttribute('data-wplace')){const w=S.plan[S.wk]||(S.plan[S.wk]=wpWeek(S.wk));w[WP.d][WP.s].push(WP.e);wpSave();$('#wpd').close();toast('Eingetragen: '+TAGE[WP.d]+', '+SLOT[WP.s][0]);return true}
+  if(t.hasAttribute('data-wpdclose')){$('#wpd').close();return true}
+  if(ds.wpers){S.pers=Math.min(12,Math.max(1,S.pers+ +ds.wpers));save('rk-personen',S.pers);wplan();return true}
+  if(t.hasAttribute('data-wshop')){const ids=new Map(),xs=new Map();for(const d of wpWeek(S.wk))for(const sl of d)for(const e of sl){const k=e.slice(2);if(e[0]==='r'){if(byId(k))ids.set(k,(ids.get(k)||0)+1)}else if(xById(k)&&k!=='wasser')xs.set(k,(xs.get(k)||0)+1)}
+    for(const[id,n]of ids){const p=n*S.pers,x=S.shop.find(s=>s.id===id);if(x)x.p=Math.max(x.p,p);else S.shop.push({id,p})}
+    for(const[k,n]of xs){const nm=xById(k)[1],q=n*S.pers+' ×',x=S.extra.find(e=>e.n===nm);if(x)x.q=q;else S.extra.push({n:nm,q})}
+    shop();toast((ids.size===1?'1 Rezept':ids.size+' Rezepte')+' für '+S.pers+(S.pers===1?' Person':' Personen')+' auf der Einkaufsliste');return true}
+  if(t.hasAttribute('data-wprint')){document.body.classList.add('wpprint');setTimeout(()=>{try{print()}catch{toast('Drucken ging nicht')}document.body.classList.remove('wpprint')},50);return true}
+  if(t.hasAttribute('data-wclear')){if(!S.wclr){S.wclr=true;wplan();setTimeout(()=>{if(S.wclr){S.wclr=false;wplan()}},5000);return true}S.wclr=false;delete S.plan[S.wk];wpSave();wplan();toast('Woche geleert');return true}
+  if(ds.wcsv){wpCsv(ds.wcsv);return true}
+  if(t.hasAttribute('data-wsave')){wpDl(JSON.stringify({rezeptkiste:'wochenplan',version:1,gespeichert:new Date().toISOString(),plan:S.plan},null,1),'application/json','wochenplan-sicherung-'+isoD(new Date())+'.json');return true}
+  return false}
+function wpLoad(f){const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result),p=o&&o.plan;let n=0;if(p&&typeof p==='object')for(const[k,w]of Object.entries(p))if(/^\d{4}-\d\d-\d\d$/.test(k)&&okWeek(w)){S.plan[k]=w;n++}if(!n)throw 0;wpSave();wplan();toast(n===1?'1 Woche geladen':n+' Wochen geladen')}catch{toast('Die Datei ist keine Sicherung des Wochenplans')}};rd.readAsText(f)}
 function keep(){const y=scrollY;detail();scrollTo(0,y)}
-function saveAdj(){save('rk-anpass',S.adj);keep();cards();shop()}
+function saveAdj(){save('rk-anpass',S.adj);keep();cards();shop();wplan()}
 function setQ(i,v){const r=byId(S.sel),a=S.adj[S.sel]||(S.adj[S.sel]={q:{},add:[]});a.q=a.q||{};if(i<r._b)a.q[i]=v;else{a.add[i-r._b][0]=v;if(!v)a.add.splice(i-r._b,1)}saveAdj()}
 function all(){fbar();cards();shop();save('rk-filter',S.f)}
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,[data-k]');if(!t)return;
+  if(wpClick(t))return;
   if(t.id==='swgo'){swOpen();return}
   if(t.dataset.hdel!==undefined){if(t.dataset.hdel==='alle')S.have=[];else S.have.splice(+t.dataset.hdel,1);save('rk-da',S.have);haveList();cards();return}
   if(t.hasAttribute('data-swsay')){swSay();return}
@@ -1426,9 +1646,8 @@ document.addEventListener('click',e=>{
   if(t.dataset.r&&t.closest('#sw')){S.sel=t.dataset.r;S.edit=false;S.portions=3;$('#sw').close();detail(true);return}
   if(t.dataset.g){const g=t.dataset.g,v=g==='lv'?+t.dataset.v:t.dataset.v;S.f[g]=S.f[g].includes(v)?S.f[g].filter(x=>x!==v):[...S.f[g],v];all();if(S.sel)detail();return}
   if(t.hasAttribute('data-alla')){S.alla=!S.alla;fbar();return}
-  if(t.dataset.pg){S.pg=PGR[t.dataset.pg]?t.dataset.pg:'m';save('rk-groesse',S.pg);shop();if(S.sel)detail();return}
-  if(t.dataset.need!==undefined){S.f.need=+t.dataset.need;all();if(S.sel)detail();return}
-  if(t.hasAttribute('data-reset')){S.f={lv:[],d:[],a:[],n:[],need:S.f.need};all();if(S.sel)detail();return}
+  if(t.dataset.pg){S.pg=PGR[t.dataset.pg]?t.dataset.pg:'m';save('rk-groesse',S.pg);shop();wplan();if(S.sel)detail();return}
+  if(t.hasAttribute('data-reset')){S.f={lv:[],d:[],a:[],n:[]};all();if(S.sel)detail();return}
   if(t.dataset.c!==undefined){const c=t.dataset.c;S.cats=!c?[]:S.cats.includes(c)?S.cats.filter(x=>x!==c):[...S.cats,c];if(S.cats.length===CATS.length)S.cats=[];cards();return}
   if(t.dataset.r){S.sel=t.dataset.r;S.edit=false;S.portions=3;detail(true);return}
   if(t.dataset.pp){S.portions=Math.min(12,Math.max(1,(S.portions||3)+Number(t.dataset.pp)));keep();return}
@@ -1453,12 +1672,13 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
   const t=e.target;
+  if(t.id==='wpload'){if(t.files[0])wpLoad(t.files[0]);t.value='';return}
   if(t.dataset.qi){setQ(+t.dataset.qi,Math.max(0,Number(t.value)||0));return}
   if(t.dataset.k){S.got=t.checked?[...S.got,t.dataset.k]:S.got.filter(k=>k!==t.dataset.k);shop();return}
   if(t.id==='showall'){S.showall=t.checked;cards();return}
   if(t.id==='onlymag'){S.onlymag=t.checked;cards();return}
 });
-$('#q').addEventListener('input',cards);$('#nwq').addEventListener('input',nwl);$('#have').addEventListener('input',cards);
+document.addEventListener('input',e=>{if(e.target.id==='wpq')wpl()});$('#q').addEventListener('input',cards);$('#nwq').addEventListener('input',nwl);$('#have').addEventListener('input',cards);
 $('#hadd').addEventListener('submit',e=>{e.preventDefault();haveAdd()});haveList();
 $('#xadd').addEventListener('submit',e=>{e.preventDefault();const n=$('#xn').value.trim(),q=$('#xq').value.trim();if(!n){$('#xn').focus();return}const x=S.extra.find(x=>x.n.toLowerCase()===n.toLowerCase());if(x){if(q)x.q=q;toast('Steht schon auf der Liste')}else{S.extra.push({n,q});toast('Hinzugefügt')}$('#xn').value='';$('#xq').value='';shop();$('#xn').focus()});
 $('#nf').addEventListener('submit',e=>{e.preventDefault();const r=readForm();if(!Object.keys(r.l).length){toast('Mindestens eine IDDSI-Stufe wählen');return}S.own.push(r);save('rk-eigene',S.own);own();cards();e.target.reset();form();toast('Rezept gespeichert')});
